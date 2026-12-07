@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="git-deploy-1">
+<meta name="build" content="daily-board-1">
 <title>Bridge Worlds</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Manrope:wght@400;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
@@ -153,7 +153,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #peek{width:100%;height:44px;accent-color:var(--gold)}
 .board{background:repeating-linear-gradient(92deg,rgba(0,0,0,.2) 0 2px,transparent 2px 9px),repeating-linear-gradient(180deg,transparent 0 118px,rgba(0,0,0,.45) 118px 121px),linear-gradient(180deg,#5a3c22,#3d2715);border:7px solid #24160b;border-radius:5px;box-shadow:inset 0 0 34px rgba(0,0,0,.65),0 8px 18px rgba(0,0,0,.5);padding:14px 12px 16px}
 .signs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px}
-.signs button{flex:1 1 auto;min-height:40px;padding:0 5px;font:400 14px "IM Fell English SC",serif;color:#f1e6cc;background:linear-gradient(#6d4a2a,#4d3219);border:1px solid #1d1209;border-radius:3px;box-shadow:0 2px 0 #1d1209}
+.signs button{flex:1 1 30%;min-height:40px;padding:0 5px;font:400 14px "IM Fell English SC",serif;color:#f1e6cc;background:linear-gradient(#6d4a2a,#4d3219);border:1px solid #1d1209;border-radius:3px;box-shadow:0 2px 0 #1d1209}
 .signs button[aria-pressed=true]{background:linear-gradient(#e2c078,#b98f44);color:#1d1209}
 .nt{position:relative;margin:0 6px 16px;transform:rotate(var(--r));filter:drop-shadow(0 5px 5px rgba(0,0,0,.55))}
 .nt::before{content:"";position:absolute;left:50%;top:5px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9b3a5,#3a3530 60%,#14110e);z-index:1}
@@ -166,6 +166,31 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .btn{font-family:"IM Fell English SC",serif;font-size:16.5px;font-weight:400;letter-spacing:.02em;border-color:#8a6c3a;background:linear-gradient(#2a1c10,#1a110a)}
 .btn.hot{background:linear-gradient(#e7c780,#b98f44);color:#1b1209;border-color:#f1dba8}
 .btn.hot:hover{background:linear-gradient(#f3d996,#c79c4f)}
+.plaque{background:linear-gradient(#2a1c10,#1a110a);border:1px solid #8a6c3a;border-radius:4px;box-shadow:inset 0 0 0 3px #1a110a,inset 0 0 0 4px #5a4526,0 6px 14px rgba(0,0,0,.5);padding:14px 16px 12px;margin:0 4px 18px;color:var(--ink)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:400 18px "IM Fell English SC",serif;color:var(--gold)}.ph b{font:700 13px Manrope,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tally{display:flex;gap:6px;margin:8px 0 12px}.tally i{flex:1;height:5px;border-radius:3px;background:#3b2b1b;transition:background .6s}.tally i.on{background:var(--gold)}
+.wk small{display:block;font:400 14px "IM Fell English SC",serif;color:var(--dim)}.wk strong{display:block;font:400 21px/1.15 "Instrument Serif",serif;margin:2px 0 7px}
+.bar{display:block;height:9px;border-radius:5px;background:#0f0a06;box-shadow:inset 0 1px 2px #000;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.wk em{display:block;font:italic 15px Newsreader,serif;color:var(--dim);margin-top:5px}
+.stt{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;padding-top:9px;border-top:1px solid #3b2b1b;font-size:13px;color:var(--dim)}.stt b{color:var(--ink);font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:7px;margin:10px 0 20px}
+.opt{display:block;width:100%;text-align:left;min-height:44px;padding:8px 12px;background:linear-gradient(#e9d9b2,#d9c290);border:1px solid #7a5f33;border-radius:3px;box-shadow:0 2px 0 #7a5f33;color:#2a1c10;font:400 16.5px/1.25 "IM Fell English",Georgia,serif;transition:transform .12s,box-shadow .12s,background .2s}
+.opt:hover{background:linear-gradient(#f3e5c0,#e3cc98)}.opt:active{transform:translateY(2px);box-shadow:0 0 0 #7a5f33}
+.opt em{display:block;font:600 12px Manrope,sans-serif;color:#6b532c;margin-top:2px;font-style:normal}
+.opt.hot{background:linear-gradient(#e7c780,#b98f44);border-color:#5d4526;text-align:center;font-family:"IM Fell English SC",serif;font-size:19px}
+.game .opt.strike{margin-bottom:16px;text-align:center;font-family:"IM Fell English SC",serif;font-size:18px}
+.res{font:400 16px/1.4 "IM Fell English",Georgia,serif;margin:6px 0 10px;padding:9px 12px;border-left:3px solid #6b532c;background:rgba(107,83,44,.1);animation:inkin 1s ease-out}.res .fx{font:700 12.5px Manrope,sans-serif;color:#5d4526}
+.crowd{margin:0 0 18px}.crowd>small{padding:0;font:italic 14px "IM Fell English",serif;color:#5d4526;display:block;margin-bottom:5px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) 70px 34px;gap:8px;align-items:center;font:400 14px/1.2 "IM Fell English",serif;color:#4a3520;padding:2px 0}.cr.me{color:#1a110a;font-weight:700}
+.cr i{display:block;height:6px;background:rgba(42,28,16,.15);border-radius:3px;overflow:hidden}.cr i b{display:block;height:100%}.cr em{font:700 12px Manrope,sans-serif;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.pin.done{background:linear-gradient(172deg,#f5e9c9,#e8d6a8)}.pin.done h4{color:#5d3a12}
+.track{position:relative;height:38px;margin:12px 0 8px;background:linear-gradient(#cdb683,#bca26c);border:1px solid #6b532c;border-radius:3px;box-shadow:inset 0 2px 6px rgba(0,0,0,.35);overflow:hidden}
+.zone{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,rgba(185,143,68,.55),#d9b45e 30%,#f0d48a 50%,#d9b45e 70%,rgba(185,143,68,.55));box-shadow:0 0 0 1px rgba(93,69,38,.5)}
+.needle{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;background:#1a110a;box-shadow:0 0 0 1px rgba(255,240,210,.5)}.needle::before{content:"";position:absolute;left:50%;top:0;border:6px solid transparent;border-top-color:#1a110a;margin-left:-6px}
+.hits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;text-align:center;font:400 14px "IM Fell English SC",serif;color:#5d4526}
+.dot{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:5px;border-radius:10px;background:var(--gold);color:#1b1209;font:700 12px Manrope,sans-serif;vertical-align:2px}
+.todo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 16px;padding:12px 14px;border:1px solid #8a6c3a;border-radius:4px;background:linear-gradient(#2a1c10,#1a110a);text-align:left}.todo b{font:400 19px "IM Fell English SC",serif;color:var(--gold)}.todo span{font-size:13px;color:var(--dim)}
+.demo{display:block;margin:14px auto 0;background:none;border:0;color:#cdb98f;font-size:12.5px;text-decoration:underline;min-height:36px}
 @media(max-width:900px){.panel{border-left:0;border-top:2px solid #5a4526;overflow:visible}.tabs{position:static}}
 @media(max-width:600px){.who{grid-template-columns:104px minmax(0,1fr);padding:16px}.pg{padding:16px 16px 24px}.tabs{padding:0 6px}.tabs button{font-size:15px}}
 @media(max-width:900px){html,body{height:auto}.app{grid-template-columns:minmax(0,1fr);height:auto}.stage{height:min(76svh,640px);min-height:420px}.panel{border-left:0;overflow:visible}.feed{max-height:none}}
@@ -205,7 +230,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
     <section class="pg" id="pg-life"></section>
     <section class="pg" id="pg-board" hidden>
       <div class="board"><div class="signs" id="signs"></div><div id="pins"></div></div>
-      <p class="note">The board changes as the world does. Decrees follow every border that moves, and tonight's linked games are posted under Games.</p>
+      <p class="note">The board changes as the world does. Decrees follow every border that moves, and tonight's linked games are posted under Games. Under Today you will find four fresh notices each morning.</p>
     </section>
     <section class="pg" id="pg-realms" hidden>
       <h2>The six realms</h2>
@@ -504,17 +529,18 @@ $('who').style.setProperty('--rc',me?col(me.k):'#6b532c')}
 function renderLife(){const L=$('pg-life'),me=st.me;renderWho();
 const picker=`<div class="pick" id="bpick">${[...KK,'fate'].map(k=>`<button aria-pressed="${k===birthK}" data-k="${k}">${k==='fate'?'<span class="sw" style="background:conic-gradient(var(--C),var(--V),var(--O),var(--H),var(--S),var(--N),var(--C))"></span>Let fate decide':`<span class="sw" style="background:${col(k)}"></span>${K[k].s}`}</button>`).join('')}</div>`;
 if(!me)L.innerHTML=`<h3>Where will you come of age?</h3>${picker}<button class="btn hot" id="born">Come of age in ${birthK==='fate'?'Varrowen':K[birthK].s}</button><p class="note">You arrive at sixteen, on the day your realm counts you as grown, with a name, a house, a station and sixteen years already behind you. Your station decides whether you stand there in rags or in furs, and you age as the years of the Reckoning pass.</p>`;
-else{const c=cityBy(me.city),rk=cityRealm(c),a=ageNow();L.innerHTML=`<h3>Your story so far</h3><div class="story">${(me.story||[]).map(x=>`<p>${x}</p>`).join("")}</div><dl class="facts"><dt>Came of age</dt><dd>${me.date}, at ${RITE[me.k][0]}</dd><dt>Home</dt><dd>${c.n}, ${K[rk].s}${rk!==me.k?` <span style="color:var(--dim)">(once ${K[me.k].s})</span>`:''}</dd><dt>Station</dt><dd>${cap1(me.station)}</dd><dt>Standing</dt><dd>${TIERS[tierOf(me.station)]}</dd><dt>Gift</dt><dd>${me.gift}</dd><dt>Omen</dt><dd>On the night you were born, ${me.omen}.</dd><dt>Realm</dt><dd>${K[me.k].n}, holding ${st.own.filter(o=>o===me.k).length} provinces</dd></dl>
+else{const c=cityBy(me.city),rk=cityRealm(c),a=ageNow();const oc=openCount(),S=st.stats||{coin:10,ren:0,fav:0};L.innerHTML=(oc?`<button class="todo" id="todo"><div><b>${oc} ${oc===1?'notice awaits':'notices await'} you</b><br><span>Today's board in ${me.city}</span></div><span aria-hidden="true">→</span></button>`:'')+`<h3>Your story so far</h3><div class="story">${(me.story||[]).map(x=>`<p>${x}</p>`).join("")}</div><dl class="facts"><dt>Came of age</dt><dd>${me.date}, at ${RITE[me.k][0]}</dd><dt>Home</dt><dd>${c.n}, ${K[rk].s}${rk!==me.k?` <span style="color:var(--dim)">(once ${K[me.k].s})</span>`:''}</dd><dt>Station</dt><dd>${cap1(me.station)}</dd><dt>Standing</dt><dd>${TIERS[tierOf(me.station)]}</dd><dt>Gift</dt><dd>${me.gift}</dd><dt>Purse</dt><dd>${S.coin} silver marks</dd><dt>Renown</dt><dd>${S.ren}, with ${S.fav} favour at court</dd><dt>Omen</dt><dd>On the night you were born, ${me.omen}.</dd><dt>Realm</dt><dd>${K[me.k].n}, holding ${st.own.filter(o=>o===me.k).length} provinces</dd></dl>
 <label class="peek" for="peek">Glimpse the years ahead <b id="peekv">age ${peek??a}</b></label><input type="range" id="peek" min="${a}" max="80" value="${peek??a}">
 <p class="note">You age one year each time the linked games are tallied.</p>
 <div class="rowb"><button class="btn" id="goto">Fly to my home</button><button class="btn" id="again">Begin another life</button></div>
 ${st.lives.length?`<h3>Earlier lives</h3><p class="note" style="margin:0">${st.lives.map(l=>`${l.name} of House ${l.house}, ${l.city}`).join(' · ')}</p>`:''}`}
 $('bpick')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;birthK=b.dataset.k;renderLife()});
 $('born')?.addEventListener('click',beBorn);
+$('todo')?.addEventListener('click',()=>{bpage=0;setTab('board');renderBoard()});
 $('peek')?.addEventListener('input',e=>{peek=+e.target.value;$('peekv').textContent='age '+peek;renderWho()});
 $('again')?.addEventListener('click',()=>{st.lives.push({name:st.me.name,house:st.me.house,city:st.me.city});st.me=null;peek=null;drawYou(null);renderAll()});
 $('goto')?.addEventListener('click',()=>{if(busy)return;const c=cityBy(me.city);fly(near(c.x,c.y,420,.5),1800);scrollTo({top:0,behavior:'smooth'})})}
-const PAGES=['Decrees','Oaths','Bounties','Games','Rumours'];
+const PAGES=['Today','Decrees','Oaths','Bounties','Games','Rumours'];
 const BOUNTY=[{t:'Wanted',b:'The Lantern Thief of Mirefast, who has put out eleven sacred candles. Forty silver marks, alive.',k:'H',s:'Paid at Lanternhold'},{t:'Riders sought',b:'The Council of Riders will pay any who can break a grey steppe mare before first frost.',k:'O',s:'Ask at Iskarr'},{t:'Reward',b:'For the return of the Tide Senate\'s missing ballot chest, last seen on the Gullhaven quay. No questions asked.',k:'S',s:'Brine harbour office'},{t:'Wolf bounty',b:'Six marks a pelt for the pack troubling the Rimeholt road. Bring the ears.',k:'N',s:'Posted at Grey Hesk'}];
 const RUMOUR=['A ferryman swears the Merrow has a second river running beneath it.','The oath-trees of Vael Thorn have begun to lean toward Caldris.','Someone is buying every map of the Spine of Ard, and paying in old coin.'];
 function rollNext(){const Cn=contested(),out=[];for(let t=0;t<40&&out.length<3&&Cn.length;t++){const [i,foes]=pick(Cn);if(out.some(o=>o.i===i))continue;const [g,type]=pick(GAMES);out.push({i,att:st.own[pick(foes)],g,type})}st.next=out}
@@ -522,12 +548,88 @@ function notices(p){const me=st.me;
 if(p===0)return[{t:'Concord of the Six Crowns',b:'No capital shall be taken by siege, tourney or trade in this first season. Borders may move. Seats may not.',k:null,s:'Sealed by all six realms'},...st.log.filter(e=>e.att).slice(-3).reverse().map(e=>({t:`By order of ${K[e.att].s}`,b:`Let it be known that ${e.place} is henceforth held under our banner. Tolls, tithes and oaths once owed to ${K[e.def].s} are now owed at ${K[e.att].seat}.`,k:e.att,s:`Sealed ${e.date}`}))];
 if(p===1)return[...(me?[{t:'Come of age',b:`${me.name} of House ${me.house}, ${me.station}, has ${RITE[me.k][2]} in ${me.city} and is counted grown from this day.`,k:me.k,s:me.date}]:[]),...st.births.slice(-4).reverse().map(b=>({t:'Entered in the Rolls of Age',b:`${b.n} of House ${b.h} has ${RITE[b.k][2]}, in ${b.c}.`,k:b.k,s:b.d}))];
 if(p===2)return BOUNTY;
-if(p===3)return st.next.map(n=>({t:`${cap1(n.g)} called`,b:`${K[n.att].s} challenges ${K[st.own[n.i]].s} for ${PNAME[n.i]}. To be decided tonight in the linked ${n.type}.`,k:n.att,s:'Results posted at dawn'}));
+if(p===3)return st.next.map(n=>({t:`${cap1(n.g)} called`,b:`${K[n.att].s} challenges ${K[st.own[n.i]].s} for ${PNAME[n.i]}. To be decided tonight in the linked ${n.type}.${st.me&&(st.front||{})[n.i]?` ${K[st.me.k].s} support from your city: +${st.front[n.i]}.`:''}`,k:n.att,s:'Results posted at dawn'}));
 return[...(me?[{t:'Heard at the well',b:`They say that sixteen years ago, on the night ${me.name} was born, ${me.omen}. Now that one is grown, people have started counting.`,k:null,s:`Whispered in ${me.city}`}]:[]),...RUMOUR.map((b,i)=>({t:['Heard on the road','Heard in the market','Heard at the docks'][i],b,k:null,s:'Unsigned'}))]}
+/* the day's notices: four a day, drawn from what the player's realm and city are living through. Three decisions and one small contest. Results feed the realm's great work and tonight's border games. */
+const WORKS={C:[['the new Ledger Hall','Kell'],['the Saltmarch sea wall','Saltmarch'],['the Merrowgate granaries','Merrowgate']],V:[['the Longbow Hall','Thornhallow'],['the Ashbourne waystones','Ashbourne'],['the Wrensford mill','Wrensford']],O:[['the Iskarr fair grounds','Iskarr'],['the Dunmere wells','Dunmere'],['the Harrowfield watchtowers','Harrowfield']],H:[['the Great Lantern of Mirefast','Mirefast'],['the Candlewick chapterhouse','Candlewick'],['the Lanternhold causeway','Lanternhold']],S:[['the Gullhaven lighthouse','Gullhaven'],['the Brine dry docks','Brine'],['the Port Ardent harbour chain','Port Ardent']],N:[['the deep shaft at Rimeholt','Rimeholt'],['the Skarrow longhouse','Skarrow'],['the ice hall of Grey Hesk','Grey Hesk']]};
+const COURT={C:'the Ledger Court',V:'the Prince\'s wardens',O:'the Council of Riders',H:'the lantern priests',S:'the Tide Senate',N:'the Queen\'s reeves'};
+const SKIN={tourney:['The Tourney at {city}','Couch your lance','Strike as the point crosses the gold. Three passes, each one faster.','lance'],siege:['Siege drill at {prov}','Loose the arm','Release as the arm swings through the mark. Three shots, each one faster.','shot'],'caravan run':['The caravan to {prov}','Strike the bargain','Stop the scale on the fair price. Three deals, each one quicker.','deal'],'long hunt':['The long hunt near {city}','Throw the spear','Throw as the quarry crosses the gold. Three throws, each one faster.','throw']};
+const LOCAL={C:[{t:'A disputed barge',b:'Two grain houses of {city} claim the same barge, and the Ledger Court needs a witness who saw it moor.',o:[['Swear to what you saw','The court thanks you, and enters your name as an honest witness.',{fav:2}],['Sell your word to the richer house','The richer house pays well. The other will remember.',{coin:3,fav:-1}],['Keep out of it','The case drags on without you.',{}]]}],
+V:[{t:'A dying oath-tree',b:'An oath-tree outside {city} is dying. Its old marks could be recut on a sapling, or left for the wood to keep.',o:[['Recut the marks','You spend a day with a knife and a ladder. Forty names will outlast the tree.',{ren:1,fav:1}],['Let the wood remember','The wardens nod. Some things are meant to end.',{fav:2}],['Sell the timber','Oath-wood fetches a price, and a few cold looks.',{coin:3,fav:-2}]]}],
+O:[{t:'A white foal',b:'A foal was born white in a herd near {city}. Some riders call it a blessing, others want it sold east before it brings bad luck.',o:[['Claim it for the clan','The foal is yours to raise. The old riders approve.',{ren:2}],['Sell it east','Eastern traders pay in good silver.',{coin:4,fav:-1}],['Leave it to the herd','The herd keeps it. So does the story.',{fav:1}]]}],
+H:[{t:'A candle gone out',b:'A widow\'s candle in {city} has gone out. The priests say it must be relit from the flame at Lanternhold, days away.',o:[['Carry the flame yourself','You walk there and back. The whole street turns out to watch it lit.',{ren:2,fav:1}],['Pay a pilgrim to go','Two marks, and it is done properly.',{coin:-2,fav:2}],['Light it from your own','It burns just the same, though the priests frown.',{fav:-1,ren:1}]]}],
+S:[{t:'A seat for a day',b:'The harbour of {city} votes on its dues tomorrow. Any citizen with a ship may sit, and a captain offers you the loan of his.',o:[['Vote to lower the dues','The small boats cheer you down the quay.',{ren:2}],['Vote to raise them','The counting-houses remember a friend.',{coin:2,fav:1}],['Sell the borrowed seat','A merchant pays handsomely to sit in your place.',{coin:4,fav:-1}]]}],
+N:[{t:'The ice road',b:'The lake road out of {city} is thin this winter. A southern merchant offers good coin for a guide across.',o:[['Guide him across','The ice holds. He pays, and tells everyone in the south.',{coin:3,ren:1}],['Refuse him','Winter is a teacher. He waits for the thaw.',{fav:1}],['Send him the long way','He curses you, but he lives.',{ren:1}]]}],
+any:[{t:'A debt at the inn',b:'A traveller at the inn in {city} cannot pay his bill, and the innkeeper wants him put in the stocks.',o:[['Pay it for him','He leaves you a name to ask for, if you ever reach the coast.',{coin:-2,ren:2}],['Let {court} decide','Justice is slow, but it is seen to be done.',{fav:1}],['Look the other way','Not your bill, not your business.',{}]]},
+{t:'A letter without a seal',b:'A letter was left under your door naming a house in {seat} as traitors to the crown.',o:[['Carry it to {court}','They read it twice, and thank you by name.',{fav:2}],['Burn it','Whatever it was, it is ash now.',{ren:1}],['Find who wrote it','You spend the day asking. Someone starts avoiding you.',{ren:2,fav:-1}]]},
+{t:'Fever in the lower town',b:'A fever is spreading through the lower streets of {city}. The healers are asking for hands and for herbs.',o:[['Work beside the healers','Long hours. People will remember who came.',{ren:2}],['Give coin for herbs','Two marks buys a cart of feverfew.',{coin:-2,fav:2}],['Keep away','You stay well. Others do not.',{}]]},
+{t:'Lost at the fair',b:'A child has been lost at the {city} fair, and the crier is offering a mark to whoever brings her home.',o:[['Search the stalls','You find her asleep under a cloth-seller\'s table.',{coin:1,ren:1}],['Ask the beggars','They saw everything. They always do.',{ren:2}],['Leave it to the watch','The watch finds her by nightfall.',{}]]}]};
+const WORKN=[{t:'Hands wanted',b:'{work} at {wcity} stands at {pct} of its mark. The works-master asks every household of {realm} for a day of labour, a cart of stone, or coin.',o:[['Give a day of labour','You haul stone until dark. Your mark is cut into the tally post.',{work:2,ren:1}],['Pay two marks toward the stone','Two marks buys a full cart from the quarry.',{coin:-2,work:3}],['Keep to your own affairs','Others will carry it. You keep your coin.',{coin:1}]]},
+{t:'Timber gone missing',b:'Timber meant for {work} has gone missing on the road to {wcity}. The works-master suspects the carters.',o:[['Ride the road and find it','You find it in a ditch, and the carter who put it there.',{work:2,ren:2}],['Report the carters to {court}','The carters are fined, and the timber is paid for twice.',{work:1,fav:2}],['Say nothing','The work waits a few days longer.',{}]]},
+{t:'The works-master asks',b:'The works-master of {wcity} must choose: build {work} quickly with green timber, or wait for seasoned oak. Citizens may give their voice.',o:[['Build it quickly','Hammers ring through the night.',{work:3,fav:-1}],['Wait for the oak','Slower, but it will stand a hundred years.',{work:1,ren:1,fav:1}],['Give no voice','The master decides without you.',{}]]}];
+const FRONTN=[{t:'Muster for {prov}',b:'{att} has called a {g} against {def} for {prov}, to be decided tonight. Every hand sent there weighs on the result.',o:[['Go yourself','You stand with the others when the horns sound.',{front:2,ren:2}],['Send bread to the camp','A day\'s bread for the riders of {realm}.',{coin:-1,front:1,fav:1}],['Stay home','The {g} goes on without you.',{coin:1}]]},
+{t:'A spy asking questions',b:'A stranger in {city} has been asking how many of {realm} will ride to {prov} tonight.',o:[['Follow and unmask them','You catch them at the stables, and {court} is grateful.',{front:1,ren:1,fav:1}],['Sell them false numbers','They pay in good coin for bad news.',{coin:3,front:1}],['Let it pass','They leave by the night road.',{}]]}];
+const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>{const d=new Date();d.setDate(d.getDate()+(st.dayShift||0));return d};
+const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const drng=s=>{let q=hsh(s)+1;return()=>(q=q*16807%2147483647)/2147483647};
+const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m);
+function work(k){st.works=st.works||{};const w=st.works[k]||(st.works[k]={i:0,start:dayKey(today()),mine:0});const [n,c]=WORKS[k][w.i%3];const pct=Math.min(100,Math.round(14+daysBetween(w.start,dayKey(today()))*11+w.mine*2+hsh(k+w.i)%9));return{...w,n,c,pct}}
+function checkWork(k){const w=work(k);if(w.pct<100)return null;addLog({k,where:w.c,p:`${cap1(w.n)} at ${w.c} was finished, raised stone by stone by the players of ${K[k].s}${w.mine&&st.me?`, ${st.me.name} among them`:''}.`,ch:`The Raising of ${cap1(w.n.replace(/^the /,''))}`,sc:`The last stone set at ${w.c}`});st.works[k]={i:w.i+1,start:dayKey(today()),mine:0};return w}
+function myFront(){const me=st.me,mine=st.next.find(n=>n.att===me.k||st.own[n.i]===me.k);if(mine)return mine;const Cn=contested(),hit=Cn.find(([i,f])=>st.own[i]===me.k)||Cn.find(([i,f])=>f.some(j=>st.own[j]===me.k));if(!hit)return null;const [i,foes]=hit,att=st.own[i]===me.k?st.own[foes[0]]:me.k,[g,type]=GAMES[hsh(PNAME[i])%4],n={i,att,g,type};st.next.push(n);return n}
+function ensureDaily(){const me=st.me;if(!me)return null;const key=dayKey(today());if(st.daily&&st.daily.key===key&&st.daily.who===me.name)return st.daily;
+const R=drng(key+me.k+me.city),pk=a=>a[Math.floor(R()*a.length)],w=work(me.k),v={city:me.city,seat:K[me.k].seat,realm:K[me.k].s,court:COURT[me.k],work:w.n,wcity:w.c,pct:w.pct+'%'};
+const mk=(tpl,tag,extra={})=>{const vv={...v,...extra};return{tag,t:fill(tpl.t,vv),b:fill(tpl.b,vv),o:tpl.o.map(([l,r,fx])=>({l:fill(l,vv),r:fill(r,vv),fx})),k:tag==='work'?me.k:extra.sealK||null,s:tag==='work'?`Posted by the works-master of ${w.c}`:tag==='front'?`Posted at ${me.city} by order of ${K[me.k].s}`:`Pinned in ${me.city}`,share:tpl.o.map(()=>.2+R()),crowd:60+Math.floor(R()*340)}};
+const pool=[...(LOCAL[me.k]||[]),...LOCAL.any],N=[];N.push(mk(pk(pool),'local'));N.push(mk(pk(WORKN),'work'));
+const f=myFront();if(f){const def=st.own[f.i];N.push(mk(pk(FRONTN),'front',{prov:PNAME[f.i],att:K[f.att].s,def:K[def].s,g:f.g,sealK:me.k}));N[N.length-1].prov=f.i}else N.push(mk(pk(LOCAL.any.filter(x=>x.t!==N[0].t)),'local'));
+const gtype=f?f.g:pk(GAMES)[0],sk=SKIN[gtype],gv={...v,prov:f?PNAME[f.i]:me.city};
+N.push({tag:'game',kind:gtype,t:fill(sk[0],gv),b:sk[2],verb:sk[1],unit:sk[3],s:f?`Fought for ${PNAME[f.i]}, on behalf of ${K[me.k].s}`:`Open to all of ${me.city}`,k:me.k,prov:f?f.i:null,zones:[0,1,2].map(()=>.22+R()*.56),crowd:80+Math.floor(R()*240)});
+st.daily={key,who:me.name,N,ans:{},done:false};return st.daily}
+const openCount=()=>{if(!st.me)return 0;const D=ensureDaily();return D.N.filter((n,i)=>D.ans[i]==null).length};
+const fxTxt=fx=>[fx.coin?`${fx.coin>0?'+':''}${fx.coin} marks`:'',fx.ren?`${fx.ren>0?'+':''}${fx.ren} renown`:'',fx.fav?`${fx.fav>0?'+':''}${fx.fav} favour`:'',fx.work?`+${fx.work} to the work`:'',fx.front?`+${fx.front} at the front`:''].filter(Boolean).join(' · ');
+function applyFx(fx,n){const S=st.stats=st.stats||{coin:10,ren:0,fav:0};S.coin=Math.max(0,S.coin+(fx.coin||0));S.ren+=fx.ren||0;S.fav+=fx.fav||0;
+if(fx.work){st.works[st.me.k].mine+=fx.work}
+if(fx.front&&n.prov!=null){st.front=st.front||{};st.front[n.prov]=(st.front[n.prov]||0)+fx.front}}
+function answer(i,j){const D=st.daily,n=D.N[i];if(D.ans[i]!=null)return;D.ans[i]=j;const fx=n.o[j].fx;applyFx(fx,n);tone(523,.22,'triangle',.035);tone(784,.35,'sine',.02);
+const done_=checkWork(st.me.k);finishDay();renderAll();save();
+if(done_&&!busy)cine(`${K[st.me.k].s} · ${done_.c}`,`${cap1(done_.n)} is finished`,`The last stone is set. Your labour is cut into the tally post.`,3600)}
+function finishDay(){const D=st.daily;if(D.done||D.N.some((n,i)=>D.ans[i]==null))return;D.done=true;const S=st.stats,sk=st.streak=st.streak||{last:null,n:0};sk.n=sk.last&&daysBetween(sk.last,D.key)===1?sk.n+1:sk.last===D.key?sk.n:1;sk.last=D.key;
+const picks=D.N.filter(n=>n.tag!=='game').map(n=>`“${n.o[D.ans[D.N.indexOf(n)]].l}”`);
+addLog({k:st.me.k,where:st.me.city,p:`A day in ${st.me.city}. ${st.me.name} answered the board: ${picks.join(', ')}; and scored ${D.ans[3]} of 9 in the ${D.N[3].kind}.`});
+if(!busy)setTimeout(()=>cine(`${st.me.city} · day ${sk.n} in a row`,`The day's work is done`,`New notices are pinned at dawn. Tonight's games will weigh what you gave.`,3800),400)}
+/* contest: a needle sweeps a track, strike when it is over the gold. three rounds, faster each time. */
+let gameRun=null;
+function playRound(i){const D=st.daily,n=D.N[i],el=$('gm'+i);if(!el||gameRun)return;n.hits=n.hits||[];const r=n.hits.length;if(r>=3)return;
+const tr=el.querySelector('.track'),nd=el.querySelector('.needle'),zn=el.querySelector('.zone'),btn=el.querySelector('.strike'),zw=[.2,.15,.11][r],zc=n.zones[r];
+zn.style.left=(zc-zw/2)*100+'%';zn.style.width=zw*100+'%';const sp=[.62,.85,1.1][r];let t0=performance.now(),pos=0;btn.textContent=n.verb+'!';btn.classList.add('hot');
+const loop=now=>{const ph=((now-t0)/1000*sp)%2;pos=ph<1?ph:2-ph;nd.style.left=pos*100+'%';gameRun.raf=requestAnimationFrame(loop)};gameRun={i,raf:requestAnimationFrame(loop),hit:()=>{cancelAnimationFrame(gameRun.raf);gameRun=null;const d=Math.abs(pos-zc),sc=d<zw*.18?3:d<zw*.5?2:d<zw*.9?1:0;n.hits.push(sc);tone([196,262,330,523][sc],.4,'triangle',.05);
+if(n.hits.length>=3){const tot=n.hits.reduce((a,b)=>a+b,0);n.score=tot;const fx={ren:Math.round(tot/3),coin:tot>=6?3:1,front:n.prov!=null&&tot>=6?1:0};n.fx=fx;applyFx(fx,n);D.ans[i]=tot;finishDay();renderAll();save()}else renderBoard()}}}
+function boardToday(){const me=st.me;if(!me)return`<div class="nt" style="--r:-.6deg"><div class="pin"><h4>The board is waiting</h4><p>Notices are pinned for those counted grown. Come of age in one of the six realms, and each morning this board will hold four notices from your city: three choices and one contest.</p><button class="btn hot" id="toLife">Come of age</button></div></div>`;
+const D=ensureDaily(),w=work(me.k),S=st.stats||{coin:10,ren:0,fav:0},left=D.N.filter((n,i)=>D.ans[i]==null).length,wd=today().toLocaleDateString('en-GB',{weekday:'long'});
+let h=`<div class="plaque"><div class="ph"><span>${wd}'s notices, ${me.city}</span><b>${D.N.length-left} of ${D.N.length}</b></div><div class="tally">${D.N.map((n,i)=>`<i class="${D.ans[i]!=null?'on':''}"></i>`).join('')}</div>
+<div class="wk"><small>What ${K[me.k].s} is building</small><strong>${cap1(w.n)}${w.n.includes(w.c)?'':', '+w.c}</strong><span class="bar"><i style="width:${w.pct}%;background:${col(me.k)}"></i></span><em>${w.pct}% raised · your share: ${w.mine} ${w.mine===1?'day':'days'} of labour</em></div>
+<div class="stt"><span><b>${S.coin}</b> marks</span><span><b>${S.ren}</b> renown</span><span><b>${S.fav}</b> favour</span><span><b>${st.streak?.n||0}</b> ${st.streak?.n===1?'day':'days'} running</span></div></div>`;
+if(D.done){const ms=new Date(today().getFullYear(),today().getMonth(),today().getDate()+1)-new Date(Date.now()+(st.dayShift||0)*864e5),hh=Math.floor(ms/36e5),mm=Math.floor(ms%36e5/6e4);h+=`<div class="nt" style="--r:.4deg"><div class="pin done"><h4>The day's work is done</h4><p>Your choices are entered in the chronicle, and what you gave is counted toward ${w.n} and tonight's games. Fresh notices are pinned at dawn, in about ${hh} hours ${mm} minutes.</p></div></div>`}
+h+=D.N.map((n,i)=>{const a=D.ans[i],rot=[-1.1,.8,-.5,1.2][i%4];
+if(n.tag==='game'){const hits=n.hits||[];return`<div class="nt" style="--r:${rot}deg"><div class="pin game" id="gm${i}"><h4>${n.t}</h4><p>${n.b}</p>
+${a==null?`<div class="track"><span class="zone" style="left:${(n.zones[hits.length%3]-.1)*100}%;width:20%"></span><span class="needle" style="left:0"></span></div><div class="hits">${[0,1,2].map(r=>`<span>${hits[r]!=null?['Miss','Grazed','Struck','Clean strike'][hits[r]]:'·'}</span>`).join('')}</div><button class="opt strike" data-g="${i}">${hits.length?`Next ${n.unit} · ${3-hits.length} left`:`Take your place`}</button>`
+:`<div class="res"><b>${a} of 9</b> · ${n.hits.map(x=>['Miss','Grazed','Struck','Clean strike'][x]).join(', ')}<br>${(()=>{const better=Math.round(n.crowd*Math.max(.02,(9-a)/11));return`You placed ${better} of ${n.crowd} in ${me.city} today.`})()}<br><span class="fx">${fxTxt(n.fx||{})}</span></div>`}
+<small>${n.s}</small><span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span></div></div>`}
+const tot=n.share.reduce((x,y)=>x+y,0);
+return`<div class="nt" style="--r:${rot}deg"><div class="pin${a!=null?' answered':''}"><h4>${n.t}</h4><p>${n.b}</p>
+${a==null?`<div class="opts">${n.o.map((o,j)=>`<button class="opt" data-n="${i}" data-o="${j}"><span>${o.l}</span><em>${fxTxt(o.fx)||'No cost, no gain'}</em></button>`).join('')}</div>`
+:`<div class="res"><b>You chose: ${n.o[a].l}.</b> ${n.o[a].r}<br><span class="fx">${fxTxt(n.o[a].fx)||'Nothing gained, nothing lost'}</span></div><div class="crowd"><small>${n.crowd} others in ${me.city} answered</small>${n.o.map((o,j)=>{const p=Math.round(n.share[j]/tot*100);return`<div class="cr${j===a?' me':''}"><span>${o.l}</span><i><b style="width:${p}%;background:${j===a?col(me.k):'#8a6c3a'}"></b></i><em>${p}%</em></div>`}).join('')}</div>`}
+<small>${n.s}</small>${n.k?`<span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span>`:''}</div></div>`}).join('');
+return h}
+function save(){try{localStorage.setItem('bw-save-1',JSON.stringify(st))}catch(e){}}
+function loadSave(){try{return JSON.parse(localStorage.getItem('bw-save-1')||'null')||{}}catch(e){return{}}}
+
 function renderBoard(){$('signs').innerHTML=PAGES.map((p,i)=>`<button aria-pressed="${i===bpage}" data-p="${i}">${p}</button>`).join('');
-const N=notices(bpage);$('pins').innerHTML=(N.map((n,i)=>`<div class="nt" style="--r:${[-1.2,.9,-.6,1.4,-.9][i%5]}deg"><div class="pin"><h4>${n.t}</h4><p>${n.b}</p><small>${n.s}</small>${n.k?`<span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span>`:''}</div></div>`).join('')||'<div class="nt"><div class="pin"><p>Nothing is pinned here yet.</p></div></div>')+(bpage===3?`<button class="btn hot" id="tally2">Tally tonight's linked games</button>`:'');
+if(bpage===0){$('pins').innerHTML=boardToday()+(st.me?`<button class="demo" id="demoDay">Demo only: skip ahead to tomorrow's notices</button>`:'');$('toLife')?.addEventListener('click',()=>setTab('life'));$('demoDay')?.addEventListener('click',()=>{if(gameRun){cancelAnimationFrame(gameRun.raf);gameRun=null}st.dayShift=(st.dayShift||0)+1;checkWork(st.me.k);renderAll();save()});return}
+const N=notices(bpage-1);$('pins').innerHTML=(N.map((n,i)=>`<div class="nt" style="--r:${[-1.2,.9,-.6,1.4,-.9][i%5]}deg"><div class="pin"><h4>${n.t}</h4><p>${n.b}</p><small>${n.s}</small>${n.k?`<span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span>`:''}</div></div>`).join('')||'<div class="nt"><div class="pin"><p>Nothing is pinned here yet.</p></div></div>')+(bpage===4?`<button class="btn hot" id="tally2">Tally tonight's linked games</button>`:'');
 $('tally2')?.addEventListener('click',()=>{scrollTo({top:0,behavior:'smooth'});tally()})}
-$('signs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bpage=+b.dataset.p;renderBoard()}});
+$('signs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(gameRun){cancelAnimationFrame(gameRun.raf);gameRun=null}bpage=+b.dataset.p;renderBoard()}});
+$('pins').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;if(b.dataset.n!=null)return answer(+b.dataset.n,+b.dataset.o);if(b.dataset.g!=null){const i=+b.dataset.g;if(gameRun&&gameRun.i===i)gameRun.hit();else playRound(i)}});
 function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.pg').forEach(p=>p.hidden=p.id!=='pg-'+t)}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
 function renderAll(){const cnt={};KK.forEach(k=>cnt[k]=0);st.own.forEach(o=>cnt[o]++);const N=SITES.length;
@@ -535,7 +637,7 @@ $('realms').innerHTML=KK.map(k=>`<button class="realm" data-k="${k}" aria-expand
 $('datel').textContent=dateStr();$('soulc').textContent=st.souls.toLocaleString('en-US');
 $('feed').innerHTML=st.log.slice(-40).reverse().map((e,i)=>`<div class="entry${i===0&&e.fresh?' new':''}" style="--c:${col(e.k)}"><div class="d">${e.date} · ${e.where}</div><p>${e.p}</p></div>`).join('')||'<p class="note">Nothing has happened yet.</p>';
 const ch=st.log.filter(e=>e.ch);$('chaps').innerHTML=ch.map((e,i)=>`<div class="chap"><span class="n">${i+1}</span><b>${e.ch}</b><small>Episode scene: ${e.sc}</small></div>`).join('')||'<p class="note">No chapters yet.</p>';
-renderLife();renderBoard();paint()}
+renderLife();renderBoard();paint();const oc=openCount();document.querySelector('#tabs [data-t=board]').innerHTML='Notice board'+(oc?`<span class="dot" aria-label="${oc} open notices">${oc}</span>`:'');save()}
 $('realms').addEventListener('click',e=>{const b=e.target.closest('.realm');if(b)selRealm(b.dataset.k,true)});
 function selRealm(k,flyTo){selK=selK===k&&!flyTo?null:k;if(!flyTo)setTab('realms');renderAll();if(flyTo&&!busy){const c=CITY.find(c=>c.cap&&c.k===k);fly(near(c.x,c.y,600,(c.x-800)/900),1700);if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'})}}
 const cine=async(a,b,c,ms=2800)=>{$('cards').textContent=a;$('cardb').textContent=b;$('cardp').textContent=c||'';$('card').classList.add('on');await sleep(ms);$('card').classList.remove('on')};
@@ -551,13 +653,13 @@ addLog({k,where:city.n,p:`${me.name} of House ${me.house}, ${me.station}, came o
 await sleep(4600);renderAll();await sleep(900);await fly(fullView(),2400);busy=false}
 function contested(){const out=[];SITES.forEach((s,i)=>{if(capIdx.has(i))return;const foes=NB[i].filter(j=>st.own[j]!==st.own[i]);if(foes.length)out.push([i,foes])});return out}
 async function tally(){if(busy)return;busy=true;const b=$('tally');b.disabled=true;b.textContent='Tallying';st.month++;st.year++;peek=null;st.day=1+Math.floor(rnd()*27);const sched=st.next.slice();
-for(const n of sched){const i=n.i,att=n.att,def=st.own[i],g=n.g,type=n.type;if(att===def)continue;const win=rnd()<.68;const s=SITES[i];const place=PNAME[i];
+for(const n of sched){const i=n.i,att=n.att,def=st.own[i],g=n.g,type=n.type;if(att===def)continue;const sp=(st.front||{})[i]||0,mk_=st.me&&sp&&(att===st.me.k||def===st.me.k);let pw=.68;if(mk_)pw=att===st.me.k?Math.min(.93,pw+.08*sp):Math.max(.2,pw-.08*sp);const win=rnd()<pw;if(sp)delete st.front[i];const aid=mk_?` ${st.me.name} and the others who answered the muster at ${st.me.city} were counted in it.`:'';const s=SITES[i];const place=PNAME[i];
 await fly(near(s.x,s.y,580,(rnd()-.5)*1.2),2000);ripple(s.x,s.y,att,18,3);tone(win?392:220,.6);
 if(win){tone(131,1.6,'sine',.08);cine(`Linked ${type} result · ${dateStr()}`,`${K[att].s} takes ${place}`,`The ${g} went to the ${K[att].n}.`,2600);fly({yaw:C.yaw+.35,dist:500},2600);await flood(i,att);st.own[i]=att;paint();
 let p=`${K[att].s} players won the ${g} for ${place} in the linked ${type}. The banners of ${K[def].s} came down by nightfall, and the colours of ${K[att].s} now run to the new border.`;
-if(st.me&&st.me.k===def)p+=` Word of the loss reached ${st.me.name} in ${st.me.city}.`;
+if(st.me&&st.me.k===def)p+=` Word of the loss reached ${st.me.name} in ${st.me.city}.`;p+=aid;
 addLog({k:att,att,def,place,where:cap1(place),p,ch:pick([`The Fall of ${cap1(place)}`,`${K[att].s} Rides to ${cap1(place)}`,`Banners over ${cap1(place)}`]),sc:`${K[att].s} claims ${place} from ${K[def].s}`})}
-else addLog({k:def,where:cap1(place),p:`${K[att].s} players pressed the ${g} for ${place} in the linked ${type}, but the defenders of ${K[def].s} held.`});
+else addLog({k:def,where:cap1(place),p:`${K[att].s} players pressed the ${g} for ${place} in the linked ${type}, but the defenders of ${K[def].s} held.${aid}`});
 renderAll();await sleep(1500)}
 rollNext();renderAll();await fly(fullView(),2200);b.disabled=false;b.textContent="Tally tonight's linked games";busy=false}
 /* music: original Varrowen theme, starts on the first tap because browsers block sound before one */
@@ -573,7 +675,7 @@ $('enter').onclick=e=>{e.stopPropagation();go(true)};$('enterq').onclick=e=>{e.s
 const p=bgm.play();if(p&&p.then)p.then(()=>{fadeTo(.5);intro(false)}).catch(()=>{G.hidden=false;$('enter').focus()});else{G.hidden=false}}
 bgm.addEventListener('error',()=>{mb.hidden=true});
 $('tally').addEventListener('click',tally);$('whole').addEventListener('click',()=>{if(!busy)fly(fullView(),1600)});
-setInterval(()=>{if(busy||introOn||document.hidden||!st)return;const c=pick(CITY);const k=cityRealm(c);st.souls++;ripple(c.x,c.y,k,8,2);const nb={n:mkName(k),h:pick(K[k].h),c:c.n,k,d:dateStr()};st.births.push(nb);if(st.births.length>8)st.births.shift();if(tab==='board'&&bpage===1)renderBoard();
+setInterval(()=>{if(busy||introOn||document.hidden||!st)return;const c=pick(CITY);const k=cityRealm(c);st.souls++;ripple(c.x,c.y,k,8,2);const nb={n:mkName(k),h:pick(K[k].h),c:c.n,k,d:dateStr()};st.births.push(nb);if(st.births.length>8)st.births.shift();if(tab==='board'&&bpage===2)renderBoard();
 $('soulc').textContent=st.souls.toLocaleString('en-US');$('latest').textContent=`Just come of age: ${nb.n} of House ${nb.h}, in ${c.n}`},3200);
 function intro(skip){const I=$('intro');I.style.display='';I.classList.remove('done');I.querySelectorAll('.ln').forEach(l=>l.classList.remove('on','off'));
 if(skip||RM){I.classList.add('done');I.style.display='none';Object.assign(C,fullView());riseT0=1;return}
@@ -590,7 +692,7 @@ st.log.forEach(e=>delete e.fresh);st.day=9;rollNext()}
 $('restart').addEventListener('click',()=>{if(busy)return;tok++;seed=4120612;st=fresh();seedHistory();selK=null;birthK='fate';peek=null;drawYou(null);renderAll();bgm.currentTime=0;musicGo();intro(false);scrollTo(0,0)});
 function start(data){if(data&&Array.isArray(data.own)&&data.own.length===SITES.length){st=data;st.year=st.year||412;st.births=st.births||[];if(st.me&&cityBy(st.me.city)){st.me.by=st.me.by||st.year-AGE0;st.me.story=st.me.story||[];drawYou(cityBy(st.me.city))}else st.me=null;if(!st.next||!st.next.length)rollNext()}else{st=fresh();seedHistory()}
 renderAll();$('load').remove();requestAnimationFrame(frame);openGate()}
-hot?.ready?hot.ready(start):start(hot?.data??{});
+hot?.ready?hot.ready(d=>start(d&&d.own?d:loadSave())):start(hot?.data??loadSave());
 }
 setTimeout(()=>{try{if(!window.THREE)throw 0;build()}catch(e){console.error(e);$('load').textContent='This atlas needs WebGL, which this browser has turned off.'}},60);
 }
