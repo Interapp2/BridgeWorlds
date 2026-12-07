@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<radialGradient id="wood" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#4a3019"/><stop offset=".6" stop-color="#24160b"/><stop offset="1" stop-color="#0f0904"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e0a4"/><stop offset=".45" stop-color="#c99c4e"/><stop offset="1" stop-color="#6e4f22"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe9b6"/><stop offset="1" stop-color="#d9b066"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8893d"/><stop offset="1" stop-color="#6b4a1c"/></linearGradient>
+<radialGradient id="seal" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#e2604e"/><stop offset="1" stop-color="#7a1f1f"/></radialGradient>
+</defs>
+<circle cx="32" cy="32" r="31" fill="url(#wood)"/>
+<circle cx="32" cy="32" r="29.6" fill="none" stroke="url(#rim)" stroke-width="2.8"/>
+
+
+<polygon points="32,32 45.44,18.56 32.00,27.00" fill="#a98a5a"/>
+<polygon points="32,32 45.44,18.56 37.00,32.00" fill="#5e4526"/>
+<polygon points="32,32 45.44,45.44 37.00,32.00" fill="#a98a5a"/>
+<polygon points="32,32 45.44,45.44 32.00,37.00" fill="#5e4526"/>
+<polygon points="32,32 18.56,45.44 32.00,37.00" fill="#a98a5a"/>
+<polygon points="32,32 18.56,45.44 27.00,32.00" fill="#5e4526"/>
+<polygon points="32,32 18.56,18.56 27.00,32.00" fill="#a98a5a"/>
+<polygon points="32,32 18.56,18.56 32.00,27.00" fill="#5e4526"/>
+<polygon points="32,32 32.00,2.50 25.64,25.64" fill="url(#gl)"/>
+<polygon points="32,32 32.00,2.50 38.36,25.64" fill="url(#gd)"/>
+<polygon points="32,32 61.50,32.00 38.36,25.64" fill="url(#gl)"/>
+<polygon points="32,32 61.50,32.00 38.36,38.36" fill="url(#gd)"/>
+<polygon points="32,32 32.00,61.50 38.36,38.36" fill="url(#gl)"/>
+<polygon points="32,32 32.00,61.50 25.64,38.36" fill="url(#gd)"/>
+<polygon points="32,32 2.50,32.00 25.64,38.36" fill="url(#gl)"/>
+<polygon points="32,32 2.50,32.00 25.64,25.64" fill="url(#gd)"/>
+<circle cx="32" cy="32" r="4.4" fill="url(#seal)" stroke="#2a1608" stroke-width=".6"/>
+<circle cx="31" cy="31" r="1.2" fill="#f7c9a8" opacity=".55"/>
+</svg>
