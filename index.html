@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="photo-1">
+<meta name="build" content="cine-ui-1">
 <title>Bridge Worlds</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -228,6 +228,90 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:900px){html,body{height:auto}.app{grid-template-columns:minmax(0,1fr);height:auto}.stage{height:min(76svh,640px);min-height:420px}.panel{border-left:0;overflow:visible}.feed{max-height:none}}
 @media(max-width:600px){.sec{padding:18px 16px}.strip{padding:10px 16px 12px}.hud h1{font-size:38px}.souls{order:3}}
 @media(prefers-reduced-motion:reduce){.fog,.you{animation:none}.ln.on{animation-duration:.01s}}
+
+/* CINEMA HUD: the game screen is one full-bleed picture. The journal floats over it as dark glass, chrome is small tracked capitals, and in-world objects (the board, its notices) keep their own materials. */
+.btn{min-height:42px;padding:0 20px;border-radius:12px;border:1px solid rgba(255,240,210,.22);background:rgba(12,10,8,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:700 12px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);transition:background .25s,border-color .25s,transform .15s}
+.btn:hover{background:rgba(40,30,18,.7);border-color:rgba(214,180,110,.7)}
+.btn:active{transform:translateY(1px)}
+.btn.hot{background:linear-gradient(180deg,#f0d596,#c39a4e);color:#17100a;border-color:#f6e4b8;box-shadow:0 6px 24px rgba(214,170,90,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.hot:hover{background:linear-gradient(180deg,#f8e2ad,#d0a65a)}
+.ghost{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,240,210,.2);background:rgba(10,9,8,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:700 11px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e9dcbd;white-space:nowrap;transition:background .25s,border-color .25s,color .25s}
+.ghost:hover{background:rgba(40,30,18,.72);border-color:rgba(214,180,110,.7);color:#fff}
+.util{position:absolute;z-index:4;top:clamp(14px,3vh,30px);right:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;transition:right .7s cubic-bezier(.7,0,.2,1)}
+.grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.stage::after{background:radial-gradient(120% 100% at 50% 45%,transparent 50%,rgba(3,5,6,.72) 100%)}
+.hud h1{font-size:clamp(30px,3.1vw,46px);letter-spacing:.01em;text-shadow:0 2px 24px rgba(0,0,0,.7)}
+.hud p{margin-top:8px;font:700 11px/1.4 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#cdbb95}
+.hud b{color:#fff3d6;font-weight:700}
+.strip{background:linear-gradient(transparent,rgba(5,5,5,.78));padding:44px max(3vw,16px) clamp(16px,3vh,28px);gap:14px 22px;justify-content:flex-start;transition:right .7s cubic-bezier(.7,0,.2,1)}
+.souls{flex:0 1 auto;font-size:12.5px;color:#cbbd9c}
+.souls b{font:400 30px/1 "Instrument Serif",serif;color:#fff3d6;margin-right:4px}
+.lb.me{font:700 10.5px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;background:rgba(12,10,8,.6);color:#f6e4b8;border:1px solid #d6b46e;padding:4px 10px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lb.cap{font:700 11.5px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.panel{border:0;background:linear-gradient(180deg,rgba(17,14,11,.96),rgba(9,8,7,.98));box-shadow:none;scrollbar-width:thin;scrollbar-color:rgba(214,180,110,.35) transparent}
+.who{display:block;position:relative;height:390px;padding:0;overflow:hidden;background:#0c0a08}
+.who.empty{background:linear-gradient(180deg,rgba(8,7,6,.1),rgba(8,7,6,.2)),url(art/open/2.jpg) center 35%/cover}
+.who::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,7,0) 42%,rgba(10,8,7,.78) 74%,rgba(10,8,7,.98)),linear-gradient(90deg,color-mix(in oklab,var(--rc,#6b532c) 30%,transparent),transparent 55%);pointer-events:none}
+.por{position:absolute;inset:0}
+.por img.ph{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 4%;border:0;border-radius:0;box-shadow:none}
+.por svg{height:100%;width:auto;margin:0 auto;opacity:.9}
+.who.empty .por{display:none}
+.wtx{position:absolute;z-index:1;left:24px;right:24px;bottom:18px}
+.wtx small{font:700 11px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e3c27c}
+.wtx h2{font-size:clamp(40px,3.4vw,52px);margin:8px 0 2px;text-shadow:0 2px 24px #000}
+.wtx .hs{font:italic 18px/1.3 Newsreader,serif;color:#dccdaa}
+.tags{gap:6px;margin-top:12px}
+.tags span{font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border:1px solid rgba(255,240,210,.26);background:rgba(10,9,8,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tabs{padding:0 12px;border-top:0;border-bottom:1px solid rgba(255,240,210,.1);background:rgba(10,9,8,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabs button{min-height:52px;font:700 11px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;border-bottom-width:2px;color:#a99a7b}
+.pg{padding:24px 24px 30px}
+.pg h2{font-size:32px}
+.pg h3,.sec h3{font:700 11px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e3c27c;margin:0 0 14px}
+.note{font-size:13px;line-height:1.6;color:#a99a7b}
+.story{background:none;border:0;border-left:1px solid rgba(214,180,110,.45);box-shadow:none;padding:2px 0 2px 18px;margin:0 0 22px;color:#efe4cc;font:400 19px/1.45 "Instrument Serif",Georgia,serif}
+.story p{margin:0 0 12px}
+.story p:first-child::first-letter{font-size:3em;line-height:.8;padding:5px 8px 0 0;color:#e3c27c}
+.facts{grid-template-columns:8.5em minmax(0,1fr)}
+.facts dt,.facts dd{padding:11px 0;border-bottom:1px solid rgba(255,240,210,.09)}
+.facts dt{font:700 10.5px/1.9 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a99a7b}
+.pick{gap:8px;margin:0 0 16px}
+.pick button{position:relative;min-height:104px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:3px;padding:12px;border-radius:14px;border:1px solid rgba(255,240,210,.14);background:#14100c var(--ph) center/cover;overflow:hidden;font:inherit;text-align:left;filter:saturate(.75) brightness(.78);transition:filter .35s,border-color .35s,box-shadow .35s,transform .2s}
+.pick button::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,6,0) 20%,rgba(8,7,6,.9))}
+.pick button>*{position:relative}
+.pick button i{width:22px;height:3px;border-radius:2px;margin-bottom:3px}
+.pick button b{font:400 24px/1 "Instrument Serif",serif;color:#fff3d6;text-shadow:0 1px 10px #000}
+.pick button em{font:italic 13.5px/1.2 Newsreader,serif;color:#dccdaa}
+.pick button:hover{filter:none;transform:translateY(-1px)}
+.pick button[aria-pressed=true]{filter:none;background:#14100c var(--ph) center/cover;border-color:#e3c27c;box-shadow:0 0 0 1px #e3c27c,0 10px 28px rgba(0,0,0,.5)}
+.pick button.fate{grid-column:1/-1;min-height:72px}
+#born{width:100%;min-height:52px;font-size:13px}
+.ritefig,.homefig .ritefig{border:0;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.5),0 0 0 1px rgba(255,240,210,.14)}
+.ritefig figcaption{font:700 11px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:30px 14px 12px}
+.todo{border-radius:14px;border:1px solid rgba(214,180,110,.45);background:linear-gradient(120deg,rgba(214,180,110,.16),rgba(214,180,110,.04));padding:14px 16px}
+.todo b{font:400 23px/1.1 "Instrument Serif",serif;color:#fff3d6}
+.plaque{border-radius:14px;border:1px solid rgba(255,240,210,.14);box-shadow:none;background:rgba(14,10,7,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);margin:0 0 18px}
+.ph{font:700 11px/1.4 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.wk small{font:700 10.5px/1.4 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.board{border:0;border-radius:14px;box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 12px 30px rgba(0,0,0,.5)}
+.realm{border-radius:12px}.realm:hover{background:rgba(255,240,210,.05)}.realm[aria-expanded=true]{background:rgba(255,240,210,.07)}
+.entry p{font-size:18px}
+.card small{font:700 12px/1 Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e3c27c}
+#vista .vc small{font:700 12px/1 Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-bottom:8px}
+#cine{display:none}
+@media(min-width:901px){
+.app{display:block;position:relative}
+.stage{position:absolute;inset:0}
+.panel{position:absolute;z-index:8;top:16px;right:16px;bottom:16px;width:408px;border:1px solid rgba(214,180,110,.24);border-radius:22px;background:linear-gradient(180deg,rgba(17,14,11,.7),rgba(8,7,6,.84));-webkit-backdrop-filter:blur(28px) saturate(1.25);backdrop-filter:blur(28px) saturate(1.25);box-shadow:0 30px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,240,210,.1);transition:transform .7s cubic-bezier(.7,0,.2,1),opacity .5s}
+.who{border-radius:21px 21px 0 0}
+body.cine .panel,.stage:has(#vista.on)~.panel,.stage:has(.card.on)~.panel{transform:translateX(calc(100% + 40px));opacity:0;pointer-events:none}
+.stage:has(#vista.on) .card,.stage:has(.card.on) .card{padding-right:0}.stage:has(#vista.on) #vista .vc{right:max(3vw,20px)}.stage:has(#vista.on) .util,.stage:has(.card.on) .util{opacity:0;pointer-events:none}
+.strip{padding-right:456px}.util{right:440px}.card{padding-right:440px;transition:padding .7s}#vista .vc{right:460px}
+body.cine .strip{padding-right:max(3vw,16px)}body.cine .util{right:16px}body.cine .card{padding-right:0}body.cine #vista .vc{right:max(3vw,20px)}
+#cine{display:inline-flex;align-items:center}
+}
+@media(max-width:900px){.who{height:340px}.panel{border-top:1px solid rgba(214,180,110,.3)}.util{right:12px;top:12px;flex-direction:column;align-items:flex-end;gap:6px}.ghost{min-height:40px}.hud h1{font-size:32px}}
+@media(max-width:600px){.util{left:16px;right:16px;top:88px;flex-direction:row;justify-content:flex-start;align-items:center}.ghost{min-height:38px;padding:0 12px;font-size:10px}.strip{padding:36px 16px 14px}.pg{padding:20px 18px 26px}.wtx{left:18px;right:18px}.pick button{min-height:92px}.pick button b{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.panel,.strip,.util{transition:none}}
 </style>
 </head>
 <body>
@@ -247,15 +331,12 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <div class="app">
   <main class="stage" id="stage">
     <canvas id="gl" aria-label="3D atlas of the continent of Varrowen, its six realms and their cities"></canvas><div id="labels"></div><div id="load">Raising the continent</div>
-    <div class="hud"><h1>Bridge Worlds</h1><p>The Atlas of Varrowen · <b id="datel">Thawmonth, 412</b></p></div>
+    <div class="grain" aria-hidden="true"></div><div class="util"><button class="ghost" id="restart">Replay intro</button><button class="ghost" id="whole">Whole atlas</button><button class="ghost" id="music" aria-pressed="true" title="Varrowen main theme">Music: on</button><button class="ghost" id="cine" aria-pressed="false" title="Hide or show the journal">Hide journal</button></div><div class="hud"><h1>Bridge Worlds</h1><p>The Atlas of Varrowen · <b id="datel">Thawmonth, 412</b></p></div>
     <div id="vista" aria-hidden="true"><div class="vm"><img alt=""><video muted loop playsinline preload="none"></video></div><div class="vc"><small id="vks"></small><b id="vkb"></b><span id="vkp"></span><button class="btn" id="vback">Back to the atlas</button></div></div>
     <div class="card" id="card"><div><small id="cards"></small><b id="cardb"></b><span id="cardp"></span></div></div>
     <div class="strip">
       <div class="souls"><b id="soulc">0</b> souls came of age this season<br><span id="latest">Drag to travel, scroll to zoom, right-drag to turn</span></div>
-      <button class="btn" id="restart">Start from the beginning</button>
-      <button class="btn" id="whole">Whole atlas</button>
-<button class="btn" id="music" aria-pressed="true" title="Varrowen main theme">Music: on</button><audio id="bgm" src="varrowen-theme.mp3" loop preload="auto"></audio>
-      <button class="btn" id="tally">Tally tonight's linked games</button>
+      <button class="btn hot" id="tally">Tally tonight's linked games</button><audio id="bgm" src="varrowen-theme.mp3" loop preload="auto"></audio>
     </div>
   </main>
   <aside class="panel">
@@ -477,7 +558,8 @@ KK.forEach(k=>mkL(K[k].s,'rlm',KL[k][0],26,KL[k][1]));
 const youL=mkL('You','me',0,0,0);youL.off=true;
 /* camera */
 const PF=.9;const C={x:800,z:540,dist:1400,yaw:0,pitch:PF};
-const fullView=()=>{const a=cv.clientWidth/Math.max(1,cv.clientHeight),t=Math.tan(FOV*Math.PI/360);return{x:845,z:535,dist:Math.max(730/(t*a),500*Math.sin(PF)/t*1.3),yaw:0,pitch:PF}};
+const padR=()=>innerWidth>900&&!document.body.classList.contains('cine')?440:0;
+const fullView=()=>{const a=Math.max(320,cv.clientWidth-padR())/Math.max(1,cv.clientHeight),t=Math.tan(FOV*Math.PI/360);return{x:845,z:535,dist:Math.max(730/(t*a),500*Math.sin(PF)/t*1.3),yaw:0,pitch:PF}};
 const near=(x,z,dist=300,yaw=0)=>({x,z,dist,yaw,pitch:.62});
 let tok=0;function fly(to,dur=1600){const from={...C},me=++tok;return new Promise(res=>{if(RM||dur<20){Object.assign(C,to);return res()}const t0=performance.now();
 const step=n=>{if(me!==tok)return res();const t=Math.min(1,(n-t0)/dur),e=ease(t);for(const q in to)C[q]=from[q]+(to[q]-from[q])*e;t<1?requestAnimationFrame(step):res()};requestAnimationFrame(step)})}
@@ -495,7 +577,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();if(locked())return;tok++;zoom
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),v3=new THREE.Vector3();
 function pickAt(px,py){const r=cv.getBoundingClientRect();v2.set((px-r.left)/r.width*2-1,-((py-r.top)/r.height)*2+1);ray.setFromCamera(v2,camera);const o=ray.ray.origin,d=ray.ray.direction;if(d.y>=0)return;const t=(6-o.y)/d.y,x=o.x+d.x*t,z=o.z+d.z*t;{const hit=CITY.map(c=>[c,Math.hypot(c.x-x,c.y-z)]).sort((a,b)=>a[1]-b[1])[0];if(hit[1]<(hit[0].cap?30:22)){flyShow(hit[0],near(hit[0].x,hit[0].y,hit[0].cap?520:420,C.yaw),1300);return}}if(maskAt(x,z)<=0)return;
 let bi=0,bd=1e9;SITES.forEach((s,i)=>{const q=(s.x-x)**2+(s.y-z)**2;if(q<bd){bd=q;bi=i}});selRealm(st.own[bi],false)}
-function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const fd=.245/fullView().dist;scene.fog.density=fd;U.uFd.value=fd}
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;const pr=padR();if(pr)camera.setViewOffset(w,h,pr/2,0,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix();const fd=.245/fullView().dist;scene.fog.density=fd;U.uFd.value=fd}
 const roS=new ResizeObserver(()=>{size();if(!locked()&&C.dist>fullView().dist*.9)Object.assign(C,fullView())});roS.observe(cv);size();
 function labels(){const W=cv.clientWidth,Hc=cv.clientHeight,fd=fullView().dist;for(const L of LB){v3.set(L.x,L.y,L.z).project(camera);const on=!L.off&&v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05&&(L.kind!=='town'||C.dist<fd*(W<600?.5:.78))&&(L.kind!=='rlm'||C.dist>620)&&(L.kind!=='cap'||W>600||C.dist<fd*.8);
 L.el.style.opacity=on?1:0;if(on)L.el.style.transform=`translate(-50%,-50%) translate(${((v3.x*.5+.5)*W).toFixed(1)}px,${((-v3.y*.5+.5)*Hc).toFixed(1)}px)`}}
@@ -567,9 +649,9 @@ return `<svg viewBox="0 0 160 220" role="img" aria-label="${me?`Portrait of ${me
 const ageNow=()=>st.me?Math.max(0,st.year-st.me.by):0;
 function renderWho(){const me=st.me,a=me?(peek??ageNow()):0;
 $('who').innerHTML=`<div class="por">${photoPortrait(me,a)||portrait(me,a)}</div><div class="wtx">`+(me?`<small>${K[me.k].n}</small><h2>${me.name}</h2><p class="hs">of House ${me.house}</p><p class="tags"><span>Age ${a}</span><span>${stageOf(a)}</span><span>${TIERS[tierOf(me.station)]}</span></p>${peek!=null&&peek!==ageNow()?'<p class="hs">A glimpse of the years ahead</p>':''}`:`<small>The Rolls of Age</small><h2>You have not yet arrived</h2><p class="hs">Choose a realm, or let fate place you anywhere in Varrowen.</p>`)+`</div>`;
-$('who').style.setProperty('--rc',me?col(me.k):'#6b532c')}
+$('who').style.setProperty('--rc',me?col(me.k):'#6b532c');$('who').classList.toggle('empty',!me)}
 function renderLife(){const L=$('pg-life'),me=st.me;renderWho();
-const picker=`<div class="pick" id="bpick">${[...KK,'fate'].map(k=>`<button aria-pressed="${k===birthK}" data-k="${k}">${k==='fate'?'<span class="sw" style="background:conic-gradient(var(--C),var(--V),var(--O),var(--H),var(--S),var(--N),var(--C))"></span>Let fate decide':`<span class="sw" style="background:${col(k)}"></span>${K[k].s}`}</button>`).join('')}</div>`;
+const picker=`<div class="pick" id="bpick">${[...KK,'fate'].map(k=>k==='fate'?`<button class="fate" aria-pressed="${k===birthK}" data-k="fate" style="--ph:url(art/map-2k.jpg)"><i style="background:linear-gradient(90deg,var(--C),var(--V),var(--O),var(--H),var(--S),var(--N))"></i><b>Let fate decide</b><em>Anywhere in Varrowen</em></button>`:`<button aria-pressed="${k===birthK}" data-k="${k}" style="--ph:url(art/city/${K[k].seat.toLowerCase().replace(/[^a-z]/g,'')}.jpg)"><i style="background:${col(k)}"></i><b>${K[k].s}</b><em>${K[k].w}</em></button>`).join('')}</div>`;
 if(!me)L.innerHTML=`<h3>Where will you come of age?</h3>${picker}<button class="btn hot" id="born">Come of age in ${birthK==='fate'?'Varrowen':K[birthK].s}</button><p class="note">You arrive at sixteen, on the day your realm counts you as grown, with a name, a house, a station and sixteen years already behind you. Your station decides whether you stand there in rags or in furs, and you age as the years of the Reckoning pass.</p>`;
 else{const c=cityBy(me.city),rk=cityRealm(c),a=ageNow();const oc=openCount(),S=st.stats||{coin:10,ren:0,fav:0};L.innerHTML=(oc?`<button class="todo" id="todo"><div><b>${oc} ${oc===1?'notice awaits':'notices await'} you</b><br><span>Today's board in ${me.city}</span></div><span aria-hidden="true">→</span></button>`:'')+`<figure class="ritefig"><img src="art/rite/${me.k}${sexOf(me)}.jpg" alt="${cap1(RITE[me.k][0])} in ${K[me.k].s}" loading="lazy"><figcaption>${cap1(RITE[me.k][0])}</figcaption></figure><h3>Your story so far</h3><div class="story">${(me.story||[]).map(x=>`<p>${x}</p>`).join("")}</div><dl class="facts"><dt>Came of age</dt><dd>${me.date}, at ${RITE[me.k][0]}</dd><dt>Home</dt><dd>${c.n}, ${K[rk].s}${rk!==me.k?` <span style="color:var(--dim)">(once ${K[me.k].s})</span>`:''}</dd><dt>Station</dt><dd>${cap1(me.station)}</dd><dt>Standing</dt><dd>${TIERS[tierOf(me.station)]}</dd><dt>Gift</dt><dd>${me.gift}</dd><dt>Purse</dt><dd>${S.coin} silver marks</dd><dt>Renown</dt><dd>${S.ren}, with ${S.fav} favour at court</dd><dt>Omen</dt><dd>On the night you were born, ${me.omen}.</dd><dt>Realm</dt><dd>${K[me.k].n}, holding ${st.own.filter(o=>o===me.k).length} provinces</dd></dl>
 <label class="peek" for="peek">Glimpse the years ahead <b id="peekv">age ${peek??a}</b></label><input type="range" id="peek" min="${a}" max="80" value="${peek??a}">
@@ -731,6 +813,7 @@ function openGate(){const G=$('gate'),go=m=>{if(G.classList.contains('out'))retu
 $('enter').onclick=e=>{e.stopPropagation();go(true)};$('enterq').onclick=e=>{e.stopPropagation();go(false)};
 const p=bgm.play();if(p&&p.then)p.then(()=>{fadeTo(.5);intro(false)}).catch(()=>{G.hidden=false;$('enter').focus()});else{G.hidden=false}}
 bgm.addEventListener('error',()=>{mb.hidden=true});
+$('cine').addEventListener('click',()=>{const on=document.body.classList.toggle('cine');$('cine').setAttribute('aria-pressed',on);$('cine').textContent=on?'Show journal':'Hide journal';size();if(!busy&&!locked())fly(fullView(),1400)});
 $('tally').addEventListener('click',tally);$('whole').addEventListener('click',()=>{if(!busy)fly(fullView(),1600)});
 setInterval(()=>{if(busy||introOn||document.hidden||!st)return;const c=pick(CITY);const k=cityRealm(c);st.souls++;ripple(c.x,c.y,k,8,2);const nb={n:mkName(k),h:pick(K[k].h),c:c.n,k,d:dateStr()};st.births.push(nb);if(st.births.length>8)st.births.shift();if(tab==='board'&&bpage===2)renderBoard();
 $('soulc').textContent=st.souls.toLocaleString('en-US');$('latest').textContent=`Just come of age: ${nb.n} of House ${nb.h}, in ${c.n}`},3200);
