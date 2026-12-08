@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="favicon-1">
+<meta name="build" content="photo-1">
 <title>Bridge Worlds</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -108,7 +108,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .fog{animation:drift 40s ease-in-out infinite alternate}
 .fog:nth-child(2n){animation-duration:56s;animation-direction:alternate-reverse}
 @keyframes drift{to{transform:translateX(150px)}}
-.card{position:absolute;inset:0;z-index:4;display:grid;place-items:center;pointer-events:none}
+.card{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none}
 .card::before,.card::after{content:"";position:absolute;left:0;right:0;height:12%;background:#050909;transition:transform .7s cubic-bezier(.7,0,.2,1)}
 .card::before{top:0;transform:translateY(-100%)}
 .card::after{bottom:0;transform:translateY(100%)}
@@ -120,7 +120,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .card span{display:block;font:italic clamp(17px,1.8vw,22px)/1.4 Newsreader,serif;text-shadow:0 2px 16px #000}
 #intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(5,9,9,.5);transition:opacity 1.2s}
 #intro.done{opacity:0;pointer-events:none}
-#gate{position:fixed;inset:0;z-index:30;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 40%,rgba(20,14,8,.55),rgba(5,6,6,.94) 70%);transition:opacity 1s}#gate[hidden]{display:none}#gate.out{opacity:0;pointer-events:none}#gate small{display:block;font:400 15px "IM Fell English SC",serif;letter-spacing:.22em;color:#c9a75c;margin-bottom:10px}#gate h1{font:400 clamp(54px,9vw,112px)/1 "Instrument Serif",serif;color:#f3e6c8;margin:0 0 30px;text-shadow:0 4px 30px #000}#gate .btn{font-size:17px;padding:14px 30px}#gate .q{display:block;margin:18px auto 0;background:none;border:0;color:#a8977a;font:italic 15px "Instrument Serif",serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}#gate .q:hover,#gate .q:focus-visible{color:#f3e6c8}
+#gate{position:fixed;inset:0;z-index:30;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 45%,rgba(8,6,4,.25),rgba(4,4,4,.9) 78%),url(art/open/1.jpg) center/cover,#050505;transition:opacity 1s}#gate[hidden]{display:none}#gate.out{opacity:0;pointer-events:none}#gate small{display:block;font:400 15px "IM Fell English SC",serif;letter-spacing:.22em;color:#c9a75c;margin-bottom:10px}#gate h1{font:400 clamp(54px,9vw,112px)/1 "Instrument Serif",serif;color:#f3e6c8;margin:0 0 30px;text-shadow:0 4px 30px #000}#gate .btn{font-size:17px;padding:14px 30px}#gate .q{display:block;margin:18px auto 0;background:none;border:0;color:#a8977a;font:italic 15px "Instrument Serif",serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}#gate .q:hover,#gate .q:focus-visible{color:#f3e6c8}
 #intro .bt,#intro .bb{position:absolute;left:0;right:0;height:13vh;background:#050909;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
 #intro .bt{top:0}
 #intro .bb{bottom:0}
@@ -137,6 +137,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .skip{position:absolute;right:max(3vw,16px);bottom:calc(13vh + 16px);background:transparent;border:1px solid #8a6c3a;border-radius:999px;min-height:44px;padding:0 18px}
 .panel{overflow-y:auto;border-left:2px solid #5a4526;background:repeating-linear-gradient(91deg,rgba(0,0,0,.16) 0 2px,transparent 2px 11px),linear-gradient(180deg,#22170e,#130d08 60%);box-shadow:inset 8px 0 24px rgba(0,0,0,.5)}
 .who{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;padding:20px 22px 16px;background:radial-gradient(120% 140% at 0% 0%,color-mix(in oklab,var(--rc,#6b532c) 38%,transparent),transparent 70%)}
+.por img.ph{display:block;width:100%;aspect-ratio:160/220;object-fit:cover;object-position:50% 22%;border-radius:50% 50% 6px 6px/36% 36% 6px 6px;border:2.5px solid var(--gold);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),0 0 0 4px #1a110a,0 0 0 5px rgba(210,172,98,.4),0 8px 16px rgba(0,0,0,.6);background:#140d08}
 .por svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
 .wtx small{display:block;color:var(--gold);font:400 15px "IM Fell English SC",serif;letter-spacing:.04em}
 .wtx h2{font:400 clamp(30px,2.6vw,38px)/1 "Instrument Serif",serif;margin:4px 0 2px;text-wrap:balance}
@@ -156,7 +157,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .peek{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
 .peek b{color:var(--ink)}
 #peek{width:100%;height:44px;accent-color:var(--gold)}
-.board{background:repeating-linear-gradient(92deg,rgba(0,0,0,.2) 0 2px,transparent 2px 9px),repeating-linear-gradient(180deg,transparent 0 118px,rgba(0,0,0,.45) 118px 121px),linear-gradient(180deg,#5a3c22,#3d2715);border:7px solid #24160b;border-radius:5px;box-shadow:inset 0 0 34px rgba(0,0,0,.65),0 8px 18px rgba(0,0,0,.5);padding:14px 12px 16px}
+.board{background:repeating-linear-gradient(92deg,rgba(0,0,0,.2) 0 2px,transparent 2px 9px),repeating-linear-gradient(180deg,transparent 0 118px,rgba(0,0,0,.45) 118px 121px),linear-gradient(180deg,#5a3c22,#3d2715);background:linear-gradient(rgba(20,12,6,.18),rgba(20,12,6,.38)),url(art/board.jpg) center/cover,#3d2715;border:7px solid #24160b;border-radius:5px;box-shadow:inset 0 0 34px rgba(0,0,0,.65),0 8px 18px rgba(0,0,0,.5);padding:14px 12px 16px}
 .signs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px}
 .signs button{flex:1 1 30%;min-height:40px;padding:0 5px;font:400 14px "IM Fell English SC",serif;color:#f1e6cc;background:linear-gradient(#6d4a2a,#4d3219);border:1px solid #1d1209;border-radius:3px;box-shadow:0 2px 0 #1d1209}
 .signs button[aria-pressed=true]{background:linear-gradient(#e2c078,#b98f44);color:#1d1209}
@@ -196,6 +197,32 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .dot{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:5px;border-radius:10px;background:var(--gold);color:#1b1209;font:700 12px Manrope,sans-serif;vertical-align:2px}
 .todo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 16px;padding:12px 14px;border:1px solid #8a6c3a;border-radius:4px;background:linear-gradient(#2a1c10,#1a110a);text-align:left}.todo b{font:400 19px "IM Fell English SC",serif;color:var(--gold)}.todo span{font-size:13px;color:var(--dim)}
 .demo{display:block;margin:14px auto 0;background:none;border:0;color:#cdb98f;font-size:12.5px;text-decoration:underline;min-height:36px}
+
+/* PHOTO layer: city vistas, coming-of-age scenes and the opening film are photographs and film, not drawings */
+#vista{position:absolute;inset:0;z-index:5;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s;background:#050505;cursor:pointer}
+#vista.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
+#vista .vm{position:absolute;inset:0;overflow:hidden}
+#vista .vm img,#vista .vm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#vista.on .vm{animation:kb 16s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1.0)}}
+#vista video{opacity:0;transition:opacity 1s}#vista video.ready{opacity:1}
+#vista::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,3,.35),transparent 22%,transparent 48%,rgba(5,4,3,.88)),radial-gradient(130% 100% at 50% 42%,transparent 62%,rgba(0,0,0,.5));pointer-events:none}
+#vista .vc{position:absolute;left:max(3vw,20px);right:max(3vw,20px);bottom:clamp(20px,5vh,48px);z-index:1;display:grid;justify-items:start;gap:2px;cursor:default}
+#vista .vc small{font:400 17px "IM Fell English SC",serif;color:var(--gold);letter-spacing:.03em}
+#vista .vc b{font:400 clamp(44px,6.4vw,92px)/1 "Instrument Serif",serif;text-shadow:0 2px 30px #000;font-weight:400}
+#vista .vc span{font:italic clamp(16px,1.6vw,21px)/1.42 Newsreader,serif;max-width:52ch;text-shadow:0 1px 12px #000;color:#efe4cc}
+#vista .vc .btn{margin-top:16px}
+#vista.rite{cursor:default}#vista.rite .vc{display:none}#vista.rite::after{background:radial-gradient(120% 100% at 50% 45%,rgba(0,0,0,.15),rgba(0,0,0,.72))}
+#ivid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s}
+#ivid.on{opacity:1}
+#intro::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 100% at 50% 50%,rgba(0,0,0,.18),rgba(0,0,0,.62));pointer-events:none}
+#intro .lines,#intro .skip,#intro .bt,#intro .bb{z-index:2}
+#intro .lines{position:relative}
+#intro .ln{text-shadow:0 2px 34px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.6)}
+.ritefig{margin:0 0 16px;position:relative;border:1px solid #8a6c3a;box-shadow:0 0 0 3px #1a110a,0 0 0 4px #5a4526,0 8px 18px rgba(0,0,0,.55);overflow:hidden;border-radius:2px}
+.ritefig img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.ritefig figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;background:linear-gradient(transparent,rgba(8,5,3,.85));font:400 16px "IM Fell English SC",serif;color:#f1e6cc}
+.homefig{display:block;width:100%;padding:0;background:none;border:0;text-align:left;margin:0 0 16px}
 @media(max-width:900px){.panel{border-left:0;border-top:2px solid #5a4526;overflow:visible}.tabs{position:static}}
 @media(max-width:600px){.who{grid-template-columns:104px minmax(0,1fr);padding:16px}.pg{padding:16px 16px 24px}.tabs{padding:0 6px}.tabs button{font-size:15px}}
 @media(max-width:900px){html,body{height:auto}.app{grid-template-columns:minmax(0,1fr);height:auto}.stage{height:min(76svh,640px);min-height:420px}.panel{border-left:0;overflow:visible}.feed{max-height:none}}
@@ -206,6 +233,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <body>
 <div id="gate" hidden><div><small>The Atlas of Varrowen</small><h1>Bridge Worlds</h1><button class="btn hot" id="enter">Enter the atlas</button><button class="q" id="enterq">Enter without music</button></div></div>
 <div id="intro" aria-label="Opening titles">
+  <video id="ivid" muted playsinline preload="auto" poster="art/open/1.jpg"></video>
   <div class="bt"></div><div class="bb"></div>
   <div class="lines">
     <div class="ln">Varrowen keeps its own history.</div>
@@ -220,6 +248,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   <main class="stage" id="stage">
     <canvas id="gl" aria-label="3D atlas of the continent of Varrowen, its six realms and their cities"></canvas><div id="labels"></div><div id="load">Raising the continent</div>
     <div class="hud"><h1>Bridge Worlds</h1><p>The Atlas of Varrowen · <b id="datel">Thawmonth, 412</b></p></div>
+    <div id="vista" aria-hidden="true"><div class="vm"><img alt=""><video muted loop playsinline preload="none"></video></div><div class="vc"><small id="vks"></small><b id="vkb"></b><span id="vkp"></span><button class="btn" id="vback">Back to the atlas</button></div></div>
     <div class="card" id="card"><div><small id="cards"></small><b id="cardb"></b><span id="cardp"></span></div></div>
     <div class="strip">
       <div class="souls"><b id="soulc">0</b> souls came of age this season<br><span id="latest">Drag to travel, scroll to zoom, right-drag to turn</span></div>
@@ -340,7 +369,7 @@ if(m<=0)h=Math.max(-26,m*150)-.8;
 else{let d2=1e9;for(let k=0;k<spine.length;k+=2){const a=x-spine[k],b=y-spine[k+1],d=a*a+b*b;if(d<d2)d2=d}let M=Math.exp(-d2/2600);
 const ax=(x-695)/62,ay=(y-800)/40;M=Math.max(M,Math.exp(-(ax*ax+ay*ay))*.8);const bx=(x-1345)/40,by=(y-360)/85;M=Math.max(M,Math.exp(-(bx*bx+by*by))*.7);
 M=Math.min(1,M+sstep(330,140,y)*.56*fbm(x/75+3,y/75,3));Mt[q]=M;
-h=sstep(0,.1,m)*(2.4+14*fbm(x/170,y/170,4)+16*fbm(x/42,y/42,4)*sstep(.02,.25,m))+M*M*(16+140*ridged(x/95,y/95,5))*sstep(.01,.15,m);
+h=sstep(0,.1,m)*(2.4+14*fbm(x/170,y/170,4)+16*fbm(x/42,y/42,4)*sstep(.02,.25,m))+M*M*(14+104*ridged(x/95,y/95,5))*sstep(.01,.15,m);
 let r2=1e9;for(let k=0;k<rp.length;k+=2){const a=x-rp[k],b=y-rp[k+1],d=a*a+b*b;if(d<r2)r2=d}const rd=Math.sqrt(r2);Rd[q]=rd;
 if(rd<9&&M<.5)h=lerp(h,Math.max(.9,Math.min(h,h*.35+.6)),1-sstep(1.8,9,rd));
 for(const c of CITY){const d=Math.hypot(x-c.x,y-c.y);if(d<44)h=lerp(c.h0,h,sstep(15,44,d))}}
@@ -390,20 +419,23 @@ float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+7.3;a*=.5;}return s;}
 float cloud(vec2 p,float t){float d=fbm(p*.0042+t*vec2(.012,.004))+.22*fbm(p*.021-t*vec2(.01,.0));return smoothstep(.7,.95,d);}`;
 const SUN=new THREE.Vector3(-.68,.34,.4).normalize();
-const U={uT:{value:0},uSun:{value:SUN},uCam:{value:new THREE.Vector3()},uFog:{value:new THREE.Vector3(FOGC.r,FOGC.g,FOGC.b)},uFd:{value:.00011},uMask:{value:null},uFade:{value:1}};
+const U={uT:{value:0},uSun:{value:SUN},uCam:{value:new THREE.Vector3()},uFog:{value:new THREE.Vector3(FOGC.r,FOGC.g,FOGC.b)},uFd:{value:.00011},uMask:{value:null},uFade:{value:1},uPhoto:{value:new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1,THREE.RGBAFormat)},uPh:{value:0}};
 const tmat=new THREE.MeshStandardMaterial({vertexColors:true,map:tintTex,emissive:0xffffff,emissiveMap:emTex,emissiveIntensity:.55,roughness:.94,metalness:0});
-tmat.onBeforeCompile=s=>{s.uniforms.uT=U.uT;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
-s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;uniform float uT;\n'+NOISE).replace('#include <map_fragment>','vec4 tc=mapTexelToLinear(texture2D(map,vUv));diffuseColor.rgb*=mix(tc.rgb,vec3(1.),smoothstep(26.,64.,vWp.y)*.8);').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=(.8+.4*fbm(vWp.xz*.33))*(.88+.24*vn(vWp.xz*2.3))*(1.-.42*cloud(vWp.xz+vec2(180.,-120.),uT));')};
+tmat.onBeforeCompile=s=>{s.uniforms.uT=U.uT;s.uniforms.uPhoto=U.uPhoto;s.uniforms.uPh=U.uPh;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
+s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;uniform float uT,uPh;uniform sampler2D uPhoto;\n'+NOISE).replace('#include <map_fragment>','vec4 tc=mapTexelToLinear(texture2D(map,vUv));vec3 ph=pow(texture2D(uPhoto,vUv).rgb,vec3(2.2))*1.15;diffuseColor.rgb*=mix(vec3(1.),ph,uPh);diffuseColor.rgb*=mix(tc.rgb,vec3(1.),max(smoothstep(26.,64.,vWp.y)*.8,uPh*.3));').replace('#include <color_fragment>','#ifdef USE_COLOR\ndiffuseColor.rgb*=mix(vColor,vec3(1.),uPh);\n#endif\ndiffuseColor.rgb*=mix((.8+.4*fbm(vWp.xz*.33))*(.88+.24*vn(vWp.xz*2.3)),1.,uPh)*(1.-.42*cloud(vWp.xz+vec2(180.,-120.),uT));')};
 const terrain=new THREE.Mesh(tg,tmat);terrain.receiveShadow=true;terrain.castShadow=true;scene.add(terrain);
+/* photo-real ground: a satellite-style photograph of Varrowen draped over the relief (art/map-*.jpg, aligned to world x/1600, z/1000) */
+{const big=!mobile&&renderer.capabilities.maxTextureSize>=4096;new THREE.TextureLoader().load(big?'art/map-4k.jpg':'art/map-2k.jpg',t=>{t.flipY=false;t.anisotropy=renderer.capabilities.getMaxAnisotropy();t.minFilter=THREE.LinearMipmapLinearFilter;U.uPhoto.value=t;const t0=performance.now();const fade=()=>{const k=Math.min(1,(performance.now()-t0)/1200);U.uPh.value=k*k*(3-2*k);if(k<1)requestAnimationFrame(fade)};fade();scene.children.forEach(o=>{if(o.isInstancedMesh)o.visible=false});document.body.classList.add('photo')})}
 const md=new Uint8Array(NV*4);for(let q=0;q<NV;q++){md[q*4]=Math.round(Math.min(1,Math.max(0,Mk[q]+.5))*255);md[q*4+3]=255}
 const maskTex=new THREE.DataTexture(md,GW,GH,THREE.RGBAFormat);maskTex.magFilter=maskTex.minFilter=THREE.LinearFilter;maskTex.needsUpdate=true;U.uMask.value=maskTex;
 const VS='varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}';
-const water=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000).rotateX(-Math.PI/2),new THREE.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:`precision highp float;varying vec3 vW;uniform float uT,uFd;uniform vec3 uSun,uCam,uFog;uniform sampler2D uMask;${NOISE}
+const water=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000).rotateX(-Math.PI/2),new THREE.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:`precision highp float;varying vec3 vW;uniform float uT,uFd;uniform vec3 uSun,uCam,uFog;uniform sampler2D uMask,uPhoto;uniform float uPh;${NOISE}
 float wv(vec2 p){return fbm(p*.05+uT*vec2(.05,.03))+.5*fbm(p*.14-uT*vec2(.07,.04))+.25*fbm(p*.4+uT*vec2(.1,-.08));}
 void main(){vec2 p=vW.xz;vec2 mu=vec2((p.x+100.)/1800.,(p.y+100.)/1200.);float mm=(mu.x<0.||mu.x>1.||mu.y<0.||mu.y>1.)?0.:texture2D(uMask,mu).r;
 float e=.9;float c0=wv(p);vec3 N=normalize(vec3((c0-wv(p+vec2(e,0.)))*2.6,1.,(c0-wv(p+vec2(0.,e)))*2.6));
 vec3 V=normalize(uCam-vW);float fr=pow(1.-max(dot(N,V),0.),4.);
 float sh=smoothstep(.3,.5,mm);vec3 c=mix(vec3(.006,.045,.09),vec3(.04,.3,.36),sh*sh);c=mix(c,vec3(.14,.5,.5),smoothstep(.44,.5,mm)*.7);
+vec2 pu=p/vec2(1600.,1000.);float pe=smoothstep(0.,.06,min(min(pu.x,1.-pu.x),min(pu.y,1.-pu.y)));vec3 pc=pow(texture2D(uPhoto,clamp(pu,0.,1.)).rgb,vec3(2.2))*(.82+.36*c0);c=mix(c,pc,uPh*pe);
 c*=1.-.35*cloud(p+vec2(180.,-120.),uT);
 c=mix(c,vec3(.5,.64,.76),fr*.6);vec3 R=reflect(-uSun,N);c+=vec3(1.,.86,.62)*pow(max(dot(R,V),0.),90.)*.9;
 float foam=smoothstep(.455,.5,mm)*(.5+.5*sin(mm*230.-uT*1.3+fbm(p*.08)*9.));c=mix(c,vec3(.92,.96,.95),clamp(foam*foam*.75,0.,1.));
@@ -461,7 +493,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 function zoom(f){const fd=fullView().dist;C.dist=Math.min(fd*1.12,Math.max(280,C.dist*f));C.pitch=lerp(.6,PF,sstep(300,fd,C.dist))}
 cv.addEventListener('wheel',e=>{e.preventDefault();if(locked())return;tok++;zoom(Math.exp(e.deltaY*.0012))},{passive:false});
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),v3=new THREE.Vector3();
-function pickAt(px,py){const r=cv.getBoundingClientRect();v2.set((px-r.left)/r.width*2-1,-((py-r.top)/r.height)*2+1);ray.setFromCamera(v2,camera);const o=ray.ray.origin,d=ray.ray.direction;if(d.y>=0)return;const t=(6-o.y)/d.y,x=o.x+d.x*t,z=o.z+d.z*t;if(maskAt(x,z)<=0)return;
+function pickAt(px,py){const r=cv.getBoundingClientRect();v2.set((px-r.left)/r.width*2-1,-((py-r.top)/r.height)*2+1);ray.setFromCamera(v2,camera);const o=ray.ray.origin,d=ray.ray.direction;if(d.y>=0)return;const t=(6-o.y)/d.y,x=o.x+d.x*t,z=o.z+d.z*t;{const hit=CITY.map(c=>[c,Math.hypot(c.x-x,c.y-z)]).sort((a,b)=>a[1]-b[1])[0];if(hit[1]<(hit[0].cap?30:22)){flyShow(hit[0],near(hit[0].x,hit[0].y,hit[0].cap?520:420,C.yaw),1300);return}}if(maskAt(x,z)<=0)return;
 let bi=0,bd=1e9;SITES.forEach((s,i)=>{const q=(s.x-x)**2+(s.y-z)**2;if(q<bd){bd=q;bi=i}});selRealm(st.own[bi],false)}
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const fd=.245/fullView().dist;scene.fog.density=fd;U.uFd.value=fd}
 const roS=new ResizeObserver(()=>{size();if(!locked()&&C.dist>fullView().dist*.9)Object.assign(C,fullView())});roS.observe(cv);size();
@@ -493,6 +525,11 @@ const stageOf=a=>a<2?'Infant':a<13?'Child':a<20?'Youth':a<55?'Grown':'Elder';
 const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%100003;return h};
 const mixHex=(a,b,t)=>'#'+new THREE.Color(a).lerp(new THREE.Color(b),t).getHexString();
 const GOLD='#d2ac62';
+/* photo portraits: realm x standing x sex, at three stages of life (art/por/K T S-stage.jpg); the drawn portrait stays for infancy and childhood glimpses */
+const PSTAGE=a=>a<13?null:a<20?'y':a<55?'g':'e';
+const sexOf=me=>me.sx!=null?me.sx:hsh(me.name+'|'+me.house)%2;
+function photoPortrait(me,age){if(!me)return'';const sg=PSTAGE(age);if(!sg||!PHOTO_STAGES.includes(sg))return'';const f=`art/por/${me.k}${tierOf(me.station)}${sexOf(me)}-${sg}.jpg`;return`<img class="ph" src="${f}" alt="Portrait of ${me.name}, age ${age}, ${TIERS[tierOf(me.station)].toLowerCase()} of ${K[me.k].s}" onerror="this.style.visibility='hidden'">`}
+const PHOTO_STAGES=['y','g','e'];
 function portrait(me,age){const cx=80,fl=198,rc=me?col(me.k):'#6b532c';let f='';
 if(!me)f=`<circle cx="80" cy="84" r="19" fill="#241910" stroke="#6b532c" stroke-dasharray="4 5" stroke-width="1.5"/><path d="M44 198c0-56 12-82 36-82s36 26 36 82Z" fill="#241910" stroke="#6b532c" stroke-dasharray="4 5" stroke-width="1.5"/><text x="80" y="170" text-anchor="middle" font-family="Instrument Serif,serif" font-size="44" fill="#8a6c3a">?</text>`;
 else{const h=hsh(me.name+me.house),t=tierOf(me.station),skin=['#f0c9a0','#e2b184','#c98f62','#a36f47','#f4d6b8'][h%5],sk2=mixHex(skin,'#3a1c0c',.22),hair0=['#2a1c12','#5a3a1c','#8a5a2a','#b98a3c','#1a1410'][(h>>3)%5],sg=stageOf(age),hair=age>62?'#e9e5dc':age>48?'#9d978c':hair0;
@@ -529,12 +566,12 @@ f=sg==='Elder'?`<g transform="rotate(-2.500 80 198)">${s}</g>`:s}}
 return `<svg viewBox="0 0 160 220" role="img" aria-label="${me?`Portrait of ${me.name}, age ${age}`:'Empty portrait'}"><defs><radialGradient id="ng" cy=".38"><stop offset="0" stop-color="${mixHex(rc,'#2a1c12',.6)}"/><stop offset="1" stop-color="#0f0a06"/></radialGradient></defs><path d="M6 217V80a74 74 0 0 1 148 0V217Z" fill="url(#ng)" stroke="${GOLD}" stroke-width="2.500"/><path d="M13 217V82a67 67 0 0 1 134 0V217" fill="none" stroke="${GOLD}" stroke-opacity=".4"/><ellipse cx="80" cy="200" rx="48" ry="6" fill="#000" opacity=".5"/>${f}</svg>`.replace(/(\d)\.(\d)00\b/g,'$1.$2')}
 const ageNow=()=>st.me?Math.max(0,st.year-st.me.by):0;
 function renderWho(){const me=st.me,a=me?(peek??ageNow()):0;
-$('who').innerHTML=`<div class="por">${portrait(me,a)}</div><div class="wtx">`+(me?`<small>${K[me.k].n}</small><h2>${me.name}</h2><p class="hs">of House ${me.house}</p><p class="tags"><span>Age ${a}</span><span>${stageOf(a)}</span><span>${TIERS[tierOf(me.station)]}</span></p>${peek!=null&&peek!==ageNow()?'<p class="hs">A glimpse of the years ahead</p>':''}`:`<small>The Rolls of Age</small><h2>You have not yet arrived</h2><p class="hs">Choose a realm, or let fate place you anywhere in Varrowen.</p>`)+`</div>`;
+$('who').innerHTML=`<div class="por">${photoPortrait(me,a)||portrait(me,a)}</div><div class="wtx">`+(me?`<small>${K[me.k].n}</small><h2>${me.name}</h2><p class="hs">of House ${me.house}</p><p class="tags"><span>Age ${a}</span><span>${stageOf(a)}</span><span>${TIERS[tierOf(me.station)]}</span></p>${peek!=null&&peek!==ageNow()?'<p class="hs">A glimpse of the years ahead</p>':''}`:`<small>The Rolls of Age</small><h2>You have not yet arrived</h2><p class="hs">Choose a realm, or let fate place you anywhere in Varrowen.</p>`)+`</div>`;
 $('who').style.setProperty('--rc',me?col(me.k):'#6b532c')}
 function renderLife(){const L=$('pg-life'),me=st.me;renderWho();
 const picker=`<div class="pick" id="bpick">${[...KK,'fate'].map(k=>`<button aria-pressed="${k===birthK}" data-k="${k}">${k==='fate'?'<span class="sw" style="background:conic-gradient(var(--C),var(--V),var(--O),var(--H),var(--S),var(--N),var(--C))"></span>Let fate decide':`<span class="sw" style="background:${col(k)}"></span>${K[k].s}`}</button>`).join('')}</div>`;
 if(!me)L.innerHTML=`<h3>Where will you come of age?</h3>${picker}<button class="btn hot" id="born">Come of age in ${birthK==='fate'?'Varrowen':K[birthK].s}</button><p class="note">You arrive at sixteen, on the day your realm counts you as grown, with a name, a house, a station and sixteen years already behind you. Your station decides whether you stand there in rags or in furs, and you age as the years of the Reckoning pass.</p>`;
-else{const c=cityBy(me.city),rk=cityRealm(c),a=ageNow();const oc=openCount(),S=st.stats||{coin:10,ren:0,fav:0};L.innerHTML=(oc?`<button class="todo" id="todo"><div><b>${oc} ${oc===1?'notice awaits':'notices await'} you</b><br><span>Today's board in ${me.city}</span></div><span aria-hidden="true">→</span></button>`:'')+`<h3>Your story so far</h3><div class="story">${(me.story||[]).map(x=>`<p>${x}</p>`).join("")}</div><dl class="facts"><dt>Came of age</dt><dd>${me.date}, at ${RITE[me.k][0]}</dd><dt>Home</dt><dd>${c.n}, ${K[rk].s}${rk!==me.k?` <span style="color:var(--dim)">(once ${K[me.k].s})</span>`:''}</dd><dt>Station</dt><dd>${cap1(me.station)}</dd><dt>Standing</dt><dd>${TIERS[tierOf(me.station)]}</dd><dt>Gift</dt><dd>${me.gift}</dd><dt>Purse</dt><dd>${S.coin} silver marks</dd><dt>Renown</dt><dd>${S.ren}, with ${S.fav} favour at court</dd><dt>Omen</dt><dd>On the night you were born, ${me.omen}.</dd><dt>Realm</dt><dd>${K[me.k].n}, holding ${st.own.filter(o=>o===me.k).length} provinces</dd></dl>
+else{const c=cityBy(me.city),rk=cityRealm(c),a=ageNow();const oc=openCount(),S=st.stats||{coin:10,ren:0,fav:0};L.innerHTML=(oc?`<button class="todo" id="todo"><div><b>${oc} ${oc===1?'notice awaits':'notices await'} you</b><br><span>Today's board in ${me.city}</span></div><span aria-hidden="true">→</span></button>`:'')+`<figure class="ritefig"><img src="art/rite/${me.k}${sexOf(me)}.jpg" alt="${cap1(RITE[me.k][0])} in ${K[me.k].s}" loading="lazy"><figcaption>${cap1(RITE[me.k][0])}</figcaption></figure><h3>Your story so far</h3><div class="story">${(me.story||[]).map(x=>`<p>${x}</p>`).join("")}</div><dl class="facts"><dt>Came of age</dt><dd>${me.date}, at ${RITE[me.k][0]}</dd><dt>Home</dt><dd>${c.n}, ${K[rk].s}${rk!==me.k?` <span style="color:var(--dim)">(once ${K[me.k].s})</span>`:''}</dd><dt>Station</dt><dd>${cap1(me.station)}</dd><dt>Standing</dt><dd>${TIERS[tierOf(me.station)]}</dd><dt>Gift</dt><dd>${me.gift}</dd><dt>Purse</dt><dd>${S.coin} silver marks</dd><dt>Renown</dt><dd>${S.ren}, with ${S.fav} favour at court</dd><dt>Omen</dt><dd>On the night you were born, ${me.omen}.</dd><dt>Realm</dt><dd>${K[me.k].n}, holding ${st.own.filter(o=>o===me.k).length} provinces</dd></dl>
 <label class="peek" for="peek">Glimpse the years ahead <b id="peekv">age ${peek??a}</b></label><input type="range" id="peek" min="${a}" max="80" value="${peek??a}">
 <p class="note">You age one year each time the linked games are tallied.</p>
 <div class="rowb"><button class="btn" id="goto">Fly to my home</button><button class="btn" id="again">Begin another life</button></div>
@@ -544,7 +581,7 @@ $('born')?.addEventListener('click',beBorn);
 $('todo')?.addEventListener('click',()=>{bpage=0;setTab('board');renderBoard()});
 $('peek')?.addEventListener('input',e=>{peek=+e.target.value;$('peekv').textContent='age '+peek;renderWho()});
 $('again')?.addEventListener('click',()=>{st.lives.push({name:st.me.name,house:st.me.house,city:st.me.city});st.me=null;peek=null;drawYou(null);renderAll()});
-$('goto')?.addEventListener('click',()=>{if(busy)return;const c=cityBy(me.city);fly(near(c.x,c.y,420,.5),1800);scrollTo({top:0,behavior:'smooth'})})}
+$('goto')?.addEventListener('click',()=>{if(busy)return;const c=cityBy(me.city);flyShow(c,near(c.x,c.y,420,.5),1800);scrollTo({top:0,behavior:'smooth'})})}
 const PAGES=['Today','Decrees','Oaths','Bounties','Games','Rumours'];
 const BOUNTY=[{t:'Wanted',b:'The Lantern Thief of Mirefast, who has put out eleven sacred candles. Forty silver marks, alive.',k:'H',s:'Paid at Lanternhold'},{t:'Riders sought',b:'The Council of Riders will pay any who can break a grey steppe mare before first frost.',k:'O',s:'Ask at Iskarr'},{t:'Reward',b:'For the return of the Tide Senate\'s missing ballot chest, last seen on the Gullhaven quay. No questions asked.',k:'S',s:'Brine harbour office'},{t:'Wolf bounty',b:'Six marks a pelt for the pack troubling the Rimeholt road. Bring the ears.',k:'N',s:'Posted at Grey Hesk'}];
 const RUMOUR=['A ferryman swears the Merrow has a second river running beneath it.','The oath-trees of Vael Thorn have begun to lean toward Caldris.','Someone is buying every map of the Spine of Ard, and paying in old coin.'];
@@ -644,20 +681,35 @@ $('feed').innerHTML=st.log.slice(-40).reverse().map((e,i)=>`<div class="entry${i
 const ch=st.log.filter(e=>e.ch);$('chaps').innerHTML=ch.map((e,i)=>`<div class="chap"><span class="n">${i+1}</span><b>${e.ch}</b><small>Episode scene: ${e.sc}</small></div>`).join('')||'<p class="note">No chapters yet.</p>';
 renderLife();renderBoard();paint();const oc=openCount();document.querySelector('#tabs [data-t=board]').innerHTML='Notice board'+(oc?`<span class="dot" aria-label="${oc} open notices">${oc}</span>`:'');save()}
 $('realms').addEventListener('click',e=>{const b=e.target.closest('.realm');if(b)selRealm(b.dataset.k,true)});
-function selRealm(k,flyTo){selK=selK===k&&!flyTo?null:k;if(!flyTo)setTab('realms');renderAll();if(flyTo&&!busy){const c=CITY.find(c=>c.cap&&c.k===k);fly(near(c.x,c.y,600,(c.x-800)/900),1700);if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'})}}
+function selRealm(k,flyTo){selK=selK===k&&!flyTo?null:k;if(!flyTo)setTab('realms');renderAll();if(flyTo&&!busy){const c=CITY.find(c=>c.cap&&c.k===k);flyShow(c,near(c.x,c.y,600,(c.x-800)/900),1700);if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'})}}
+/* photo vistas: every city has a photograph, the six seats also a living loop of film */
+const VLINE={Merrowgate:'Where judges outrank dukes, and every debt in the kingdom is written down.',Kell:'A market town under the Spine of Ard, raising a new Ledger Hall stone by stone.',Saltmarch:'Salt pans, tide flats and a sea wall the town rebuilds every winter.',Thornhallow:'Its halls grow among trees older than the Reckoning itself.',Ashbourne:'Where the waystones begin, and the forest road is still watched.',Wrensford:'A mill town at the only ford the Thornwood allows.',Iskarr:'The council of riders returns here when the grass turns gold.',Dunmere:'Deep wells on the dry steppe. Whoever holds them holds the caravans.',Harrowfield:'The last stockade before the grass runs out.',Lanternhold:'A light for every soul, and every soul\'s light set on the water.',Mirefast:'A town on stilts, where the marsh decides who arrives.',Candlewick:'Candle-makers to the priesthood. No window here is ever dark.',Brine:'The Tide Senate sits above the very harbour it governs.',Gullhaven:'Fishing boats, shale cliffs, and more votes than people.','Port Ardent':'An island harbour with an iron chain across its mouth.','Grey Hesk':'On the shore of the frozen lake where its queens are crowned.',Rimeholt:'Iron mines, smoking forges and the longest nights in Varrowen.',Skarrow:'Beacon towers above a fjord of drifting ice.'};
+const slug=n=>n.toLowerCase().replace(/[^a-z]/g,'');
+let vOn=false,vTok=0;
+function vista(img,o={}){const V=$('vista'),im=V.querySelector('img'),vd=V.querySelector('video'),t=++vTok;
+V.classList.toggle('rite',!!o.rite);$('vks').textContent=o.s||'';$('vkb').textContent=o.b||'';$('vkp').textContent=o.p||'';
+vd.classList.remove('ready');vd.pause();vd.removeAttribute('src');vd.load();
+let shown=false;const go=()=>{if(t!==vTok||shown)return;shown=true;const m=V.querySelector('.vm');m.style.animation='none';void m.offsetWidth;m.style.animation='';V.classList.add('on');V.setAttribute('aria-hidden','false');vOn=true};
+im.onload=go;im.onerror=go;im.src=img;if(im.complete&&im.naturalWidth)go();setTimeout(go,1500);
+if(o.video&&!RM){vd.src=o.video;vd.oncanplay=()=>{if(t!==vTok)return;vd.classList.add('ready');const p=vd.play();if(p)p.catch(()=>{})};vd.load()}}
+function vistaOff(){if(!vOn&&!$('vista').classList.contains('on'))return;vOn=false;vTok++;const V=$('vista');V.classList.remove('on');V.setAttribute('aria-hidden','true');setTimeout(()=>{if(!vOn)V.querySelector('video').pause()},1200)}
+function showCity(c){const k=cityRealm(c),sl=slug(c.n);vista(`art/city/${sl}.jpg`,{video:c.cap?`art/city/${sl}.mp4`:null,s:c.cap?`Seat of ${/^(Kingdom|Free|Ostrin)/.test(K[k].n)?'the ':''}${K[k].n}`:K[k].n,b:c.n,p:VLINE[c.n]||''})}
+$('vista').addEventListener('click',e=>{if($('vista').classList.contains('rite'))return;if(e.target.closest('.vc')&&e.target.id!=='vback')return;vistaOff()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('vista').classList.contains('rite'))vistaOff()});
+const flyShow=(c,to,ms)=>{const pr=fly(to,ms),vt=tok;pr.then(()=>{if(tok===vt&&!busy)showCity(c)})};
 const cine=async(a,b,c,ms=2800)=>{$('cards').textContent=a;$('cardb').textContent=b;$('cardp').textContent=c||'';$('card').classList.add('on');await sleep(ms);$('card').classList.remove('on')};
 function addLog(o){st.log.forEach(e=>delete e.fresh);st.log.push({...o,date:dateStr(),fresh:1})}
-async function beBorn(){if(busy)return;busy=true;tone(196,1.4);tone(294,1.4,'sine',.04);if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'});
+async function beBorn(){if(busy)return;busy=true;vistaOff();tone(196,1.4);tone(294,1.4,'sine',.04);if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'});
 const k=birthK==='fate'?pick(KK):birthK;const opts=CITY.filter(c=>cityRealm(c)===k);const city=opts.length?pick(opts):CITY.find(c=>c.cap&&c.k===k);
-const me={k,city:city.n,name:mkName(k),house:pick(K[k].h),station:pick(STATION),gift:pick(GIFT),omen:pick(OMEN),by:st.year-AGE0,date:`${1+Math.floor(rnd()*28)} ${MONTHS[st.month%6]}, ${st.year} of the Reckoning`};me.story=[`You were ${me.station} in ${city.n}, in the year ${me.omen}.`,pick(EARLY),pick(TURN),`This ${MONTHS[st.month%6]}, at sixteen, you ${RITE[k][1]}. ${pick(WANT)}`];peek=null;setTab('life');
+const me={k,sx:rnd()<.5?0:1,city:city.n,name:mkName(k),house:pick(K[k].h),station:pick(STATION),gift:pick(GIFT),omen:pick(OMEN),by:st.year-AGE0,date:`${1+Math.floor(rnd()*28)} ${MONTHS[st.month%6]}, ${st.year} of the Reckoning`};me.story=[`You were ${me.station} in ${city.n}, in the year ${me.omen}.`,pick(EARLY),pick(TURN),`This ${MONTHS[st.month%6]}, at sixteen, you ${RITE[k][1]}. ${pick(WANT)}`];peek=null;setTab('life');
 const yaw=(rnd()-.5)*1.4;await fly(near(city.x,city.y,540,yaw),2600);
-beam.position.set(city.x,260,city.y);beam.visible=!RM;beamT=performance.now();ripple(city.x,city.y,k,14,4);tone(392,1.6,'sine',.05);
-cine(`${cap1(RITE[k][0])} · ${me.date}`,`${me.name} of House ${me.house}`,`Sixteen years old, ${me.station}. Today in ${city.n} you ${RITE[k][2].replace(/^(\w+)/,m=>m)} and are counted grown.`,4600);
+beam.position.set(city.x,260,city.y);beam.visible=!RM;beamT=performance.now();ripple(city.x,city.y,k,14,4);tone(392,1.6,'sine',.05);await sleep(1100);vista(`art/rite/${k}${sexOf(me)}.jpg`,{rite:1});await sleep(700);
+cine(`${cap1(RITE[k][0])} · ${me.date}`,`${me.name} of House ${me.house}`,`Sixteen years old, ${me.station}. Today in ${city.n} you ${RITE[k][2].replace(/^(\w+)/,m=>m)} and are counted grown.`,6200);
 fly(near(city.x,city.y,410,yaw+.7),5200);drawYou(city);st.me=me;st.souls++;
 addLog({k,where:city.n,p:`${me.name} of House ${me.house}, ${me.station}, came of age in ${city.n}. ${me.story[2]}`,ch:`${cap1(RITE[k][0])}`,sc:`${me.name} at ${RITE[k][0]}`});
-await sleep(4600);renderAll();await sleep(900);await fly(fullView(),2400);busy=false}
+await sleep(6600);vistaOff();renderAll();await sleep(1400);await fly(fullView(),2400);busy=false}
 function contested(){const out=[];SITES.forEach((s,i)=>{if(capIdx.has(i))return;const foes=NB[i].filter(j=>st.own[j]!==st.own[i]);if(foes.length)out.push([i,foes])});return out}
-async function tally(){if(busy)return;busy=true;const b=$('tally');b.disabled=true;b.textContent='Tallying';st.month++;st.year++;peek=null;st.day=1+Math.floor(rnd()*27);const sched=st.next.slice();
+async function tally(){if(busy)return;busy=true;vistaOff();const b=$('tally');b.disabled=true;b.textContent='Tallying';st.month++;st.year++;peek=null;st.day=1+Math.floor(rnd()*27);const sched=st.next.slice();
 for(const n of sched){const i=n.i,att=n.att,def=st.own[i],g=n.g,type=n.type;if(att===def)continue;const sp=(st.front||{})[i]||0,mk_=st.me&&sp&&(att===st.me.k||def===st.me.k);let pw=.68;if(mk_)pw=att===st.me.k?Math.min(.93,pw+.08*sp):Math.max(.2,pw-.08*sp);const win=rnd()<pw;if(sp)delete st.front[i];const aid=mk_?` ${st.me.name} and the others who answered the muster at ${st.me.city} were counted in it.`:'';const s=SITES[i];const place=PNAME[i];
 await fly(near(s.x,s.y,580,(rnd()-.5)*1.2),2000);ripple(s.x,s.y,att,18,3);tone(win?392:220,.6);
 if(win){tone(131,1.6,'sine',.08);cine(`Linked ${type} result · ${dateStr()}`,`${K[att].s} takes ${place}`,`The ${g} went to the ${K[att].n}.`,2600);fly({yaw:C.yaw+.35,dist:500},2600);await flood(i,att);st.own[i]=att;paint();
@@ -682,19 +734,20 @@ bgm.addEventListener('error',()=>{mb.hidden=true});
 $('tally').addEventListener('click',tally);$('whole').addEventListener('click',()=>{if(!busy)fly(fullView(),1600)});
 setInterval(()=>{if(busy||introOn||document.hidden||!st)return;const c=pick(CITY);const k=cityRealm(c);st.souls++;ripple(c.x,c.y,k,8,2);const nb={n:mkName(k),h:pick(K[k].h),c:c.n,k,d:dateStr()};st.births.push(nb);if(st.births.length>8)st.births.shift();if(tab==='board'&&bpage===2)renderBoard();
 $('soulc').textContent=st.souls.toLocaleString('en-US');$('latest').textContent=`Just come of age: ${nb.n} of House ${nb.h}, in ${c.n}`},3200);
-function intro(skip){const I=$('intro');I.style.display='';I.classList.remove('done');I.querySelectorAll('.ln').forEach(l=>l.classList.remove('on','off'));
+function intro(skip){const I=$('intro'),V=$('ivid');I.style.display='';I.classList.remove('done');I.querySelectorAll('.ln').forEach(l=>l.classList.remove('on','off'));vistaOff();V.classList.remove('on');V.pause();
 if(skip||RM){I.classList.add('done');I.style.display='none';Object.assign(C,fullView());riseT0=1;return}
 introOn=true;Object.assign(C,{x:770,z:560,dist:470,yaw:-1.15,pitch:.32});riseT0=performance.now()+1500;cityObj.forEach(c=>c.g.scale.y=.001);
 fly({x:800,z:470,dist:560,yaw:-.35,pitch:.4},8200).then(()=>introOn&&fly(fullView(),5200));
-const L=[...I.querySelectorAll('.ln')];let alive=true;
-const end=()=>{if(!alive)return;alive=false;introOn=false;I.classList.add('done');riseT0=riseT0||1;fly(fullView(),C.dist>900?900:2600);setTimeout(()=>I.style.display='none',1300)};
+const L=[...I.querySelectorAll('.ln')];let alive=true;if(I._kill)I._kill();I._kill=()=>{alive=false};
+if(!RM&&!skip){const clips=['art/open/1.mp4','art/open/2.mp4'];let ci=0;const playClip=()=>{V.src=clips[ci];V.load();const p=V.play();if(p)p.catch(()=>{})};V.oncanplay=()=>{if(alive)V.classList.add('on')};V.onended=()=>{if(alive&&++ci<clips.length)playClip()};playClip()}
+const end=()=>{if(!alive)return;alive=false;introOn=false;I.classList.add('done');V.classList.remove('on');setTimeout(()=>V.pause(),1400);riseT0=riseT0||1;fly(fullView(),C.dist>900?900:2600);setTimeout(()=>I.style.display='none',1300)};
 $('skip').onclick=end;I.onclick=e=>{if(e.target.id!=='skip')end()};
-L.forEach((l,i)=>setTimeout(()=>{if(!alive)return;if(i>0){L[i-1].classList.remove('on');L[i-1].classList.add('off')}l.classList.add('on')},i*2400));setTimeout(end,13200)}
+L.forEach((l,i)=>setTimeout(()=>{if(!alive)return;if(i>0){L[i-1].classList.remove('on');L[i-1].classList.add('off')}l.classList.add('on')},600+i*3600));setTimeout(end,19600)}
 function seedHistory(){for(let r=0;r<3;r++){const Cn=contested();const [i,foes]=pick(Cn);const [g,type]=pick(GAMES);const att=st.own[pick(foes)],def=st.own[i];st.own[i]=att;const Pn=cap1(PNAME[i]);
 addLog({k:att,att,def,place:PNAME[i],where:Pn,p:`${K[att].s} players won the ${g} for ${PNAME[i]} in the linked ${type}, and the border of ${K[def].s} drew back.`,ch:`The Fall of ${Pn}`,sc:`${K[att].s} claims ${PNAME[i]} from ${K[def].s}`})}
 addLog({k:'C',where:'Kell',p:'Players of the duel game crowned a champion at the Tourney of Kell. No border moved, but the Ledger Court took note of the name.'});
 st.log.forEach(e=>delete e.fresh);st.day=9;rollNext()}
-$('restart').addEventListener('click',()=>{if(busy)return;tok++;seed=4120612;st=fresh();seedHistory();selK=null;birthK='fate';peek=null;drawYou(null);renderAll();bgm.currentTime=0;musicGo();intro(false);scrollTo(0,0)});
+$('restart').addEventListener('click',()=>{if(busy)return;vistaOff();tok++;seed=4120612;st=fresh();seedHistory();selK=null;birthK='fate';peek=null;drawYou(null);renderAll();bgm.currentTime=0;musicGo();intro(false);scrollTo(0,0)});
 function start(data){if(data&&Array.isArray(data.own)&&data.own.length===SITES.length){st=data;st.year=st.year||412;st.births=st.births||[];if(st.me&&cityBy(st.me.city)){st.me.by=st.me.by||st.year-AGE0;st.me.story=st.me.story||[];drawYou(cityBy(st.me.city))}else st.me=null;if(!st.next||!st.next.length)rollNext()}else{st=fresh();seedHistory()}
 renderAll();$('load').remove();requestAnimationFrame(frame);openGate()}
 hot?.ready?hot.ready(d=>start(d&&d.own?d:loadSave())):start(hot?.data??loadSave());
