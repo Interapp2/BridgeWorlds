@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="cine-ui-1">
+<meta name="build" content="banners-1">
 <title>Bridge Worlds</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -312,6 +312,30 @@ body.cine .strip{padding-right:max(3vw,16px)}body.cine .util{right:16px}body.cin
 @media(max-width:900px){.who{height:340px}.panel{border-top:1px solid rgba(214,180,110,.3)}.util{right:12px;top:12px;flex-direction:column;align-items:flex-end;gap:6px}.ghost{min-height:40px}.hud h1{font-size:32px}}
 @media(max-width:600px){.util{left:16px;right:16px;top:88px;flex-direction:row;justify-content:flex-start;align-items:center}.ghost{min-height:38px;padding:0 12px;font-size:10px}.strip{padding:36px 16px 14px}.pg{padding:20px 18px 26px}.wtx{left:18px;right:18px}.pick button{min-height:92px}.pick button b{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.panel,.strip,.util{transition:none}}
+
+/* banners, sovereigns, compass */
+.pick button .fl{width:38px;height:25px;object-fit:cover;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.6),0 0 0 1px rgba(255,240,210,.25);margin-bottom:4px}
+.liege{position:relative;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 20px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,240,210,.14);background:#0e0b09;min-height:128px}
+.liege .lf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;filter:saturate(1.1)}
+.liege::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,7,.2),rgba(10,8,7,.86) 62%)}
+.liege .lr{position:relative;z-index:1;width:96px;height:128px;object-fit:cover;object-position:50% 12%}
+.liege div{position:relative;z-index:1;padding:10px 14px 10px 0}
+.liege small,.realm .more i{display:block;font:700 10.5px/1.4 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e3c27c;font-style:normal}
+.liege b,.realm .more b{display:block;font:400 24px/1.1 "Instrument Serif",serif;color:#fff3d6;margin:3px 0 5px}
+.liege em{display:block;font:italic 15px/1.35 Newsreader,serif;color:#dccdaa}
+.realm{grid-template-columns:44px minmax(0,1fr) auto;gap:3px 12px}
+.realm .rf{width:44px;height:29px;object-fit:cover;border-radius:3px;box-shadow:0 2px 8px rgba(0,0,0,.6),0 0 0 1px rgba(255,240,210,.22)}
+.realm .more{overflow:hidden}.realm .more .rr{float:left;width:92px;height:122px;object-fit:cover;object-position:50% 12%;border-radius:10px;margin:2px 14px 6px 0;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.realm .more u{display:block;text-decoration:none;color:#a99a7b;font-size:12.5px;margin-top:6px}
+.lb.me{display:flex;align-items:center;gap:7px;padding:3px 11px 3px 3px;border-radius:999px}
+.lb.me img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 14%;box-shadow:0 0 0 1.5px #e3c27c}
+.lb.me:not(:has(img)){padding:4px 10px}
+.compass{position:absolute;z-index:4;right:16px;bottom:clamp(16px,3vh,28px);display:flex;align-items:center;gap:6px;transition:right .7s cubic-bezier(.7,0,.2,1)}
+.compass #north{width:52px;height:52px;padding:0;border:0;background:none;border-radius:50%}
+.compass #north svg{display:block;width:52px;height:52px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
+.compass .ghost{width:36px;padding:0;font-size:17px;letter-spacing:0}
+@media(min-width:901px){.compass{right:440px}body.cine .compass{right:16px}.stage:has(#vista.on) .compass,.stage:has(.card.on) .compass{opacity:0;pointer-events:none}}
+@media(max-width:900px){.compass{bottom:auto;top:150px;right:12px}.strip{padding-right:16px}}
 </style>
 </head>
 <body>
@@ -331,7 +355,7 @@ body.cine .strip{padding-right:max(3vw,16px)}body.cine .util{right:16px}body.cin
 <div class="app">
   <main class="stage" id="stage">
     <canvas id="gl" aria-label="3D atlas of the continent of Varrowen, its six realms and their cities"></canvas><div id="labels"></div><div id="load">Raising the continent</div>
-    <div class="grain" aria-hidden="true"></div><div class="util"><button class="ghost" id="restart">Replay intro</button><button class="ghost" id="whole">Whole atlas</button><button class="ghost" id="music" aria-pressed="true" title="Varrowen main theme">Music: on</button><button class="ghost" id="cine" aria-pressed="false" title="Hide or show the journal">Hide journal</button></div><div class="hud"><h1>Bridge Worlds</h1><p>The Atlas of Varrowen · <b id="datel">Thawmonth, 412</b></p></div>
+    <div class="grain" aria-hidden="true"></div><div class="util"><button class="ghost" id="restart">Replay intro</button><button class="ghost" id="whole">Whole atlas</button><button class="ghost" id="music" aria-pressed="true" title="Varrowen main theme">Music: on</button><button class="ghost" id="cine" aria-pressed="false" title="Hide or show the journal">Hide journal</button></div><div class="compass"><button class="ghost" id="turnl" aria-label="Turn the map left">&#8630;</button><button id="north" title="Face north. Right-drag on the map also turns it." aria-label="Face north"><svg viewBox="0 0 48 48" id="needle"><circle cx="24" cy="24" r="22" fill="rgba(10,9,8,.5)" stroke="rgba(227,194,124,.7)"/><path d="M24 5l6 19H18z" fill="#e3c27c"/><path d="M24 43l6-19H18z" fill="rgba(255,243,214,.35)"/><text x="24" y="17" text-anchor="middle" font-size="7" font-weight="700" font-family="Manrope,sans-serif" fill="#17100a">N</text></svg></button><button class="ghost" id="turnr" aria-label="Turn the map right">&#8631;</button></div><div class="hud"><h1>Bridge Worlds</h1><p>The Atlas of Varrowen · <b id="datel">Thawmonth, 412</b></p></div>
     <div id="vista" aria-hidden="true"><div class="vm"><img alt=""><video muted loop playsinline preload="none"></video></div><div class="vc"><small id="vks"></small><b id="vkb"></b><span id="vkp"></span><button class="btn" id="vback">Back to the atlas</button></div></div>
     <div class="card" id="card"><div><small id="cards"></small><b id="cardb"></b><span id="cardp"></span></div></div>
     <div class="strip">
@@ -379,6 +403,13 @@ H:{n:'Hollowmere',s:'Hollowmere',w:'A light for every soul.',d:'Lake theocracy o
 S:{n:'Free Cities of the Shale Coast',s:'Shale Coast',w:'Every harbour, a vote.',d:'A league of merchant ports. Any citizen with a ship may sit in the Tide Senate.',seat:'Brine',f:['Mar','Tib','Ros','Cal','Nel','Bro','Pia'],e:['co','etta','ian','isa','o','ella'],h:['Saltbrook','Gull','Ardent','Brinewater','Coinfoot']},
 N:{n:'Kingdom of Norvast',s:'Norvast',w:'Winter is a teacher.',d:'Frozen northern crown of iron mines and long nights. Its queens are crowned on a frozen lake.',seat:'Grey Hesk',f:['Ske','Har','Ylva','Bjar','Ing','Rag','Tor','Sig'],e:['rid','ald','ny','en','ulf','a','mar'],h:['Hesk','Rimeborn','Coldwater','Stormvane','Ulfhall']}};
 const KK=Object.keys(K);
+/* each realm has one banner and one sovereign */
+const RULER={C:['King Aldric Merrow','the Auditor King','He has balanced the crown\'s books for thirty years, and trusts no one who cannot read them.','A golden scale over the silver Merrow, on crimson.'],
+V:['Princess Thaelwen','Chosen of the Oath-Trees','An archer raised to the seat by the trees themselves, and removable by them.','The white oath-tree in a ring of thorns, on green.'],
+O:['Khan Arzan Red Saddle','First Rider of the Council','He rules from the saddle. His court is wherever the herds are.','A black horse under a white sun, on steppe gold.'],
+H:['Mother Isedra','Keeper of the First Lantern','She has not let her own flame go out in sixty years.','A golden lantern above the lake, on plum.'],
+S:['Speaker Tibeo Brinewater','First Voice of the Tide Senate','Elected by a single shell, and reminded of it daily.','A white ship beneath a golden shell, on cobalt.'],
+N:['Queen Sigrid Stormvane','the Iron Queen','Crowned on the ice at nineteen. The ice held.','A black iron crown over a winter star, on frost.']};
 const col=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim();
 const CITY=[['Merrowgate','C',780,520,1],['Kell','C',665,405],['Saltmarch','C',905,610],['Thornhallow','V',340,520,1],['Ashbourne','V',445,420],['Wrensford','V',380,645],['Iskarr','O',1180,400,1],['Dunmere','O',1060,470],['Harrowfield','O',1290,480],['Lanternhold','H',470,790,1],['Mirefast','H',585,705],['Candlewick','H',385,868],['Brine','S',1110,770,1],['Gullhaven','S',990,690],['Port Ardent','S',1430,770],['Grey Hesk','N',620,215,1],['Rimeholt','N',505,295],['Skarrow','N',755,262]].map(([n,k,x,y,c])=>({n,k,x,y,cap:!!c}));
 const KL={N:[650,118],V:[290,425],C:[900,455],O:[1180,322],H:[525,885],S:[1150,845]};
@@ -491,6 +522,7 @@ floods.forEach(f=>{a.save();poly(a,CELLS[f.i]);a.clip();a.beginPath();a.arc(SITE
 const e=emC.getContext('2d');e.fillStyle='#000';e.fillRect(0,0,TW,TH);
 if(selK)CELLS.forEach((Pp,i)=>{if(st.own[i]===selK){poly(e,Pp);e.fillStyle=e.strokeStyle=selF[selK];e.fill();e.stroke()}});
 const pb=new Path2D(),kb=new Path2D();CELLS.forEach((Pp,i)=>Pp.forEach((v,j)=>{if(v.e>i){const w=Pp[(j+1)%Pp.length],t=st.own[v.e]!==st.own[i]?kb:pb;t.moveTo(v.x*SC,v.y*SC);t.lineTo(w.x*SC,w.y*SC)}}));
+CELLS.forEach((Pp,i)=>{const k=st.own[i],pa=new Path2D();let any=false;Pp.forEach((v,j)=>{if(v.e==null||v.e<0||st.own[v.e]!==k){const w=Pp[(j+1)%Pp.length];pa.moveTo(v.x*SC,v.y*SC);pa.lineTo(w.x*SC,w.y*SC);any=true}});if(!any)return;e.save();poly(e,Pp);e.clip();e.globalAlpha=.5;e.strokeStyle=col(k);e.lineWidth=26;e.stroke(pa);e.globalAlpha=.55;e.lineWidth=9;e.stroke(pa);e.restore()});
 e.lineCap='round';e.strokeStyle='rgba(255,236,200,.09)';e.lineWidth=1;e.stroke(pb);e.strokeStyle='rgba(255,222,170,.2)';e.lineWidth=6;e.stroke(kb);e.strokeStyle='rgba(255,238,205,.85)';e.lineWidth=1.8;e.stroke(kb);
 floods.forEach(f=>{e.save();poly(e,CELLS[f.i]);e.clip();e.beginPath();e.arc(SITES[f.i].x*SC,SITES[f.i].y*SC,f.r*SC,0,7);e.strokeStyle='rgba(255,240,200,.95)';e.lineWidth=4;e.stroke();e.restore()});
 tintTex.needsUpdate=emTex.needsUpdate=true}
@@ -545,6 +577,14 @@ add(new THREE.BoxGeometry(5,4,6),stone,-7,2,7);add(new THREE.ConeGeometry(4.6,3,
 else{tower(0,0,2.4,12);for(let i=0;i<6;i++){const a=i*1.05+ci,r=7+((i*7+ci)%3)*2.2,w=3.6+(i%3)*.8;add(new THREE.BoxGeometry(w,3,w*1.25),stone,Math.cos(a)*r,1.5,Math.sin(a)*r,a);add(new THREE.ConeGeometry(w*.92,2.6,4),roof,Math.cos(a)*r,4.3,Math.sin(a)*r,a+Math.PI/4)}top=18}
 const pole=add(new THREE.CylinderGeometry(.22,.22,7,5),dark,c.cap?5:0,top+1.5,c.cap?-4:0);const flag=new THREE.Mesh(new THREE.PlaneGeometry(6.5,3.6).translate(3.25,0,0),flagM);flag.position.set(pole.position.x,top+3.2,pole.position.z);g.add(flag);
 g.position.set(c.x,hAt(c.x,c.y)-.4,c.y);g.scale.setScalar(c.cap?1:.9);g.rotation.y=(ci*1.7)%.8-.4;scene.add(g);return{g,roof,flagM,flag,top,rise:1}});
+/* banners: a tall standard at each seat, readable from the whole-atlas view */
+const banners=CITY.map((c,i)=>{if(!c.cap)return null;const tex=new THREE.TextureLoader().load('art/flag/'+c.k+'.jpg');tex.encoding=THREE.sRGBEncoding;tex.anisotropy=4;
+const g=new THREE.Group(),geo=new THREE.PlaneGeometry(36,24,14,6);geo.translate(18,0,0);const base=Float32Array.from(geo.attributes.position.array);
+const cloth=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,fog:false,toneMapped:false}));cloth.position.y=38;
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.55,.8,50,6),new THREE.MeshBasicMaterial({color:'#2a2018',fog:false}));pole.position.y=25;
+const fin=new THREE.Mesh(new THREE.SphereGeometry(1.3,10,8),new THREE.MeshBasicMaterial({color:'#e3c27c',fog:false}));fin.position.y=50.6;
+const edge=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:'#f3e2b8',side:THREE.DoubleSide,fog:false,toneMapped:false}));edge.position.set(-.4,38,-.5);edge.scale.set(1.035,1.1,1);g.add(pole,edge,cloth,fin);g.position.set(c.x-16,hAt(c.x-16,c.y+6),c.y+6);scene.add(g);return{g,geo,base,i}}).filter(Boolean);
+function waveBanners(t){const fd=fullView().dist,sc=lerp(1,3.2,sstep(420,fd,C.dist));for(const b of banners){b.g.scale.setScalar(sc);b.g.rotation.y=C.yaw;const P=b.geo.attributes.position.array,B=b.base;for(let j=0;j<P.length;j+=3){const u=B[j]/36;P[j+2]=Math.sin(u*5.2-t*3.1+b.i)*1.7*u;P[j+1]=B[j+1]+Math.sin(u*3.4-t*2.3+b.i)*.7*u}b.geo.attributes.position.needsUpdate=true}}
 /* markers */
 const rings=[];const ringGeo=new THREE.RingGeometry(.95,1,72).rotateX(-Math.PI/2);
 function ripple(x,y,k,r0=14,n=3){if(RM)return;for(let i=0;i<n;i++){const m=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:col(k),transparent:true,opacity:0,depthTest:false,blending:THREE.AdditiveBlending}));m.position.set(x,hAt(x,y)+2,y);m.renderOrder=5;scene.add(m);rings.push({m,t0:performance.now()+i*240,r0,r1:r0*4.2})}}
@@ -563,7 +603,7 @@ const fullView=()=>{const a=Math.max(320,cv.clientWidth-padR())/Math.max(1,cv.cl
 const near=(x,z,dist=300,yaw=0)=>({x,z,dist,yaw,pitch:.62});
 let tok=0;function fly(to,dur=1600){const from={...C},me=++tok;return new Promise(res=>{if(RM||dur<20){Object.assign(C,to);return res()}const t0=performance.now();
 const step=n=>{if(me!==tok)return res();const t=Math.min(1,(n-t0)/dur),e=ease(t);for(const q in to)C[q]=from[q]+(to[q]-from[q])*e;t<1?requestAnimationFrame(step):res()};requestAnimationFrame(step)})}
-function applyCam(t){const yaw=C.yaw+Math.sin(t*.13)*.035,cy=Math.sin(C.pitch)*C.dist,r=Math.cos(C.pitch)*C.dist;camera.position.set(C.x+Math.sin(yaw)*r,Math.max(cy,hAt(C.x,C.z)+12),C.z+Math.cos(yaw)*r);camera.lookAt(C.x,hAt(C.x,C.z)*.5,C.z)}
+function applyCam(t){const yaw=C.yaw+Math.sin(t*.13)*lerp(.03,.085,sstep(.75,1,C.dist/fullView().dist)),cy=Math.sin(C.pitch)*C.dist,r=Math.cos(C.pitch)*C.dist;camera.position.set(C.x+Math.sin(yaw)*r,Math.max(cy,hAt(C.x,C.z)+12),C.z+Math.cos(yaw)*r);camera.lookAt(C.x,hAt(C.x,C.z)*.5,C.z)}
 const ptr=new Map();let moved=0,pinch=0;const locked=()=>busy||introOn;
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button,s:e.shiftKey});moved=0;if(ptr.size===2){const[a,b]=[...ptr.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
 cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p||locked())return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);tok++;
@@ -585,7 +625,7 @@ let riseT0=0;
 function frame(now){const t=now/1000;U.uT.value=t;applyCam(t);U.uCam.value.copy(camera.position);U.uFade.value=sstep(260,520,camera.position.y);
 for(let i=rings.length-1;i>=0;i--){const r=rings[i],k=(now-r.t0)/1700;if(k<0)continue;if(k>=1){scene.remove(r.m);r.m.material.dispose();rings.splice(i,1);continue}const s=lerp(r.r0,r.r1,1-(1-k)**3);r.m.scale.set(s,1,s);r.m.material.opacity=(1-k)*.95}
 if(floods.length){floods.forEach(f=>{f.r=300*ease(Math.min(1,(now-f.t0)/1900))});drawMaps();for(let i=floods.length-1;i>=0;i--){const f=floods[i];if(now-f.t0>=1900){floods.splice(i,1);f.done()}}if(!floods.length)drawMaps()}
-cityObj.forEach((c,i)=>{c.flag.rotation.y=Math.sin(t*2.4+i)*.45-.3;if(riseT0){const k=Math.min(1,Math.max(0,(now-riseT0-i*260)/1500));const e=1-(1-k)**3;c.g.scale.y=(CITY[i].cap?1:.9)*Math.max(.001,e)}});
+waveBanners(t);$('needle').style.transform=`rotate(${C.yaw}rad)`;cityObj.forEach((c,i)=>{c.flag.rotation.y=Math.sin(t*2.4+i)*.45-.3;if(riseT0){const k=Math.min(1,Math.max(0,(now-riseT0-i*260)/1500));const e=1-(1-k)**3;c.g.scale.y=(CITY[i].cap?1:.9)*Math.max(.001,e)}});
 if(beam.visible){const k=(now-beamT)/4200;if(k>=1)beam.visible=false;else beam.material.opacity=Math.sin(k*Math.PI)*.5}
 if(youRing.visible)youRing.rotation.y=t*.5;
 renderer.render(scene,camera);labels();requestAnimationFrame(frame)}
@@ -600,6 +640,7 @@ const cityBy=n=>CITY.find(c=>c.n===n);
 const mkName=k=>pick(K[k].f)+pick(K[k].e);
 const cap1=s=>s[0].toUpperCase()+s.slice(1);
 let birthK='fate',tab='life',bpage=0,peek=null;
+const liege=k=>`<div class="liege"><img class="lf" src="art/flag/${k}.jpg" alt="Flag of ${K[k].s}"><img class="lr" src="art/ruler/${k}.jpg" alt="${RULER[k][0]}, ${RULER[k][1]}"><div><small>${RULER[k][1]}</small><b>${RULER[k][0]}</b><em>${RULER[k][2]}</em></div></div>`;
 function drawYou(c){if(!c){youRing.visible=false;youL.off=true;return}const h=hAt(c.x,c.y);youRing.position.set(c.x,h+1.5,c.y);youRing.visible=true;youL.x=c.x;youL.y=h+(c.cap?62:42);youL.z=c.y;youL.off=false}
 const TIERS=['Poor','Common','Wealthy','Noble'];
 const tierOf=s=>/heir/.test(s)?3:/counting|scribes/.test(s)?2:/smith|pilots|garrison/.test(s)?1:0;
@@ -649,11 +690,12 @@ return `<svg viewBox="0 0 160 220" role="img" aria-label="${me?`Portrait of ${me
 const ageNow=()=>st.me?Math.max(0,st.year-st.me.by):0;
 function renderWho(){const me=st.me,a=me?(peek??ageNow()):0;
 $('who').innerHTML=`<div class="por">${photoPortrait(me,a)||portrait(me,a)}</div><div class="wtx">`+(me?`<small>${K[me.k].n}</small><h2>${me.name}</h2><p class="hs">of House ${me.house}</p><p class="tags"><span>Age ${a}</span><span>${stageOf(a)}</span><span>${TIERS[tierOf(me.station)]}</span></p>${peek!=null&&peek!==ageNow()?'<p class="hs">A glimpse of the years ahead</p>':''}`:`<small>The Rolls of Age</small><h2>You have not yet arrived</h2><p class="hs">Choose a realm, or let fate place you anywhere in Varrowen.</p>`)+`</div>`;
-$('who').style.setProperty('--rc',me?col(me.k):'#6b532c');$('who').classList.toggle('empty',!me)}
+$('who').style.setProperty('--rc',me?col(me.k):'#6b532c');$('who').classList.toggle('empty',!me);const pi=me&&$('who').querySelector('img.ph');youL.el.innerHTML=(pi?`<img src="${pi.getAttribute('src')}" alt="">`:'')+'<span>You</span>'}
 function renderLife(){const L=$('pg-life'),me=st.me;renderWho();
-const picker=`<div class="pick" id="bpick">${[...KK,'fate'].map(k=>k==='fate'?`<button class="fate" aria-pressed="${k===birthK}" data-k="fate" style="--ph:url(art/map-2k.jpg)"><i style="background:linear-gradient(90deg,var(--C),var(--V),var(--O),var(--H),var(--S),var(--N))"></i><b>Let fate decide</b><em>Anywhere in Varrowen</em></button>`:`<button aria-pressed="${k===birthK}" data-k="${k}" style="--ph:url(art/city/${K[k].seat.toLowerCase().replace(/[^a-z]/g,'')}.jpg)"><i style="background:${col(k)}"></i><b>${K[k].s}</b><em>${K[k].w}</em></button>`).join('')}</div>`;
+const picker=`<div class="pick" id="bpick">${[...KK,'fate'].map(k=>k==='fate'?`<button class="fate" aria-pressed="${k===birthK}" data-k="fate" style="--ph:url(art/map-2k.jpg)"><i style="background:linear-gradient(90deg,var(--C),var(--V),var(--O),var(--H),var(--S),var(--N))"></i><b>Let fate decide</b><em>Anywhere in Varrowen</em></button>`:`<button aria-pressed="${k===birthK}" data-k="${k}" style="--ph:url(art/city/${K[k].seat.toLowerCase().replace(/[^a-z]/g,'')}.jpg)"><img class="fl" src="art/flag/${k}.jpg" alt="Flag of ${K[k].s}"><b>${K[k].s}</b><em>${K[k].w}</em></button>`).join('')}</div>`;
 if(!me)L.innerHTML=`<h3>Where will you come of age?</h3>${picker}<button class="btn hot" id="born">Come of age in ${birthK==='fate'?'Varrowen':K[birthK].s}</button><p class="note">You arrive at sixteen, on the day your realm counts you as grown, with a name, a house, a station and sixteen years already behind you. Your station decides whether you stand there in rags or in furs, and you age as the years of the Reckoning pass.</p>`;
 else{const c=cityBy(me.city),rk=cityRealm(c),a=ageNow();const oc=openCount(),S=st.stats||{coin:10,ren:0,fav:0};L.innerHTML=(oc?`<button class="todo" id="todo"><div><b>${oc} ${oc===1?'notice awaits':'notices await'} you</b><br><span>Today's board in ${me.city}</span></div><span aria-hidden="true">→</span></button>`:'')+`<figure class="ritefig"><img src="art/rite/${me.k}${sexOf(me)}.jpg" alt="${cap1(RITE[me.k][0])} in ${K[me.k].s}" loading="lazy"><figcaption>${cap1(RITE[me.k][0])}</figcaption></figure><h3>Your story so far</h3><div class="story">${(me.story||[]).map(x=>`<p>${x}</p>`).join("")}</div><dl class="facts"><dt>Came of age</dt><dd>${me.date}, at ${RITE[me.k][0]}</dd><dt>Home</dt><dd>${c.n}, ${K[rk].s}${rk!==me.k?` <span style="color:var(--dim)">(once ${K[me.k].s})</span>`:''}</dd><dt>Station</dt><dd>${cap1(me.station)}</dd><dt>Standing</dt><dd>${TIERS[tierOf(me.station)]}</dd><dt>Gift</dt><dd>${me.gift}</dd><dt>Purse</dt><dd>${S.coin} silver marks</dd><dt>Renown</dt><dd>${S.ren}, with ${S.fav} favour at court</dd><dt>Omen</dt><dd>On the night you were born, ${me.omen}.</dd><dt>Realm</dt><dd>${K[me.k].n}, holding ${st.own.filter(o=>o===me.k).length} provinces</dd></dl>
+<h3>Your banner and sovereign</h3>${liege(me.k)}
 <label class="peek" for="peek">Glimpse the years ahead <b id="peekv">age ${peek??a}</b></label><input type="range" id="peek" min="${a}" max="80" value="${peek??a}">
 <p class="note">You age one year each time the linked games are tallied.</p>
 <div class="rowb"><button class="btn" id="goto">Fly to my home</button><button class="btn" id="again">Begin another life</button></div>
@@ -757,7 +799,7 @@ $('pins').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)re
 function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.pg').forEach(p=>p.hidden=p.id!=='pg-'+t)}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
 function renderAll(){const cnt={};KK.forEach(k=>cnt[k]=0);st.own.forEach(o=>cnt[o]++);const N=SITES.length;
-$('realms').innerHTML=KK.map(k=>`<button class="realm" data-k="${k}" aria-expanded="${k===selK}"><span class="sw" style="background:${col(k)}"></span><strong>${K[k].n}</strong><span class="ct">${cnt[k]} provinces</span><em>“${K[k].w}”</em><span class="meter"><i style="width:${Math.min(100,cnt[k]/N*250)}%;background:${col(k)}"></i></span>${k===selK?`<span class="more">${K[k].d} Seat: ${K[k].seat}. Cities: ${CITY.filter(c=>cityRealm(c)===k).map(c=>c.n).join(', ')}.</span>`:''}</button>`).join('');
+$('realms').innerHTML=KK.map(k=>`<button class="realm" data-k="${k}" aria-expanded="${k===selK}"><img class="rf" src="art/flag/${k}.jpg" alt="Flag of ${K[k].s}"><strong>${K[k].n}</strong><span class="ct">${cnt[k]} provinces</span><em>“${K[k].w}”</em><span class="meter"><i style="width:${Math.min(100,cnt[k]/N*250)}%;background:${col(k)}"></i></span>${k===selK?`<span class="more"><img class="rr" src="art/ruler/${k}.jpg" alt=""><b>${RULER[k][0]}</b><i>${RULER[k][1]}</i>${RULER[k][2]} <u>Banner: ${RULER[k][3]}</u></span><span class="more">${K[k].d} Seat: ${K[k].seat}. Cities: ${CITY.filter(c=>cityRealm(c)===k).map(c=>c.n).join(', ')}.</span>`:''}</button>`).join('');
 $('datel').textContent=dateStr();$('soulc').textContent=st.souls.toLocaleString('en-US');
 $('feed').innerHTML=st.log.slice(-40).reverse().map((e,i)=>`<div class="entry${i===0&&e.fresh?' new':''}" style="--c:${col(e.k)}"><div class="d">${e.date} · ${e.where}</div><p>${e.p}</p></div>`).join('')||'<p class="note">Nothing has happened yet.</p>';
 const ch=st.log.filter(e=>e.ch);$('chaps').innerHTML=ch.map((e,i)=>`<div class="chap"><span class="n">${i+1}</span><b>${e.ch}</b><small>Episode scene: ${e.sc}</small></div>`).join('')||'<p class="note">No chapters yet.</p>';
@@ -813,6 +855,8 @@ function openGate(){const G=$('gate'),go=m=>{if(G.classList.contains('out'))retu
 $('enter').onclick=e=>{e.stopPropagation();go(true)};$('enterq').onclick=e=>{e.stopPropagation();go(false)};
 const p=bgm.play();if(p&&p.then)p.then(()=>{fadeTo(.5);intro(false)}).catch(()=>{G.hidden=false;$('enter').focus()});else{G.hidden=false}}
 bgm.addEventListener('error',()=>{mb.hidden=true});
+const turn=d=>{if(locked())return;tok++;fly({yaw:C.yaw+d},600)};$('turnl').addEventListener('click',()=>turn(-Math.PI/4));$('turnr').addEventListener('click',()=>turn(Math.PI/4));
+$('north').addEventListener('click',()=>{if(locked())return;C.yaw=((C.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;fly({yaw:0},900)});
 $('cine').addEventListener('click',()=>{const on=document.body.classList.toggle('cine');$('cine').setAttribute('aria-pressed',on);$('cine').textContent=on?'Show journal':'Hide journal';size();if(!busy&&!locked())fly(fullView(),1400)});
 $('tally').addEventListener('click',tally);$('whole').addEventListener('click',()=>{if(!busy)fly(fullView(),1600)});
 setInterval(()=>{if(busy||introOn||document.hidden||!st)return;const c=pick(CITY);const k=cityRealm(c);st.souls++;ripple(c.x,c.y,k,8,2);const nb={n:mkName(k),h:pick(K[k].h),c:c.n,k,d:dateStr()};st.births.push(nb);if(st.births.length>8)st.births.shift();if(tab==='board'&&bpage===2)renderBoard();
