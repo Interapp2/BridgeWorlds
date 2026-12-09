@@ -25,7 +25,7 @@ Each realm speaks its own tongue, and its cities, provinces and people are named
 | --- | --- | --- | --- | --- |
 | Caldris | Caldrese (soft legal Romance: -enne, -orre, -ance) | Valdaure | Lisandre, Salmerre | given name, of House … |
 | Vael Thorn | Vaelish (sung forest tongue: ae, th, w, -wen, -dyr) | Caelwyth | Saerloth, Wenndyr | given name ys grove |
-| Ostrin Marches | Ostric (hard steppe tongue: kh, q, z, -tai, -qan) | Tazhakar | Ulqesh, Burzai | given name, of the … clan |
+| Ostrin Marches | Ostric (hard steppe tongue: kh, q, z, -tai, -qan) | Tazhakar | Ulkesh, Burzai | given name, of the … clan |
 | Hollowmere | Lanternic (liturgical: ph, th, y, -ion, -essa) | Phaelion | Thessamar, Ylessa | given name, of the … chapel |
-| Shale Coast | Shale cant (harbour tongue: tx, tz, rr, -eta, -aga) | Itzarra | Gorrondo, Ardoki | given name and ship |
-| Norvast | Norrish (northern: hr, sk, -vik, -heim, -vald) | Isvald | Kolbrekka, Brannvik | given name and mother's name (-son, -sdóttir) |
+| Shale Coast | Shale cant (harbour tongue: tx, tz, rr, -eta, -aga) | Itzarra | Gorrondo, Katea | given name and ship |
+| Norvast | Norrish (northern: hr, sk, -vik, -heim, -vald) | Isvald | Kolheim, Brannvik | given name and mother's name (-son, -sdóttir) |
