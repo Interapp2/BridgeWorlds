@@ -1,6 +1,6 @@
 # Bridge Worlds
 
-The atlas of Pangia. Static site: `index.html`, the main theme `varrowen-theme.mp3`, and the photo-real art in `art/`. Pushes to `main` deploy to the Hostinger site.
+The atlas of Pangia. Static site: `index.html`, the task games' rules and opponents in `games.js`, the main theme `varrowen-theme.mp3`, and the photo-real art in `art/`. Pushes to `main` deploy to the Hostinger site.
 
 ## art/
 
@@ -29,3 +29,18 @@ Each realm speaks its own tongue, and its cities, provinces and people are named
 | Hallowmere | Lanternic (liturgical: ph, th, y, -ion, -essa) | Phaelion | Thessamar, Ylessa | given name, of the … chapel |
 | Shale Reach | Shale cant (harbour tongue: tx, tz, rr, -eta, -aga) | Itzarra | Gorrondo, Katea | given name and ship |
 | Nordvast | Norrish (northern: hr, sk, -vik, -heim, -vald) | Isvold | Kolheim, Brannvik | given name and mother's name (-son, -sdóttir) |
+
+## Task games, ranks and chronicles
+
+Every notice-board answer that takes effort is played out as a game of skill (`games.js` holds the rules and the opponents, `index.html` draws them):
+
+| Skill | Game | Rules | Used for |
+| --- | --- | --- | --- |
+| Arms | Five in a Row | 15 x 15, rival opens in the centre and reads runs of fours | musters, sieges |
+| Trade | The Haggle | find a four-figure price (I to VI) in six offers, gold and silver marks | selling, paying, bread for the camp, caravan runs |
+| Law | The Ledger | eight pairs of faces, at most six mistakes | courts, witnesses, letters |
+| Craft | Set the Stones | 3 x 3 sliding picture of the work, a move limit of best + 12 | labour on great works |
+| Scouting | Tracking | 8 x 8 squares, distance clues, the quarry moves after every second miss, six searches | searches, spies, the long hunt |
+| Valour | The Lists | strike the gold three times, beat the rival's score | tourneys, renown deeds |
+
+Winning gives the answer's full reward and one renown more; losing halves the gains and keeps the costs. Each realm keeps a book of ranks in its own titles (`RANKS` in `index.html`); station sets the start and every task and win adds deeds. The Chronicles tab has three books: your life (with skills and wins), the book of your realm, and Pangia.

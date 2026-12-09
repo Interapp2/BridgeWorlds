@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="build" content="pangia-1">
+<meta name="build" content="tasks-1">
 <title>Bridge Worlds</title>
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -382,6 +382,88 @@ body.cine .strip{padding-right:max(3vw,16px)}body.cine .util{right:16px}body.cin
 .cx-link:hover{border-color:var(--gold)}
 @media(max-width:820px){.cx-row,.cx-trio,.cx-grid{grid-template-columns:1fr}.cx-row.flip>figure{order:0}.cx-greet{grid-template-columns:1fr;gap:10px}#codex .cx-tabs{display:none}}
 @media(prefers-reduced-motion:reduce){.cx-hero img{animation:none}}
+/* TASK GAMES: a table in a dark room with your city out of focus behind it. Real materials (kaya wood, coin metal, parchment, wax), no particles. */
+#arena{position:fixed;inset:0;z-index:62;background:#070605;color:var(--ink);overflow-y:auto;overscroll-behavior:contain;opacity:0;transition:opacity .6s ease;scrollbar-width:thin}
+#arena.on{opacity:1}#arena[hidden]{display:none}
+#arena::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(90% 80% at 50% 40%,rgba(5,4,3,.1),rgba(5,4,3,.88))}
+.ar-bg{position:fixed;inset:-40px;z-index:0;background:center/cover;filter:blur(16px) brightness(.34) saturate(.8);transform:scale(1.05)}
+#arena .cx-x{position:fixed;top:18px;right:20px;z-index:4;font:700 11px/1 Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);background:rgba(10,8,6,.55);border:1px solid rgba(241,230,204,.28);border-radius:999px;padding:12px 18px;cursor:pointer;backdrop-filter:blur(10px)}
+#arena .cx-x:hover{border-color:var(--gold);color:var(--gold)}
+.ar-wrap{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:clamp(56px,8vh,90px) clamp(16px,3vw,40px) 40px}
+.ar-head small,.ar-rival small,.ar-stakes dt,.ar-end small,.hg-sec small,.st-ref figcaption,.ls-sc small,.bk-h small,.bk-me small{font:700 11px/1.3 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#e3c27c}
+.ar-head h2{font:400 clamp(36px,4.4vw,62px)/1 "Instrument Serif",serif;margin:10px 0 10px;text-wrap:balance}
+.ar-head p{font:italic 19px/1.4 Newsreader,serif;color:#dccdaa;max-width:62ch;margin:0}
+.ar-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(20px,3vw,44px);margin-top:28px;align-items:start}
+.ar-table{position:relative;min-height:320px}
+.ar-side{padding:22px;border-radius:16px;background:rgba(14,11,8,.72);border:1px solid rgba(255,240,210,.13);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.ar-rival{display:flex;gap:14px;align-items:center;margin-bottom:16px}.ar-rival img{width:74px;height:92px;object-fit:cover;object-position:50% 8%;border-radius:10px;border:1px solid rgba(214,180,110,.5);flex:none}
+.ar-rival b{display:block;font:400 25px/1.05 "Instrument Serif",serif;margin:4px 0 3px}.ar-rival span{font:italic 15px/1.3 Newsreader,serif;color:#cdbb95}
+.ar-rule{font:400 14.5px/1.6 Manrope,sans-serif;color:#d9ccb0;margin:0}
+.ar-stat{padding:14px 0;margin:16px 0;border-top:1px solid rgba(255,240,210,.12);border-bottom:1px solid rgba(255,240,210,.12);min-height:40px}.ar-stat:empty{display:none}
+.ar-stat b{display:block;font:400 27px/1.1 "Instrument Serif",serif;color:#fff3d6}.ar-stat span{display:block;font-size:13px;line-height:1.5;color:#a99a7b;margin-top:4px}
+.ar-stakes{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:16px 0 0;font-size:13.5px}.ar-stakes dt{line-height:1.6}.ar-stakes dd{margin:0;color:#efe4cc}
+.ar-act .btn{width:100%;margin-top:20px;min-height:52px}
+.ar-cover{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(214,180,110,.3)}.ar-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 26s cubic-bezier(.2,.6,.3,1) forwards}.ar-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(7,6,5,.85))}
+.ar-cover span{position:absolute;z-index:1;left:28px;bottom:22px;font:400 clamp(36px,4.4vw,60px)/1 "Instrument Serif",serif;text-shadow:0 2px 20px #000}
+.ar-end{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;text-align:center;gap:4px;padding:24px;background:rgba(7,6,5,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:14px;opacity:0;transition:opacity .9s ease}.ar-end.on{opacity:1}
+.ar-end b{font:400 clamp(60px,8vw,104px)/1 "Instrument Serif",serif;color:#fff3d6;margin:6px 0}.ar-end.won b{color:#f0d596}.ar-end.lost b{color:#d9c9aa}
+.ar-end p{font:italic 20px/1.4 Newsreader,serif;max-width:44ch;margin:2px 0}.ar-end .ar-r{color:#cdbb95;font-size:17px}.ar-end .fx{font:700 12px/1.4 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#e3c27c;margin:14px 0 18px}
+.g5{display:block;width:100%;max-width:max(320px,min(calc(100vh - 300px),700px));margin:0 auto;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.65),0 0 0 9px #241509,0 0 0 10px rgba(214,180,110,.45);cursor:pointer;touch-action:manipulation}
+.hg{max-width:580px;margin:0 auto;padding:22px clamp(14px,3vw,28px);border-radius:14px;background:linear-gradient(#2a1c10,#140d07);box-shadow:inset 0 0 0 1px rgba(214,180,110,.35),inset 0 0 50px rgba(0,0,0,.5),0 30px 60px rgba(0,0,0,.55)}
+.hg-row{display:grid;grid-template-columns:24px minmax(0,1fr) 46px;align-items:center;gap:14px;padding:7px 10px;border-radius:10px;opacity:.38;transition:opacity .4s}.hg-row.cur,.hg-row.done{opacity:1}.hg-row.cur{background:rgba(214,180,110,.1);box-shadow:inset 0 0 0 1px rgba(214,180,110,.3)}
+.hg-row em{font:400 18px "IM Fell English SC",serif;color:#8a7350;font-style:normal}.hg-c{display:flex;gap:clamp(6px,1.4vw,12px)}
+.cn{display:inline-grid;place-items:center;width:clamp(36px,5.6vw,48px);aspect-ratio:1;border-radius:50%;font:400 clamp(14px,2vw,18px)/1 "IM Fell English SC",serif;color:#2a1a08;box-shadow:inset 0 0 0 3px rgba(0,0,0,.16),inset 0 0 0 5px rgba(255,255,255,.18),inset 0 2px 3px rgba(255,255,255,.5),0 3px 6px rgba(0,0,0,.55)}
+.cn.c1{background:radial-gradient(circle at 35% 30%,#ffd3b0,#c8743e 60%,#7a3f18)}.cn.c2{background:radial-gradient(circle at 35% 30%,#f7e2a8,#b98a3c 60%,#6a4a16)}.cn.c3{background:radial-gradient(circle at 35% 30%,#ffffff,#c9c9c2 60%,#76766f)}.cn.c4{background:radial-gradient(circle at 35% 30%,#fff3bf,#e2b44a 60%,#8f6512)}.cn.c5{background:radial-gradient(circle at 35% 30%,#e8f1fa,#8ea4b8 60%,#445566);color:#0f1820}.cn.c6{background:radial-gradient(circle at 35% 30%,#ffe2dc,#cf8c80 60%,#7a403a)}
+.cn.e{background:rgba(0,0,0,.4);box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 0 1px rgba(214,180,110,.15)}
+.hg-p{display:grid;grid-template-columns:repeat(2,16px);gap:6px}.hg-p i{width:16px;height:16px;border-radius:50%;background:rgba(0,0,0,.42);box-shadow:inset 0 1px 3px #000}.hg-p i.au{background:radial-gradient(circle at 35% 30%,#fff2c0,#d9a93e 60%,#8a6418);box-shadow:0 0 8px rgba(240,200,100,.35)}.hg-p i.ag{background:radial-gradient(circle at 35% 30%,#fff,#c4c4c0 60%,#6e6e6a)}
+.hg-tray{display:flex;justify-content:center;gap:clamp(6px,1.6vw,12px);margin:22px 0 14px;flex-wrap:wrap}.hg-tray button{background:none;border:0;padding:0;border-radius:50%;transition:transform .15s}.hg-tray button:hover{transform:translateY(-3px)}
+.hg-btn{display:flex;gap:10px;justify-content:center}.hg-sec{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px}
+.lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.4vw,14px);max-width:max(300px,min(calc((100vh - 300px)*.72),560px));margin:0 auto;perspective:1400px}
+.lg-c{position:relative;aspect-ratio:3/4;border:0;padding:0;background:none;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}.lg-c.up{transform:rotateY(180deg)}
+.lg-b,.lg-f{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:8px;overflow:hidden}
+.lg-b{display:grid;place-items:center;background:linear-gradient(160deg,#efe2c2,#d6bf8c);box-shadow:inset 0 0 0 1px #8a6c2c,inset 0 0 0 6px #efe2c2,inset 0 0 0 7px rgba(138,108,44,.6),inset 0 0 30px rgba(120,84,30,.25),0 8px 16px rgba(0,0,0,.5)}
+.lg-b i{display:grid;place-items:center;width:44%;aspect-ratio:1;border-radius:50%;font:400 clamp(16px,2.4vw,24px) "IM Fell English SC",serif;font-style:normal;color:rgba(255,255,255,.85);background:radial-gradient(circle at 35% 30%,color-mix(in oklab,var(--sc) 80%,#fff),var(--sc) 55%,color-mix(in oklab,var(--sc) 55%,#000));box-shadow:inset 0 0 0 3px rgba(0,0,0,.18),0 2px 3px rgba(0,0,0,.4)}
+.lg-f{transform:rotateY(180deg);box-shadow:0 0 0 1px rgba(214,180,110,.6),0 8px 16px rgba(0,0,0,.5);background:#1a120a}.lg-f img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.lg-c.got .lg-f{box-shadow:0 0 0 2px #f0d596,0 0 26px rgba(240,213,150,.35)}
+.lg-m{display:flex!important;gap:6px;margin:8px 0 2px!important}.lg-m i{width:13px;height:13px;border-radius:50%;background:#e3c27c}.lg-m i.x{background:#3a2a1a;box-shadow:inset 0 1px 3px #000}
+.st{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:22px;align-items:start;max-width:780px;margin:0 auto}
+.st-b{position:relative;aspect-ratio:1;max-width:max(300px,calc(100vh - 300px));border-radius:10px;background:#0c0906;box-shadow:inset 0 0 0 1px rgba(214,180,110,.35),0 30px 60px rgba(0,0,0,.6);overflow:hidden}
+.st-t{position:absolute;width:33.333%;height:33.333%;border:0;padding:0;background-size:300% 300%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,240,210,.16),inset 0 -6px 14px rgba(0,0,0,.25);transition:left .22s cubic-bezier(.3,.7,.3,1),top .22s cubic-bezier(.3,.7,.3,1),box-shadow .8s}
+.st-t.gap{opacity:0;transition:opacity 1s}.st-b.whole .st-t{box-shadow:none}.st-b.whole .st-t.gap{opacity:1}
+.st-ref{margin:0}.st-ref img{width:100%;border-radius:8px;box-shadow:0 0 0 1px rgba(214,180,110,.3)}.st-ref figcaption{margin-top:8px}
+.tk{position:relative;aspect-ratio:1;max-width:max(320px,min(calc(100vh - 300px),660px));margin:0 auto;border-radius:10px;overflow:hidden;background:url(art/map-2k.jpg) #1a1610;background-size:850%;box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(214,180,110,.35)}
+.tk::before{content:"";position:absolute;inset:0;background:radial-gradient(transparent 40%,rgba(5,6,5,.55)),rgba(8,10,8,.25)}
+.tk-g{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr)}
+.tk-g button{border:0;border-right:1px solid rgba(255,240,210,.14);border-bottom:1px solid rgba(255,240,210,.14);background:transparent;color:#fff3d6;font:400 clamp(18px,2.6vw,32px)/1 "Instrument Serif",serif;text-shadow:0 1px 6px #000;transition:background .3s,color .3s}
+.tk-g button:hover{background:rgba(255,240,210,.14)}.tk-g .hot{background:rgba(214,170,90,.42)}.tk-g .cold{background:rgba(14,12,9,.55);color:rgba(255,243,214,.42)}
+.tk-g .hit{background:rgba(240,213,150,.9);color:#17100a;font:700 clamp(8px,1vw,11px)/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-shadow:none}.tk-g .hit.miss{background:rgba(208,71,58,.85);color:#fff}
+.ls{max-width:680px;margin:0 auto;padding:clamp(20px,3vw,34px);border-radius:14px;background:linear-gradient(#2a1c10,#140d07);box-shadow:inset 0 0 0 1px rgba(214,180,110,.35),0 30px 60px rgba(0,0,0,.55)}
+.ls-sc{display:flex;justify-content:space-around;text-align:center;margin-bottom:22px}.ls-sc b{display:block;font:400 72px/1 "Instrument Serif",serif;color:#fff3d6}
+.ls-tr{position:relative;height:66px;border-radius:8px;background:linear-gradient(#cdb683,#a98d58);box-shadow:inset 0 3px 10px rgba(0,0,0,.45);overflow:hidden}
+.ls-z{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,rgba(185,143,68,.4),#f0d48a 50%,rgba(185,143,68,.4));box-shadow:0 0 0 1px rgba(93,69,38,.5)}
+.ls-n{position:absolute;top:-4px;bottom:-4px;left:0;width:4px;margin-left:-2px;background:#140c06;box-shadow:0 0 0 1px rgba(255,240,210,.5)}
+.ls-h{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:18px 0;font:400 18px "IM Fell English SC",serif;color:#8a7a5c}.ls-h .s3{color:#f0d596}.ls-h .s2,.ls-h .s1{color:#efe4cc}.ls-h .s0{color:#d0473a}
+#lsb{display:block;margin:0 auto;min-width:240px;min-height:56px}
+.opt u{display:block;text-decoration:none;font:700 10.5px/1.3 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a5a1a;margin-top:4px}
+@media(max-width:860px){.ar-main{grid-template-columns:minmax(0,1fr)}.ar-table{order:1}.ar-side{order:2}.st{grid-template-columns:minmax(0,1fr)}.st-ref{display:none}}
+/* CHRONICLES: three books */
+.books{display:flex;gap:4px;margin:0 0 24px;padding:4px;border-radius:12px;background:rgba(255,240,210,.05);border:1px solid rgba(255,240,210,.1)}
+.books button{flex:1;min-height:42px;border:0;border-radius:9px;background:none;font:700 10px/1.25 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a99a7b;transition:background .3s,color .3s}
+.books button[aria-pressed=true]{background:linear-gradient(180deg,#f0d596,#c39a4e);color:#17100a}.books button:disabled{opacity:.35;cursor:default}
+.bk-h h2{font:400 36px/1.05 "Instrument Serif",serif;margin:8px 0 8px}.bk-h p{font:italic 17px/1.45 Newsreader,serif;color:#dccdaa;margin:0 0 20px}
+.bk-st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 24px}.bk-st span{padding:11px 4px;border-radius:10px;background:rgba(255,240,210,.05);border:1px solid rgba(255,240,210,.08);font:700 9px/1.3 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a99a7b;text-align:center}.bk-st b{display:block;font:400 30px/1 "Instrument Serif",serif;letter-spacing:0;color:#fff3d6;margin-bottom:5px}
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 26px}.sk div{padding:11px 12px;border-radius:10px;border:1px solid rgba(255,240,210,.1)}.sk b{display:block;font:400 20px/1.1 "Instrument Serif",serif}.sk em{display:block;font:italic 13.5px Newsreader,serif;color:#a99a7b}.sk i{display:flex;gap:4px;margin:8px 0 5px}.sk u{flex:1;height:4px;border-radius:2px;background:#3b2b1b}.sk u.on{background:var(--gold)}.sk span{font-size:11.5px;color:#a99a7b}
+.yr{font:400 16px "IM Fell English SC",serif;letter-spacing:.06em;color:#e3c27c;margin:18px 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(214,180,110,.2)}.feed .yr:first-child{margin-top:0}
+.entry.won{border-left-color:var(--gold)}.entry.lost{border-left-style:dashed}.entry.rank p{color:#f0d596}.entry .d span{color:#e3c27c}
+.bk-me{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid rgba(214,180,110,.42);background:linear-gradient(120deg,rgba(214,180,110,.15),rgba(214,180,110,.03));margin-bottom:14px}.bk-me img{width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:50% 8%;border:1px solid rgba(214,180,110,.6)}.bk-me b{display:block;font:400 38px/1 "Instrument Serif",serif;color:#fff3d6;margin:4px 0 2px}.bk-me span{font:italic 15px Newsreader,serif;color:#dccdaa}
+.bk-nx{margin:0 0 26px}.bk-nx>span:first-child{display:block;font-size:12px;color:#a99a7b;margin-bottom:6px}.bk-nx em{display:block;font:italic 14.5px Newsreader,serif;color:#a99a7b;margin-top:6px}
+.rk{list-style:none;padding:0;margin:0 0 26px 5px;border-left:1px solid rgba(214,180,110,.35)}.rk li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:7px 0 7px 18px}
+.rk li::before{content:"";position:absolute;left:-5px;top:14px;width:9px;height:9px;border-radius:50%;background:#1d150d;border:1px solid rgba(214,180,110,.55)}.rk li.past::before{background:#8a6c3a}.rk li.me::before{background:var(--gold);box-shadow:0 0 0 4px rgba(214,180,110,.22)}
+.rk b{font:400 20px/1.2 "Instrument Serif",serif;color:#bcae90}.rk li.me b{color:#fff3d6}.rk span{font-size:12px;color:#a99a7b;text-align:right;font-variant-numeric:tabular-nums}.rk em{grid-column:1/-1;font:italic 13px Newsreader,serif;color:#7d6f57}.rk li.me em{color:#e3c27c}
+.leaf{background:linear-gradient(172deg,#f1e4c3,#e3d0a2 70%,#d4bd89);color:#2a1c10;padding:20px 18px 14px;border-radius:3px;box-shadow:0 12px 30px rgba(0,0,0,.5),inset 0 0 40px rgba(120,84,30,.22)}
+.leaf ol{list-style:none;margin:0;padding:0}.leaf li{display:grid;grid-template-columns:3.8em minmax(0,1fr) auto;gap:0 8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(107,83,44,.25)}
+.leaf li em{font:400 14px "IM Fell English SC",serif;font-style:normal;color:#6b532c;font-variant-numeric:tabular-nums}.leaf li b{font:400 17px/1.2 "IM Fell English",serif}.leaf li span{grid-column:2;font:italic 13.5px "IM Fell English",serif;color:#5d4526}.leaf li i{grid-row:1;grid-column:3;font:700 11px Manrope,sans-serif;font-style:normal;color:#6b532c}
+.leaf li.me{background:rgba(185,143,68,.28);margin:0 -10px;padding:6px 10px;border-radius:2px}.lf-h{font:400 16px "IM Fell English SC",serif;text-align:center;border-bottom:3px double #6b532c;padding-bottom:8px;margin:0 0 6px}.lf-gap{text-align:center;margin:6px 0;color:#6b532c;letter-spacing:.3em}
 </style>
 </head>
 <body>
@@ -411,7 +493,7 @@ body.cine .strip{padding-right:max(3vw,16px)}body.cine .util{right:16px}body.cin
   </main>
   <aside class="panel">
     <header class="who" id="who"></header>
-    <nav class="tabs" id="tabs"><button data-t="life" aria-selected="true">Life</button><button data-t="board" aria-selected="false">Notice board</button><button data-t="realms" aria-selected="false">Realms</button><button data-t="chron" aria-selected="false">Chronicle</button></nav>
+    <nav class="tabs" id="tabs"><button data-t="life" aria-selected="true">Life</button><button data-t="board" aria-selected="false">Notice board</button><button data-t="realms" aria-selected="false">Realms</button><button data-t="chron" aria-selected="false">Chronicles</button></nav>
     <section class="pg" id="pg-life"></section>
     <section class="pg" id="pg-board" hidden>
       <div class="board"><div class="signs" id="signs"></div><div id="pins"></div></div>
@@ -429,16 +511,12 @@ body.cine .strip{padding-right:max(3vw,16px)}body.cine .util{right:16px}body.cin
       </ul>
     </section>
     <section class="pg" id="pg-chron" hidden>
-      <h2>Chronicle</h2>
-      <div class="feed" id="feed"></div>
-      <h2 style="margin-top:22px">Becoming story</h2>
-      <p class="note" style="margin:0 0 10px">Comings of age, conquests and fallen provinces become chapters of the season's novel and scenes for the episode.</p>
-      <div id="chaps"></div>
-      <p class="note">A demo season with simulated players. Every realm, name and place is invented for Bridge Worlds.</p>
+      <div class="books" id="books"></div><div id="bookv"></div>
     </section>
   </aside>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="games.js"></script>
 <script>
 {
 const K={
@@ -772,12 +850,12 @@ f=sg==='Elder'?`<g transform="rotate(-2.500 80 198)">${s}</g>`:s}}
 return `<svg viewBox="0 0 160 220" role="img" aria-label="${me?`Portrait of ${me.name}, age ${age}`:'Empty portrait'}"><defs><radialGradient id="ng" cy=".38"><stop offset="0" stop-color="${mixHex(rc,'#2a1c12',.6)}"/><stop offset="1" stop-color="#0f0a06"/></radialGradient></defs><path d="M6 217V80a74 74 0 0 1 148 0V217Z" fill="url(#ng)" stroke="${GOLD}" stroke-width="2.500"/><path d="M13 217V82a67 67 0 0 1 134 0V217" fill="none" stroke="${GOLD}" stroke-opacity=".4"/><ellipse cx="80" cy="200" rx="48" ry="6" fill="#000" opacity=".5"/>${f}</svg>`.replace(/(\d)\.(\d)00\b/g,'$1.$2')}
 const ageNow=()=>st.me?Math.max(0,st.year-st.me.by):0;
 function renderWho(){const me=st.me,a=me?(peek??ageNow()):0;
-$('who').innerHTML=`<div class="por">${photoPortrait(me,a)||portrait(me,a)}</div><div class="wtx">`+(me?`<small>${K[me.k].n}</small><h2>${me.name}</h2><p class="hs">${lineOf(me)}</p><p class="tags"><span>Age ${a}</span><span>${stageOf(a)}</span><span>${TIERS[tierOf(me.station)]}</span></p>${peek!=null&&peek!==ageNow()?'<p class="hs">A glimpse of the years ahead</p>':''}`:`<small>The Rolls of Age</small><h2>You have not yet arrived</h2><p class="hs">Choose a realm, or let fate place you anywhere in Pangia.</p>`)+`</div>`;
+$('who').innerHTML=`<div class="por">${photoPortrait(me,a)||portrait(me,a)}</div><div class="wtx">`+(me?`<small>${K[me.k].n}</small><h2>${me.name}</h2><p class="hs">${lineOf(me)}</p><p class="tags"><span>Age ${a}</span><span>${stageOf(a)}</span><span>${TIERS[tierOf(me.station)]}</span><span>${rankOf(me)}</span></p>${peek!=null&&peek!==ageNow()?'<p class="hs">A glimpse of the years ahead</p>':''}`:`<small>The Rolls of Age</small><h2>You have not yet arrived</h2><p class="hs">Choose a realm, or let fate place you anywhere in Pangia.</p>`)+`</div>`;
 $('who').style.setProperty('--rc',me?col(me.k):'#6b532c');$('who').classList.toggle('empty',!me);const pi=me&&$('who').querySelector('img.ph');youL.el.innerHTML=(pi?`<img src="${pi.getAttribute('src')}" alt="">`:'')+'<span>You</span>'}
 function renderLife(){const L=$('pg-life'),me=st.me;renderWho();
 const picker=`<div class="pick" id="bpick">${[...KK,'fate'].map(k=>k==='fate'?`<button class="fate" aria-pressed="${k===birthK}" data-k="fate" style="--ph:url(art/map-2k.jpg)"><i style="background:linear-gradient(90deg,var(--C),var(--V),var(--O),var(--H),var(--S),var(--N))"></i><b>Let fate decide</b><em>Anywhere in Pangia</em></button>`:`<button aria-pressed="${k===birthK}" data-k="${k}" style="--ph:url(art/city/${K[k].seat.toLowerCase().replace(/[^a-z]/g,'')}.jpg)"><img class="fl" src="art/flag/${k}.jpg" alt="Flag of ${K[k].s}"><b>${K[k].s}</b><em>${K[k].w}</em></button>`).join('')}</div>`;
 if(!me)L.innerHTML=`<h3>Where will you come of age?</h3>${picker}<button class="btn hot" id="born">Come of age in ${birthK==='fate'?'Pangia':K[birthK].s}</button><p class="note">You arrive at sixteen, on the day your realm counts you as grown, with a name, a house, a station and sixteen years already behind you. Your station decides whether you stand there in rags or in furs, and you age as the years of the Reckoning pass.</p>${birthK!=='fate'?`<span class="cx-link" data-cx="${birthK}">Read the culture of ${K[birthK].s} first</span>`:''}`;
-else{const c=cityBy(me.city),rk=cityRealm(c),a=ageNow();const oc=openCount(),S=st.stats||{coin:10,ren:0,fav:0};L.innerHTML=(oc?`<button class="todo" id="todo"><div><b>${oc} ${oc===1?'notice awaits':'notices await'} you</b><br><span>Today's board in ${me.city}</span></div><span aria-hidden="true">→</span></button>`:'')+`<figure class="ritefig"><img src="art/rite/${me.k}${sexOf(me)}.jpg" alt="${cap1(RITE[me.k][0])} in ${K[me.k].s}" loading="lazy"><figcaption>${cap1(RITE[me.k][0])}</figcaption></figure><h3>Your story so far</h3><div class="story">${(me.story||[]).map(x=>`<p>${x}</p>`).join("")}</div><dl class="facts"><dt>Came of age</dt><dd>${me.date}, at ${RITE[me.k][0]}</dd><dt>Home</dt><dd>${c.n}, ${K[rk].s}${rk!==me.k?` <span style="color:var(--dim)">(once ${K[me.k].s})</span>`:''}</dd><dt>Station</dt><dd>${cap1(me.station)}</dd><dt>Standing</dt><dd>${TIERS[tierOf(me.station)]}</dd><dt>Gift</dt><dd>${me.gift}</dd><dt>Purse</dt><dd>${S.coin} silver marks</dd><dt>Renown</dt><dd>${S.ren}, with ${S.fav} favour at court</dd><dt>Omen</dt><dd>On the night you were born, ${me.omen}.</dd><dt>Realm</dt><dd>${K[me.k].n}, holding ${st.own.filter(o=>o===me.k).length} provinces</dd></dl>
+else{const c=cityBy(me.city),rk=cityRealm(c),a=ageNow();const oc=openCount(),S=st.stats||{coin:10,ren:0,fav:0};L.innerHTML=(oc?`<button class="todo" id="todo"><div><b>${oc} ${oc===1?'notice awaits':'notices await'} you</b><br><span>Today's board in ${me.city}</span></div><span aria-hidden="true">→</span></button>`:'')+`<figure class="ritefig"><img src="art/rite/${me.k}${sexOf(me)}.jpg" alt="${cap1(RITE[me.k][0])} in ${K[me.k].s}" loading="lazy"><figcaption>${cap1(RITE[me.k][0])}</figcaption></figure><h3>Your story so far</h3><div class="story">${(me.story||[]).map(x=>`<p>${x}</p>`).join("")}</div><dl class="facts"><dt>Came of age</dt><dd>${me.date}, at ${RITE[me.k][0]}</dd><dt>Home</dt><dd>${c.n}, ${K[rk].s}${rk!==me.k?` <span style="color:var(--dim)">(once ${K[me.k].s})</span>`:''}</dd><dt>Station</dt><dd>${cap1(me.station)}</dd><dt>Standing</dt><dd>${TIERS[tierOf(me.station)]}</dd><dt>Rank</dt><dd>${rankOf(me)}, ${ord(placeOf(me))} of ${popOf(me.k).toLocaleString('en-US')} in ${RANKS[me.k][0].replace(/^The /,'the ')} <span class="cx-link" id="tobook">Open the book</span></dd><dt>Gift</dt><dd>${me.gift}</dd><dt>Purse</dt><dd>${S.coin} silver marks</dd><dt>Renown</dt><dd>${S.ren}, with ${S.fav} favour at court</dd><dt>Omen</dt><dd>On the night you were born, ${me.omen}.</dd><dt>Realm</dt><dd>${K[me.k].n}, holding ${st.own.filter(o=>o===me.k).length} provinces</dd></dl>
 <h3>Your banner and sovereign</h3>${liege(me.k)}
 <h3>Your people</h3><p class="note" style="margin:0 0 6px">You greet your own with <i>“${CULT[me.k].greet[0]}”</i> ${CULT[me.k].greet[1]}</p><span class="cx-link" data-cx="${me.k}">The culture of ${K[me.k].s} · ${CULT[me.k].tongue}</span>
 <label class="peek" for="peek">Glimpse the years ahead <b id="peekv">age ${peek??a}</b></label><input type="range" id="peek" min="${a}" max="80" value="${peek??a}">
@@ -787,6 +865,7 @@ ${st.lives.length?`<h3>Earlier lives</h3><p class="note" style="margin:0">${st.l
 L.querySelectorAll('[data-cx]').forEach(x=>x.addEventListener('click',()=>openCodex(x.dataset.cx)));
 $('bpick')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;birthK=b.dataset.k;renderLife()});
 $('born')?.addEventListener('click',beBorn);
+$('tobook')?.addEventListener('click',()=>{book='realm';setTab('chron');renderChron()});
 $('todo')?.addEventListener('click',()=>{bpage=0;setTab('board');renderBoard()});
 $('peek')?.addEventListener('input',e=>{peek=+e.target.value;$('peekv').textContent='age '+peek;renderWho()});
 $('again')?.addEventListener('click',()=>{st.lives.push({name:st.me.name,house:st.me.house,line:lineOf(st.me),city:st.me.city});st.me=null;peek=null;drawYou(null);renderAll()});
@@ -826,7 +905,7 @@ const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/
 const drng=s=>{let q=hsh(s)+1;return()=>(q=q*16807%2147483647)/2147483647};
 const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m);
 function work(k){st.works=st.works||{};const w=st.works[k]||(st.works[k]={i:0,start:dayKey(today()),mine:0});const [n,c]=WORKS[k][w.i%3];const pct=Math.min(100,Math.round(14+daysBetween(w.start,dayKey(today()))*11+w.mine*2+hsh(k+w.i)%9));return{...w,n,c,pct}}
-function checkWork(k){const w=work(k);if(w.pct<100)return null;addLog({k,where:w.c,p:`${cap1(w.n)} at ${w.c} was finished, raised stone by stone by the players of ${K[k].s}${w.mine&&st.me?`, ${st.me.name} among them`:''}.`,ch:`The Raising of ${cap1(w.n.replace(/^the /,''))}`,sc:`The last stone set at ${w.c}`});st.works[k]={i:w.i+1,start:dayKey(today()),mine:0};return w}
+function checkWork(k){const w=work(k);if(w.pct<100)return null;addLog({k,where:w.c,p:`${cap1(w.n)} at ${w.c} was finished, raised stone by stone by the players of ${K[k].s}${w.mine&&st.me?`, ${st.me.name} among them`:''}.`,ch:`The Raising of ${cap1(w.n.replace(/^the /,''))}`,sc:`The last stone set at ${w.c}`});if(w.mine&&st.me&&st.me.k===k)addLog({k,where:w.c,who:st.me.name,age:ageNow(),p:`${cap1(w.n)} at ${w.c} was finished. ${st.me.name} gave ${w.mine} ${w.mine===1?'day':'days'} of labour to it, and the mark is cut into the tally post.`});st.works[k]={i:w.i+1,start:dayKey(today()),mine:0};return w}
 function myFront(){const me=st.me,mine=st.next.find(n=>n.att===me.k||st.own[n.i]===me.k);if(mine)return mine;const Cn=contested(),hit=Cn.find(([i,f])=>st.own[i]===me.k)||Cn.find(([i,f])=>f.some(j=>st.own[j]===me.k));if(!hit)return null;const [i,foes]=hit,att=st.own[i]===me.k?st.own[foes[0]]:me.k,[g,type]=GAMES[hsh(PNAME[i])%4],n={i,att,g,type};st.next.push(n);return n}
 function ensureDaily(){const me=st.me;if(!me)return null;const key=dayKey(today());if(st.daily&&st.daily.key===key&&st.daily.who===me.name)return st.daily;
 const R=drng(key+me.k+me.city),pk=a=>a[Math.floor(R()*a.length)],w=work(me.k),v={city:me.city,seat:K[me.k].seat,realm:K[me.k].s,court:COURT[me.k],work:w.n,wcity:w.c,pct:w.pct+'%'};
@@ -841,53 +920,233 @@ const fxTxt=fx=>[fx.coin?`${fx.coin>0?'+':''}${fx.coin} marks`:'',fx.ren?`${fx.r
 function applyFx(fx,n){const S=st.stats=st.stats||{coin:10,ren:0,fav:0};S.coin=Math.max(0,S.coin+(fx.coin||0));S.ren+=fx.ren||0;S.fav+=fx.fav||0;
 if(fx.work){st.works[st.me.k].mine+=fx.work}
 if(fx.front&&n.prov!=null){st.front=st.front||{};st.front[n.prov]=(st.front[n.prov]||0)+fx.front}}
-function answer(i,j){const D=st.daily,n=D.N[i];if(D.ans[i]!=null)return;D.ans[i]=j;const fx=n.o[j].fx;applyFx(fx,n);tone(523,.22,'triangle',.035);tone(784,.35,'sine',.02);
-const done_=checkWork(st.me.k);finishDay();renderAll();save();
-if(done_&&!busy)cine(`${K[st.me.k].s} · ${done_.c}`,`${cap1(done_.n)} is finished`,`The last stone is set. Your labour is cut into the tally post.`,3600)}
+function answer(i,j){const D=st.daily,n=D.N[i],me=st.me;if(D.ans[i]!=null)return;if(gameFor(n,n.o[j]))return openArena(i,j);
+D.ans[i]=j;const fx=n.o[j].fx;applyFx(fx,n);tone(523,.22,'triangle',.035);tone(784,.35,'sine',.02);me.tasks=(me.tasks||0)+1;
+addLog({k:me.k,where:me.city,who:me.name,age:ageNow(),p:`${n.t}. ${me.name} answered “${n.o[j].l}”. ${n.o[j].r}`});gainSp(1);
+const done_=checkWork(me.k);finishDay();renderAll();save();
+if(done_&&!busy)cine(`${K[me.k].s} · ${done_.c}`,`${cap1(done_.n)} is finished`,`The last stone is set. Your labour is cut into the tally post.`,3600)}
 function finishDay(){const D=st.daily;if(D.done||D.N.some((n,i)=>D.ans[i]==null))return;D.done=true;const S=st.stats,sk=st.streak=st.streak||{last:null,n:0};sk.n=sk.last&&daysBetween(sk.last,D.key)===1?sk.n+1:sk.last===D.key?sk.n:1;sk.last=D.key;
-const picks=D.N.filter(n=>n.tag!=='game').map(n=>`“${n.o[D.ans[D.N.indexOf(n)]].l}”`);
-addLog({k:st.me.k,where:st.me.city,p:`A day in ${st.me.city}. ${st.me.name} answered the board: ${picks.join(', ')}; and scored ${D.ans[3]} of 9 in the ${D.N[3].kind}.`});
+const RS=D.N.map(n=>n.res).filter(Boolean),wn=RS.filter(r=>r.won).length;
+addLog({k:st.me.k,where:st.me.city,who:st.me.name,age:ageNow(),day:1,p:`A day in ${st.me.city} is done. ${st.me.name} answered all ${D.N.length} notices on the board${RS.length?` and won ${wn} of ${RS.length} ${RS.length===1?'game':'games'}`:''}.`});
 if(!busy)setTimeout(()=>cine(`${st.me.city} · day ${sk.n} in a row`,`The day's work is done`,`New notices are pinned at dawn. Tonight's games will weigh what you gave.`,3800),400)}
-/* contest: a needle sweeps a track, strike when it is over the gold. three rounds, faster each time. */
-let gameRun=null;
-function playRound(i){const D=st.daily,n=D.N[i],el=$('gm'+i);if(!el||gameRun)return;n.hits=n.hits||[];const r=n.hits.length;if(r>=3)return;
-const tr=el.querySelector('.track'),nd=el.querySelector('.needle'),zn=el.querySelector('.zone'),btn=el.querySelector('.strike'),zw=[.2,.15,.11][r],zc=n.zones[r];
-zn.style.left=(zc-zw/2)*100+'%';zn.style.width=zw*100+'%';const sp=[.62,.85,1.1][r];let t0=performance.now(),pos=0;btn.textContent=n.verb+'!';btn.classList.add('hot');
-const loop=now=>{const ph=((now-t0)/1000*sp)%2;pos=ph<1?ph:2-ph;nd.style.left=pos*100+'%';gameRun.raf=requestAnimationFrame(loop)};gameRun={i,raf:requestAnimationFrame(loop),hit:()=>{cancelAnimationFrame(gameRun.raf);gameRun=null;const d=Math.abs(pos-zc),sc=d<zw*.18?3:d<zw*.5?2:d<zw*.9?1:0;n.hits.push(sc);tone([196,262,330,523][sc],.4,'triangle',.05);
-if(n.hits.length>=3){const tot=n.hits.reduce((a,b)=>a+b,0);n.score=tot;const fx={ren:Math.round(tot/3),coin:tot>=6?3:1,front:n.prov!=null&&tot>=6?1:0};n.fx=fx;applyFx(fx,n);D.ans[i]=tot;finishDay();renderAll();save()}else renderBoard()}}}
-function boardToday(){const me=st.me;if(!me)return`<div class="nt" style="--r:-.6deg"><div class="pin"><h4>The board is waiting</h4><p>Notices are pinned for those counted grown. Come of age in one of the six realms, and each morning this board will hold four notices from your city: three choices and one contest.</p><button class="btn hot" id="toLife">Come of age</button></div></div>`;
+function boardToday(){const me=st.me;if(!me)return`<div class="nt" style="--r:-.6deg"><div class="pin"><h4>The board is waiting</h4><p>Notices are pinned for those counted grown. Come of age in one of the six realms, and each morning this board will hold four notices from your city. Every answer that takes effort is played out as a game of skill.</p><button class="btn hot" id="toLife">Come of age</button></div></div>`;
 const D=ensureDaily(),w=work(me.k),S=st.stats||{coin:10,ren:0,fav:0},left=D.N.filter((n,i)=>D.ans[i]==null).length,wd=today().toLocaleDateString('en-GB',{weekday:'long'});
 let h=`<div class="plaque"><div class="ph"><span>${wd}'s notices, ${me.city}</span><b>${D.N.length-left} of ${D.N.length}</b></div><div class="tally">${D.N.map((n,i)=>`<i class="${D.ans[i]!=null?'on':''}"></i>`).join('')}</div>
 <div class="wk"><small>What ${K[me.k].s} is building</small><strong>${cap1(w.n)}${w.n.includes(w.c)?'':', '+w.c}</strong><span class="bar"><i style="width:${w.pct}%;background:${col(me.k)}"></i></span><em>${w.pct}% raised · your share: ${w.mine} ${w.mine===1?'day':'days'} of labour</em></div>
 <div class="stt"><span><b>${S.coin}</b> marks</span><span><b>${S.ren}</b> renown</span><span><b>${S.fav}</b> favour</span><span><b>${st.streak?.n||0}</b> ${st.streak?.n===1?'day':'days'} running</span></div></div>`;
 if(D.done){const ms=new Date(today().getFullYear(),today().getMonth(),today().getDate()+1)-new Date(Date.now()+(st.dayShift||0)*864e5),hh=Math.floor(ms/36e5),mm=Math.floor(ms%36e5/6e4);h+=`<div class="nt" style="--r:.4deg"><div class="pin done"><h4>The day's work is done</h4><p>Your choices are entered in the chronicle, and what you gave is counted toward ${w.n} and tonight's games. Fresh notices are pinned at dawn, in about ${hh} hours ${mm} minutes.</p></div></div>`}
 h+=D.N.map((n,i)=>{const a=D.ans[i],rot=[-1.1,.8,-.5,1.2][i%4];
-if(n.tag==='game'){const hits=n.hits||[];return`<div class="nt" style="--r:${rot}deg"><div class="pin game" id="gm${i}"><h4>${n.t}</h4><p>${n.b}</p>
-${a==null?`<div class="track"><span class="zone" style="left:${(n.zones[hits.length%3]-.1)*100}%;width:20%"></span><span class="needle" style="left:0"></span></div><div class="hits">${[0,1,2].map(r=>`<span>${hits[r]!=null?['Miss','Grazed','Struck','Clean strike'][hits[r]]:'·'}</span>`).join('')}</div><button class="opt strike" data-g="${i}">${hits.length?`Next ${n.unit} · ${3-hits.length} left`:`Take your place`}</button>`
-:`<div class="res"><b>${a} of 9</b> · ${n.hits.map(x=>['Miss','Grazed','Struck','Clean strike'][x]).join(', ')}<br>${(()=>{const better=Math.round(n.crowd*Math.max(.02,(9-a)/11));return`You placed ${better} of ${n.crowd} in ${me.city} today.`})()}<br><span class="fx">${fxTxt(n.fx||{})}</span></div>`}
+if(n.tag==='game'){const g=gameFor(n),G0=GDEF[g];return`<div class="nt" style="--r:${rot}deg"><div class="pin game"><h4>${n.t}</h4><p>${G0.n}, the game of ${G0.sk.toLowerCase()}. ${G0.rule.split('. ')[0]}.</p>
+${a==null?`<button class="opt hot" data-a="${i}">Take your place</button>`
+:n.res?`<div class="res"><b>${n.res.won?'Won':'Lost'}.</b> ${cap1(n.res.detail)}.<br><span class="fx">${fxTxt(n.fx||{})||'Nothing gained'}</span></div>`
+:`<div class="res"><b>${a} of 9</b><br><span class="fx">${fxTxt(n.fx||{})}</span></div>`}
 <small>${n.s}</small><span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span></div></div>`}
 const tot=n.share.reduce((x,y)=>x+y,0);
 return`<div class="nt" style="--r:${rot}deg"><div class="pin${a!=null?' answered':''}"><h4>${n.t}</h4><p>${n.b}</p>
-${a==null?`<div class="opts">${n.o.map((o,j)=>`<button class="opt" data-n="${i}" data-o="${j}"><span>${o.l}</span><em>${fxTxt(o.fx)||'No cost, no gain'}</em></button>`).join('')}</div>`
+${a==null?`<div class="opts">${n.o.map((o,j)=>{const g=gameFor(n,o);return`<button class="opt" data-n="${i}" data-o="${j}"><span>${o.l}</span><em>${fxTxt(o.fx)||'No cost, no gain'}</em>${g?`<u>Played as ${GDEF[g].n} · ${GDEF[g].sk}</u>`:''}</button>`}).join('')}</div>`
+:n.res?`<div class="res"><b>You chose: ${n.o[a].l}.</b> ${n.res.won?n.o[a].r:GDEF[n.res.g].loss}<br><span class="fx">${n.res.won?'Won':'Lost'} ${GDEF[n.res.g].n.replace(/^The /,'the ')} · ${fxTxt(n.fx||{})||'nothing gained'}</span></div>`
 :`<div class="res"><b>You chose: ${n.o[a].l}.</b> ${n.o[a].r}<br><span class="fx">${fxTxt(n.o[a].fx)||'Nothing gained, nothing lost'}</span></div><div class="crowd"><small>${n.crowd} others in ${me.city} answered</small>${n.o.map((o,j)=>{const p=Math.round(n.share[j]/tot*100);return`<div class="cr${j===a?' me':''}"><span>${o.l}</span><i><b style="width:${p}%;background:${j===a?col(me.k):'#8a6c3a'}"></b></i><em>${p}%</em></div>`}).join('')}</div>`}
 <small>${n.s}</small>${n.k?`<span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span>`:''}</div></div>`}).join('');
 return h}
+/* ===== TASK GAMES. Every answer that takes effort is played out at a table, each skill with its own game, the way a life is made of trades:
+   arms (five in a row), trade (the haggle), law (the ledger), craft (set the stones), scouting (tracking), valour (the lists). Simple rules, hard to win. ===== */
+const GDEF={
+five:{n:'Five in a Row',sk:'Arms',rule:'Lay five of your stones in an unbroken line, across, down or slantwise, before your rival does. Your rival lays the first stone, in the centre.',loss:'Your rival closed a line of five first.'},
+haggle:{n:'The Haggle',sk:'Trade',rule:'The other side has a price in mind: four figures, each from I to VI, and a figure may repeat. Make an offer. Each gold mark means a right figure in the right place; each silver mark, a right figure in the wrong place. Six offers, then they walk away.',loss:'They walked away before you found their price.'},
+ledger:{n:'The Ledger',sk:'Law',rule:'Sixteen sealed entries lie face down: eight faces, each entered twice. Turn two at a time to match them. At the seventh mistake the clerk closes the book.',loss:'The clerk closed the book on you.'},
+stones:{n:'Set the Stones',sk:'Craft',rule:'Slide the stones into the gap until the picture is whole again. Touch a stone beside the gap to move it.',loss:'The day ended with the stones still out of true.'},
+track:{n:'Tracking',sk:'Scouting',rule:'Somewhere in these sixty-four squares is what you seek. Search a square and you learn how many paces away it is, counted along the squares, never slantwise. After every second miss it moves one square. Six searches.',loss:'The trail went cold.'},
+lists:{n:'The Lists',sk:'Valour',rule:'Strike as the point crosses the gold. Three passes, each one faster and the mark narrower. Beat your rival\'s score. Space bar or the button.',loss:'Your rival rode the better passes.'}};
+const SKILLS=[['Arms','five'],['Trade','haggle'],['Law','ledger'],['Craft','stones'],['Scouting','track'],['Valour','lists']];
+const FIVE_LOCAL={C:'the court lines',V:'grove stones',O:'arrow lines',H:'lantern rows',S:'harbour rows',N:'ice stones'};
+const KIND_GAME={tourney:'lists',siege:'five','caravan run':'haggle','long hunt':'track'};
+function gameFor(n,o){if(n.tag==='game')return KIND_GAME[n.kind]||'lists';if(!o)return null;const pos=Object.entries(o.fx).filter(([k,v])=>v>0);if(!pos.length||(pos.length===1&&pos[0][0]==='coin'&&pos[0][1]<=1))return null;const l=o.l.toLowerCase();
+if(/find|search|follow|ride the road|beggars|unmask|guide|stalls/.test(l))return'track';
+if(/report|court|swear|carry it|decide|vote as|send word/.test(l))return'ledger';
+if(/sell|pay|buy|payment|collect|coin|bread|price|raise/.test(l))return'haggle';
+if(o.fx.front||/go yourself|shout/.test(l))return'five';
+if(o.fx.work||/labour|recut|build|wait for|take the child|work beside/.test(l))return'stones';
+if(o.fx.fav&&!o.fx.ren)return'ledger';
+return o.fx.ren?['lists','five'][hsh(n.t+o.l)%2]:'ledger'}
+function fxOf(n,j,won){if(n.tag==='game')return won?{ren:2,coin:3,front:n.prov!=null?2:0}:{coin:1};const fx=n.o[j].fx,o={};for(const k in fx){const v=fx[k];o[k]=v>0?(won?v:Math.floor(v/2)):v}if(won)o.ren=(o.ren||0)+1;return o}
+const ROMAN=['','I','II','III','IV','V','VI'];
+const QUARRY=l=>/child|stalls|beggars|lost/.test(l)?'the lost child':/timber|road/.test(l)?'the missing timber':/unmask|follow|stranger|spy/.test(l)?'the stranger':/guide|ice/.test(l)?'the safe crossing':/hunt|spear|quarry/.test(l)?'the quarry':'what you seek';
+function rivalOf(k,R,g){let sx,L,gv,h;do{sx=R()<.5?0:1;L=sx?K[k].fe:K[k].m;gv=L[Math.floor(R()*L.length)];h=K[k].h[Math.floor(R()*K[k].h.length)]}while(gv===st.me.given||fullName(k,gv,h,sx)===st.me.name);const t=g==='haggle'?2:g==='ledger'?2:3;
+const role={five:`the best player of ${FIVE_LOCAL[k]} in ${st.me.city}`,lists:`champion of the ${st.me.city} lists`,haggle:`a merchant of ${st.me.city}`,ledger:`clerk to ${COURT[k]}`,stones:`works-master of ${st.me.city}`,track:''}[g];
+return{name:fullName(k,gv,h,sx),role,img:`art/por/${k}${t}${sx}-${R()<.3?'e':'g'}.jpg`}}
+let AR=null,arT=0;
+function openArena(i,j){const D=ensureDaily(),n=D.N[i];if(D.ans[i]!=null)return;const o=j!=null?n.o[j]:null,g=gameFor(n,o),me=st.me,R=BWG.rng(hsh(D.key+'|'+i+'|'+j+'|'+me.name));
+AR={i,j,g,n,o,R,k:me.k,phase:'intro',rival:rivalOf(me.k,R,g)};const X=$('arena');clearTimeout(arT);X.hidden=false;X.scrollTop=0;drawArena();requestAnimationFrame(()=>X.classList.add('on'));X.querySelector('.ar-go')?.focus()}
+function closeArena(){const X=$('arena');if(AR&&AR.phase==='play')return;if(AR&&AR.kill)AR.kill();AR=null;X.classList.remove('on');clearTimeout(arT);arT=setTimeout(()=>{if(!X.classList.contains('on'))X.hidden=true},600);renderAll()}
+function drawArena(){const X=$('arena'),{n,o,g,k,rival}=AR,G0=GDEF[g],me=st.me,D=st.daily,win=fxOf(n,AR.j,true),lose=fxOf(n,AR.j,false);
+const bg=g==='stones'?`art/city/${slug(n.tag==='work'?work(k).c:me.city)}.jpg`:`art/city/${slug(me.city)}.jpg`;AR.img=bg;
+X.style.setProperty('--rc',col(k));
+X.innerHTML=`<div class="ar-bg" style="background-image:url(${bg})"></div><button class="cx-x" id="arx">${AR.phase==='play'?'Yield':'Back to the board'}</button>
+<div class="ar-wrap"><header class="ar-head"><small>Skill of ${G0.sk.toLowerCase()} · ${G0.n}</small><h2>${n.t}</h2><p>${o?`You answered <i>“${o.l}”</i>. Now it must be done.`:`${n.s}.`}</p></header>
+<div class="ar-main"><div class="ar-table" id="art"></div><aside class="ar-side">
+${rival.role?`<div class="ar-rival"><img src="${rival.img}" alt="" onerror="this.style.visibility='hidden'"><div><small>Your rival</small><b>${rival.name}</b><span>${rival.role}</span></div></div>`:`<div class="ar-rival"><div><small>You seek</small><b>${cap1(QUARRY((o?o.l:n.t).toLowerCase()))}</b><span>near ${me.city}</span></div></div>`}
+<p class="ar-rule">${G0.rule}${g==='five'?` In ${K[k].s} they call it ${FIVE_LOCAL[k]}.`:''}</p>
+<div class="ar-stat" id="ars"></div>
+<dl class="ar-stakes"><dt>If you win</dt><dd>${fxTxt(win)||'Honour only'}</dd><dt>If you lose</dt><dd>${fxTxt(lose)||'Nothing gained'}</dd></dl>
+<div class="ar-act" id="ara">${AR.phase==='intro'?`<button class="btn hot ar-go" id="arbegin">Take your seat</button>`:''}</div></aside></div></div>`;
+$('arx').onclick=()=>{if(AR.phase==='play'){if(AR.kill)AR.kill();endGame(false,'you yielded')}else closeArena()};
+$('arbegin')&&($('arbegin').onclick=beginGame);
+if(AR.phase==='intro')$('art').innerHTML=`<div class="ar-cover"><img src="${bg}" alt=""><span>${G0.n}</span></div>`}
+function beginGame(){const D=st.daily;D.pend={i:AR.i,j:AR.j};save();AR.phase='play';$('arx').textContent='Yield';$('ara').innerHTML='';$('art').innerHTML='';tone(294,.5,'triangle',.04);
+({five:gFive,haggle:gHaggle,ledger:gLedger,stones:gStones,track:gTrack,lists:gLists})[AR.g]($('art'),$('ars'))}
+function endGame(won,detail){if(!AR||AR.phase!=='play')return;AR.phase='end';const {i,j,g,n}=AR;const fx=resolveTask(i,j,won,detail,g);$('arx').textContent='Back to the board';
+tone(won?523:196,.9,'triangle',.05);if(won)setTimeout(()=>tone(784,1.1,'sine',.035),180);
+const sh=document.createElement('div');sh.className='ar-end '+(won?'won':'lost');sh.innerHTML=`<small>${GDEF[g].n}</small><b>${won?'Victory':'Defeat'}</b><p>${cap1(detail)}.</p><p class="ar-r">${won?(AR.o?AR.o.r:'The crowd roars your name.'):GDEF[g].loss}</p><span class="fx">${fxTxt(fx)||'Nothing gained, nothing lost'}</span><button class="btn hot" id="arback">Return to the board</button>`;
+$('art').appendChild(sh);requestAnimationFrame(()=>sh.classList.add('on'));$('arback').onclick=closeArena;$('arback').focus()}
+
+/* five in a row: a 15 x 15 board in kaya-coloured wood, ivory stones for you, basalt for the rival */
+function gFive(T,S){const N=BWG.N,b=new Array(N*N).fill(0),R=AR.R;let last=-1,wait=false,over=false,mv=0;const P=p=>[24+(p%N)*42,24+((p/N)|0)*42];
+const grid=[...Array(N)].map((_,i)=>`<path d="M24 ${24+i*42}H${24+(N-1)*42}M${24+i*42} 24V${24+(N-1)*42}"/>`).join(''),stars=[3,7,11].flatMap(y=>[3,7,11].map(x=>`<circle cx="${24+x*42}" cy="${24+y*42}" r="4.5"/>`)).join('');
+T.innerHTML=`<svg class="g5" viewBox="0 0 636 636" role="img" aria-label="Five in a row board"><defs><radialGradient id="sw" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#ece3cf"/><stop offset="1" stop-color="#b5a685"/></radialGradient><radialGradient id="sb" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#6a6660"/><stop offset=".45" stop-color="#2a2826"/><stop offset="1" stop-color="#050505"/></radialGradient><linearGradient id="kw" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#e2bb78"/><stop offset=".5" stop-color="#d4a660"/><stop offset="1" stop-color="#c39251"/></linearGradient><filter id="grn" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .16" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .05 0 0 0 .55 -.12"/><feComposite in2="SourceGraphic" operator="in"/></filter><filter id="ss" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="2" dy="3" stdDeviation="2.2" flood-opacity=".45"/></filter></defs>
+<rect width="636" height="636" rx="6" fill="url(#kw)"/><rect width="636" height="636" rx="6" fill="#000" filter="url(#grn)"/><g stroke="#3a2410" stroke-opacity=".78" stroke-width="1.3">${grid}</g><g fill="#3a2410">${stars}</g><g id="g5s"></g><circle id="g5h" r="17" fill="url(#sw)" opacity="0"/><path id="g5w" fill="none" stroke="#f3cf6a" stroke-width="7" stroke-linecap="round" opacity="0"/></svg>`;
+const sv=T.querySelector('svg'),SG=sv.querySelector('#g5s'),H=sv.querySelector('#g5h');
+const draw=()=>{SG.innerHTML=b.map((v,p)=>{if(!v)return'';const [x,y]=P(p);return`<circle cx="${x}" cy="${y}" r="18.5" fill="url(#${v===1?'sw':'sb'})" filter="url(#ss)"/>${p===last?`<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="${v===1?'#7a5a2a':'#e6cf9a'}" stroke-width="2.2"/>`:''}`}).join('')};
+const stat=t=>{S.innerHTML=`<b>${t}</b><span>${mv} of your stones laid</span>`};
+const showWin=p=>{const L=BWG.fiveLine(b,p);if(!L)return;const pts=L.map(P).sort((a,c)=>a[0]-c[0]||a[1]-c[1]);const w=sv.querySelector('#g5w');w.setAttribute('d',`M${pts[0][0]} ${pts[0][1]}L${pts[pts.length-1][0]} ${pts[pts.length-1][1]}`);w.setAttribute('opacity','.9')};
+const at=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*636,y=(e.clientY-r.top)/r.height*636,cx=Math.round((x-24)/42),cy=Math.round((y-24)/42);return cx<0||cy<0||cx>=N||cy>=N?-1:cy*N+cx};
+sv.addEventListener('pointermove',e=>{const p=at(e);if(p<0||b[p]||wait||over){H.setAttribute('opacity',0);return}const [x,y]=P(p);H.setAttribute('cx',x);H.setAttribute('cy',y);H.setAttribute('opacity',.45)});
+sv.addEventListener('pointerleave',()=>H.setAttribute('opacity',0));
+sv.addEventListener('click',e=>{if(wait||over)return;const p=at(e);if(p<0||b[p])return;b[p]=1;last=p;mv++;H.setAttribute('opacity',0);draw();tone(660,.08,'square',.02);
+if(BWG.five(b,p)){over=true;showWin(p);stat('Five in a line');return setTimeout(()=>endGame(true,`you closed a line of five with your ${mv}th stone`),900)}
+if(!b.includes(0)){over=true;return endGame(false,'the board filled without a line')}
+wait=true;stat('Your rival considers');setTimeout(()=>{if(over||!AR)return;const q=BWG.aiMove(b,2,R,1);b[q]=2;last=q;draw();tone(440,.08,'square',.02);wait=false;
+if(BWG.five(b,q)){over=true;showWin(q);stat('Your rival has five');return setTimeout(()=>endGame(false,`your rival closed a line of five after your ${mv}th stone`),1100)}stat('Your stone')},380+R()*420)});
+b[(N>>1)*N+(N>>1)]=2;last=(N>>1)*N+(N>>1);draw();stat('Your stone')}
+
+/* the haggle: find the four-figure price in six offers */
+function gHaggle(T,S){const sec=BWG.mmSecret(AR.R),rows=[];let cur=[],over=false;
+const coin=(v,cls='')=>v?`<span class="cn c${v} ${cls}">${ROMAN[v]}</span>`:`<span class="cn e ${cls}"></span>`;
+const draw=()=>{T.innerHTML=`<div class="hg"><div class="hg-rows">${[0,1,2,3,4,5].map(r=>{const g=rows[r],c=r===rows.length&&!over;return`<div class="hg-row${c?' cur':''}${g?' done':''}"><em>${r+1}</em><div class="hg-c">${[0,1,2,3].map(q=>coin(g?g.g[q]:c?cur[q]:0)).join('')}</div><div class="hg-p">${g?[...Array(g.s[0]).fill('au'),...Array(g.s[1]).fill('ag'),...Array(4-g.s[0]-g.s[1]).fill('')].map(x=>`<i class="${x}"></i>`).join(''):'<i></i><i></i><i></i><i></i>'}</div></div>`}).join('')}</div>
+${over?`<div class="hg-sec"><small>Their price</small>${sec.map(v=>coin(v)).join('')}</div>`:`<div class="hg-tray">${[1,2,3,4,5,6].map(v=>`<button data-v="${v}" aria-label="Figure ${v}">${coin(v)}</button>`).join('')}</div><div class="hg-btn"><button class="btn" id="hgx"${cur.length?'':' disabled'}>Take back</button><button class="btn hot" id="hgo"${cur.length===4?'':' disabled'}>Make the offer</button></div>`}</div>`;
+S.innerHTML=`<b>${6-rows.length} ${6-rows.length===1?'offer':'offers'} left</b><span>Gold: right figure, right place. Silver: right figure, wrong place.</span>`;
+T.querySelectorAll('.hg-tray button').forEach(x=>x.onclick=()=>{if(cur.length<4){cur.push(+x.dataset.v);tone(500+60*x.dataset.v,.07,'triangle',.03);draw()}});
+const bx=T.querySelector('#hgx');if(bx)bx.onclick=()=>{cur.pop();draw()};const bo=T.querySelector('#hgo');if(bo)bo.onclick=offer};
+const offer=()=>{if(cur.length<4)return;const s=BWG.mmScore(sec,cur);rows.push({g:cur,s});cur=[];tone(s[0]===4?784:330+s[0]*80,.25,'triangle',.04);
+if(s[0]===4){over=true;draw();return setTimeout(()=>endGame(true,`you named their price in ${rows.length} ${rows.length===1?'offer':'offers'}`),800)}
+if(rows.length>=6){over=true;draw();return setTimeout(()=>endGame(false,`their price was ${sec.map(v=>ROMAN[v]).join(' ')}`),1200)}draw()};
+AR.key=e=>{if(over)return;const v=+e.key;if(v>=1&&v<=6&&cur.length<4){cur.push(v);draw()}else if(e.key==='Backspace'){cur.pop();draw()}else if(e.key==='Enter')offer()};draw()}
+
+/* the ledger: eight faces of the realm, each entered twice */
+function gLedger(T,S){const R=AR.R,k=AR.k,d=BWG.deal(R,8),faces=[...Array(8)].map((_,f)=>`art/por/${k}${f>>1}${f&1}-${['y','g','e'][(f+hsh(st.daily.key))%3]}.jpg`),up=new Set(),got=new Set();let miss=0,lock=false,first=-1;
+T.innerHTML=`<div class="lg">${d.map((f,p)=>`<button class="lg-c" data-p="${p}" aria-label="Sealed entry ${p+1}"><span class="lg-b"><i style="--sc:${col(k)}">${K[k].s[0]}</i></span><span class="lg-f"><img src="${faces[f]}" alt="" loading="eager"></span></button>`).join('')}</div>`;
+const stat=()=>{S.innerHTML=`<b>${got.size/2} of 8 matched</b><span class="lg-m">${[...Array(7)].map((_,q)=>`<i class="${q<miss?'x':''}"></i>`).join('')}</span><span>${7-miss} ${7-miss===1?'mistake':'mistakes'} before the book is closed</span>`};
+const C=[...T.querySelectorAll('.lg-c')];
+C.forEach(c=>c.onclick=()=>{const p=+c.dataset.p;if(lock||got.has(p)||up.has(p))return;up.add(p);c.classList.add('up');tone(600,.06,'triangle',.025);
+if(first<0){first=p;return}const a=first;first=-1;
+if(d[a]===d[p]){got.add(a);got.add(p);up.clear();setTimeout(()=>{C[a].classList.add('got');C[p].classList.add('got');tone(880,.3,'sine',.03)},250);stat();if(got.size===16)setTimeout(()=>endGame(true,miss?`every entry matched, with ${miss} ${miss===1?'mistake':'mistakes'}`:'every entry matched without a single mistake'),900);return}
+miss++;lock=true;stat();setTimeout(()=>{C[a].classList.remove('up');C[p].classList.remove('up');up.clear();lock=false;tone(180,.18,'triangle',.03);if(miss>=7){C.forEach(x=>x.classList.add('up'));setTimeout(()=>endGame(false,`seven mistakes, with ${got.size/2} of 8 matched`),900)}},950)});stat()}
+
+/* set the stones: a 3 x 3 sliding picture of the work or the city */
+function gStones(T,S){const deal=BWG.slideDeal(AR.R,14,18),a=deal.tiles.slice(),lim=deal.best+12;let mv=0,over=false;
+T.innerHTML=`<div class="st"><div class="st-b">${[0,1,2,3,4,5,6,7,8].map(t=>`<button class="st-t${t===8?' gap':''}" data-t="${t}" style="background-image:url(${AR.img});background-position:${(t%3)*50}% ${Math.floor(t/3)*50}%"></button>`).join('')}</div><figure class="st-ref"><img src="${AR.img}" alt=""><figcaption>As it should stand</figcaption></figure></div>`;
+const tiles=[...T.querySelectorAll('.st-t')];
+const place=()=>{a.forEach((t,pos)=>{tiles[t].style.left=(pos%3)*33.333+'%';tiles[t].style.top=Math.floor(pos/3)*33.333+'%'});S.innerHTML=`<b>${lim-mv} moves left</b><span>${mv} made. A master needs ${deal.best}.</span>`};
+tiles.forEach(el=>el.onclick=()=>{if(over)return;const t=+el.dataset.t,pos=a.indexOf(t),g=a.indexOf(8);if(t===8||!BWG.slideNb(g).includes(pos))return;[a[pos],a[g]]=[a[g],a[pos]];mv++;tone(260+pos*20,.06,'triangle',.03);place();
+if(a.every((v,q)=>v===q)){over=true;T.querySelector('.st-b').classList.add('whole');return setTimeout(()=>endGame(true,`the picture made whole in ${mv} moves`),1100)}
+if(mv>=lim){over=true;return setTimeout(()=>endGame(false,`${mv} moves, and the stones still out of true`),600)}});place()}
+
+/* tracking: an 8 x 8 wood over the land around your city */
+function gTrack(T,S){const R=AR.R,c=cityBy(st.me.city);let q=BWG.trackStart(R).q,left=6,miss=0,over=false;const marks={};const what=QUARRY(((AR.o?AR.o.l:AR.n.t)||'').toLowerCase());
+T.innerHTML=`<div class="tk" style="background-position:${(c.x/1600*100).toFixed(1)}% ${(c.y/1000*100).toFixed(1)}%"><div class="tk-g">${[...Array(64)].map((_,p)=>`<button data-p="${p}" aria-label="Square ${p+1}"></button>`).join('')}</div></div>`;
+const B=[...T.querySelectorAll('.tk-g button')];
+const stat=(t)=>{S.innerHTML=`<b>${left} ${left===1?'search':'searches'} left</b><span>${t||`Seeking ${what}. Numbers are paces away along the squares.`}</span>`};
+B.forEach(el=>el.onclick=()=>{if(over)return;const p=+el.dataset.p;if(marks[p]!=null&&!el.classList.contains('cold'))return;left--;const d=BWG.trackDist(p,q);tone(d===0?880:220+Math.max(0,8-d)*45,.15,'triangle',.035);
+if(d===0){over=true;el.className='hit';el.innerHTML='<span>Found</span>';stat('Found.');return setTimeout(()=>endGame(true,`${what} found with ${left} ${left===1?'search':'searches'} to spare`),900)}
+marks[p]=d;el.className='hot';el.innerHTML=`<b>${d}</b>`;miss++;
+let t='';if(miss%2===0){q=BWG.trackMove(q,R);B.forEach(x=>{if(x.classList.contains('hot')){x.classList.remove('hot');x.classList.add('cold')}});t=`Fresh signs: ${what} has moved a square. Older counts are cold.`}
+if(left<=0){over=true;B[q].className='hit miss';B[q].innerHTML='<span>Here</span>';stat('Out of searches.');return setTimeout(()=>endGame(false,`${what} was ${BWG.trackDist(p,q)} paces from your last search`),1300)}stat(t)});stat()}
+
+/* the lists: strike as the point crosses the gold */
+function gLists(T,S){const R=AR.R,rv=5+Math.floor(R()*3),zw=[.16,.12,.085],spd=[.7,.95,1.25],zc=[0,1,2].map(()=>.2+R()*.6),hits=[];let pos=0,raf=0,t0=0,run=false,over=false;
+T.innerHTML=`<div class="ls"><div class="ls-sc"><div><small>Your rival</small><b>${rv}</b></div><div><small>You</small><b id="lsy">0</b></div></div><div class="ls-tr"><span class="ls-z"></span><span class="ls-n"></span></div><div class="ls-h">${[0,1,2].map(r=>`<span id="lsh${r}">Pass ${r+1}</span>`).join('')}</div><button class="btn hot" id="lsb">Ride the first pass</button></div>`;
+const Z=T.querySelector('.ls-z'),Nd=T.querySelector('.ls-n'),btn=T.querySelector('#lsb');
+const stat=()=>S.innerHTML=`<b>Pass ${Math.min(3,hits.length+1)} of 3</b><span>Your rival scored ${rv} of 9. Beat it, a tie goes to the rival.</span>`;
+const setZ=()=>{const r=hits.length;Z.style.left=(zc[r]-zw[r]/2)*100+'%';Z.style.width=zw[r]*100+'%'};
+const loop=now=>{const ph=((now-t0)/1000*spd[hits.length])%2;pos=ph<1?ph:2-ph;Nd.style.left=pos*100+'%';raf=requestAnimationFrame(loop)};
+const act=()=>{if(over)return;if(!run){run=true;setZ();t0=performance.now();raf=requestAnimationFrame(loop);btn.textContent='Strike!';return}
+cancelAnimationFrame(raf);run=false;const r=hits.length,d=Math.abs(pos-zc[r]),sc=d<zw[r]*.18?3:d<zw[r]*.5?2:d<zw[r]*.9?1:0;hits.push(sc);tone([196,262,330,523][sc],.4,'triangle',.05);
+T.querySelector('#lsh'+r).textContent=['Miss','Grazed','Struck','Clean strike'][sc];T.querySelector('#lsh'+r).className='s'+sc;const tot=hits.reduce((x,y)=>x+y,0);T.querySelector('#lsy').textContent=tot;
+if(hits.length>=3){over=true;return setTimeout(()=>endGame(tot>rv,`${tot} of 9 against your rival's ${rv}`),700)}btn.textContent=`Ride pass ${hits.length+1}`;stat()};
+btn.onclick=act;AR.key=e=>{if(e.code==='Space'){e.preventDefault();act()}};AR.kill=()=>cancelAnimationFrame(raf);setZ();stat()}
+addEventListener('keydown',e=>{if(!AR||$('arena').hidden)return;if(e.key==='Escape'&&AR.phase!=='play')return closeArena();if(AR.phase==='play'&&AR.key)AR.key(e)});
+
+/* ===== RANK: each realm keeps a great book of its people, ranked in its own titles. Station gives you a start; every task done and game won raises you. ===== */
+const RANKS={C:['The Great Ledger of Calderis',['Petitioner','Witness','Clerk of the Ledger','Notary','Magistrate','Justiciar','Lord of the Ledger']],
+V:['The Oath-Roll of Vael Thorne',['Sapling','Bowyer\'s Hand','Ranger','Warden','Grove-Keeper','Elder of the Oaths','Voice of the Wood']],
+O:['The Saddle-Roll of the Ostrin',['Foal','Herder','Rider','Arrow-Captain','Banner-Rider','Companion of the Khan','Voice of the Council']],
+H:['The Book of Lanterns',['Candle-Bearer','Wick-Tender','Lamplighter','Chaplain','Lantern-Keeper','Prior','Hand of the Mother']],
+S:['The Tide Roll of the Shale Reach',['Deckhand','Oarsman','Mate','Captain','Shipowner','Harbour Master','Tide Senator']],
+N:['The Ice Saga of Nordvast',['Hearth-Child','Carl','Shieldbearer','Huscarl','Reeve','Jarl','Sword of the Queen']]};
+const RANKAT=[0,20,60,130,230,380,600],RSCALE=105;
+const nameIn=(k,g,h,sx)=>K[k].nm?fullName(k,g,h,sx):`${g} ${K[k].lin(h,sx)}`;
+const spOf=me=>me?(me.sp??tierOf(me.station)*7):0;
+const rankIx=sp=>{let r=0;RANKAT.forEach((t,i)=>{if(sp>=t)r=i});return r};
+const rankOf=me=>RANKS[me.k][1][rankIx(spOf(me))];
+const popOf=k=>32000+hsh('pop'+k)%26000+Math.floor((st.souls||0)/6);
+const placeOf=me=>Math.max(1,Math.round(popOf(me.k)*Math.exp(-spOf(me)/RSCALE)));
+function gainSp(n,why){const me=st.me;if(!me||!n)return;const r0=rankIx(spOf(me));me.sp=spOf(me)+n;const r1=rankIx(me.sp);if(r1>r0){const t=RANKS[me.k][1][r1];
+addLog({k:me.k,where:me.city,who:me.name,p:`${me.name} was entered in ${RANKS[me.k][0].replace(/^The /,'the ')} as ${/^[AEIOU]/.test(t)?'an':'a'} ${t}${why?`, ${why}`:''}.`,rank:1});
+setTimeout(()=>{if(!busy)cine(`${RANKS[me.k][0]}`,`Raised to ${t}`,`You now stand ${ord(placeOf(me))} of ${popOf(me.k).toLocaleString('en-US')} souls of ${K[me.k].s}.`,3800)},AR?1600:500)}}
+const ord=n=>{const s=n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th';return n.toLocaleString('en-US')+s};
+/* the people above and around you in the book: invented, but the same for everyone on the same day */
+function register(k){const R=BWG.rng(hsh('book'+k+st.year)),L=[];let sp=1500+Math.floor(R()*300);const cities=CITY.filter(c=>c.k===k);
+for(let i=0;i<7;i++){const sx=R()<.5?0:1,Ls=sx?K[k].fe:K[k].m,g=Ls[Math.floor(R()*Ls.length)],h=K[k].h[Math.floor(R()*K[k].h.length)];L.push({n:nameIn(k,g,h,sx),c:cities[Math.floor(R()*cities.length)].n,sp});sp=Math.floor(sp*(.78+R()*.12))}return L}
+function neighbours(me){const R=BWG.rng(hsh(me.name+'nb'+(me.sp||0))),sp=spOf(me),pl=placeOf(me),out=[];const cities=CITY.filter(c=>c.k===me.k);
+for(const dlt of[-2,-1,1,2]){const sx=R()<.5?0:1,Ls=sx?K[me.k].fe:K[me.k].m,g=Ls[Math.floor(R()*Ls.length)],h=K[me.k].h[Math.floor(R()*K[me.k].h.length)];out.push({n:nameIn(me.k,g,h,sx),c:cities[Math.floor(R()*cities.length)].n,sp:Math.max(0,sp-dlt),pl:Math.max(1,pl+dlt)})}return out}
+/* settle a notice once its game is played (or straight away when the answer needs no effort) */
+function resolveTask(i,j,won,detail,g){const D=st.daily,n=D.N[i],me=st.me;if(!D||D.ans[i]!=null||!me)return{};delete D.pend;
+const fx=fxOf(n,j,won);D.ans[i]=n.tag==='game'?(won?1:0):j;n.res={g,won:won?1:0,detail};n.fx=fx;applyFx(fx,n);
+const rec=me.rec=me.rec||{},r=rec[g]=rec[g]||[0,0];r[won?0:1]++;me.tasks=(me.tasks||0)+1;
+const p=n.tag==='game'?`${n.t}. ${me.name} rode out for ${K[me.k].s} and ${won?'won':'lost'}: ${detail}.${won&&n.prov!=null?` The win is counted toward ${PNAME[n.prov]} tonight.`:''}`
+:`${n.t}. ${me.name} answered “${n.o[j].l}” and ${won?'won':'lost'} ${GDEF[g].n.replace(/^The /,'the ')}: ${detail}. ${won?n.o[j].r:GDEF[g].loss}`;
+addLog({k:me.k,where:me.city,who:me.name,age:ageNow(),p,won:won?1:0,g});
+gainSp(1+(won?4:0)+Math.max(0,fx.ren||0)+Math.max(0,fx.fav||0),won?`after ${GDEF[g].n.replace(/^The /,'the ')}`:'');
+const done_=checkWork(me.k);finishDay();save();if(!AR)renderAll();
+if(done_&&!busy)setTimeout(()=>cine(`${K[me.k].s} · ${done_.c}`,`${cap1(done_.n)} is finished`,`The last stone is set. Your labour is cut into the tally post.`,3600),AR?2200:0);return fx}
+/* ===== CHRONICLES: three books. Your life, your realm's great book of ranks, and the world of Pangia. ===== */
+let book='me';
+const entHTML=e=>`<div class="entry${e.fresh?' new':''}${e.won!=null?(e.won?' won':' lost'):''}${e.rank?' rank':''}" style="--c:${col(e.k)}"><div class="d">${e.date} · ${e.where}${e.g?` · <span>${GDEF[e.g].sk}${e.won!=null?(e.won?', won':', lost'):''}</span>`:''}</div><p>${e.p}</p></div>`;
+function renderChron(){const me=st.me,bk=me?book:'world';
+$('books').innerHTML=[['me','Your life'],['realm',me?`Book of ${K[me.k].s}`:'Book of the realm'],['world','Pangia']].map(([b,l])=>`<button aria-pressed="${b===bk}" data-b="${b}"${!me&&b!=='world'?' disabled':''}>${l}</button>`).join('');
+const V=$('bookv');
+if(bk==='me'){const L=st.log.filter(e=>e.who===me.name),rec=me.rec||{},W=Object.values(rec).reduce((a,r)=>a+r[0],0),Lo=Object.values(rec).reduce((a,r)=>a+r[1],0);let la=null;
+V.innerHTML=`<header class="bk-h"><small>The chronicle of</small><h2>${me.name}</h2><p>${cap1(lineOf(me))}. ${rankOf(me)} of ${K[me.k].s}, ${ord(placeOf(me))} in ${RANKS[me.k][0].replace(/^The /,'the ')}.</p></header>
+<div class="bk-st"><span><b>${me.tasks||0}</b>tasks done</span><span><b>${W}</b>games won</span><span><b>${Lo}</b>games lost</span><span><b>${st.streak?.n||0}</b>days running</span></div>
+<h3>Skills</h3><div class="sk">${SKILLS.map(([s,g])=>{const r=rec[g]||[0,0],lv=Math.min(5,r[0]);return`<div><b>${s}</b><em>${GDEF[g].n}</em><i>${[0,1,2,3,4].map(q=>`<u class="${q<lv?'on':''}"></u>`).join('')}</i><span>${r[0]} won · ${r[1]} lost</span></div>`}).join('')}</div>
+<h3>Year by year</h3><div class="feed">${L.slice().reverse().map(e=>{const a=e.age??AGE0;const hd=a!==la?`<h4 class="yr">Age ${a}</h4>`:'';la=a;return hd+entHTML(e)}).join('')||'<p class="note">Nothing yet. Answer the notice board.</p>'}</div>`}
+else if(bk==='realm')V.innerHTML=bookOfRealm(me);
+else{const L=st.log.filter(e=>!e.who),ch=st.log.filter(e=>e.ch);
+V.innerHTML=`<header class="bk-h"><small>The chronicle of</small><h2>Pangia</h2><p>Borders won and lost, great works raised, and each night's tally of what every player did.</p></header><div class="feed">${L.slice(-40).reverse().map(entHTML).join('')||'<p class="note">Nothing has happened yet.</p>'}</div>
+<h2 style="margin-top:22px">Becoming story</h2><p class="note" style="margin:0 0 10px">Comings of age, conquests and fallen provinces become chapters of the season's novel and scenes for the episode.</p><div id="chaps">${ch.map((e,i)=>`<div class="chap"><span class="n">${i+1}</span><b>${e.ch}</b><small>Episode scene: ${e.sc}</small></div>`).join('')||'<p class="note">No chapters yet.</p>'}</div>
+<p class="note">A demo season with simulated players. Every realm, name and place is invented for Bridge Worlds.</p>`}}
+function bookOfRealm(me){const k=me.k,[title,T]=RANKS[k],sp=spOf(me),ri=rankIx(sp),pop=popOf(k),pl=placeOf(me),nx=RANKAT[ri+1],ex=r=>r>6?0:Math.exp(-RANKAT[r]/RSCALE),cnt=T.map((_,r)=>Math.max(1,Math.round(pop*(ex(r)-ex(r+1))))),top=register(k),nb=neighbours(me),img=photoPortrait(me,ageNow()).match(/src="([^"]+)"/);
+const row=p=>`<li class="${p.me?'me':''}"><em>${p.pl.toLocaleString('en-US')}</em><b>${p.n}</b><span>${T[rankIx(p.sp)]}, ${p.c}</span><i>${p.sp}</i></li>`;
+return`<header class="bk-h"><small>${K[k].n}</small><h2>${title}</h2><p>Every soul of ${K[k].s} counted grown is entered here and ranked by deeds. Your station set where you began; every task done and every game won raises you.</p></header>
+<div class="bk-me">${img?`<img src="${img[1]}" alt="">`:''}<div><small>You stand</small><b>${ord(pl)}</b><span>of ${pop.toLocaleString('en-US')} souls · ${T[ri]}</span></div></div>
+${nx!=null?`<div class="bk-nx"><span>${sp} deeds</span><span class="bar"><i style="width:${Math.round((sp-RANKAT[ri])/(nx-RANKAT[ri])*100)}%;background:${col(k)}"></i></span><em>${nx-sp} more deeds to be named ${T[ri+1]}</em></div>`:'<p class="note">You hold the highest rank the book allows below the throne.</p>'}
+<h3>The ranks of ${K[k].s}</h3><ol class="rk">${T.map((t,r)=>`<li class="${r===ri?'me':r<ri?'past':''}"><b>${t}</b><span>${cnt[r].toLocaleString('en-US')} souls</span><em>${r===ri?'Your rank · ':''}from ${RANKAT[r]} deeds</em></li>`).reverse().join('')}</ol>
+<h3>The book, opened</h3><div class="leaf"><p class="lf-h">Above the book: ${RULER[k][0]}, ${RULER[k][1]}</p><ol>${top.map((p,q)=>row({...p,pl:q+1})).join('')}</ol><p class="lf-gap">· · ·</p><ol>${[...nb.filter(x=>x.pl<pl),{n:me.name,c:me.city,sp,pl,me:1},...nb.filter(x=>x.pl>pl)].map(row).join('')}</ol></div>`}
 function save(){try{localStorage.setItem('bw-save-1',JSON.stringify(st))}catch(e){}}
 function loadSave(){try{return JSON.parse(localStorage.getItem('bw-save-1')||'null')||{}}catch(e){return{}}}
 
 function renderBoard(){$('signs').innerHTML=PAGES.map((p,i)=>`<button aria-pressed="${i===bpage}" data-p="${i}">${p}</button>`).join('');
-if(bpage===0){$('pins').innerHTML=boardToday()+(st.me?`<button class="demo" id="demoDay">Demo only: skip ahead to tomorrow's notices</button>`:'');$('toLife')?.addEventListener('click',()=>setTab('life'));$('demoDay')?.addEventListener('click',()=>{if(gameRun){cancelAnimationFrame(gameRun.raf);gameRun=null}st.dayShift=(st.dayShift||0)+1;checkWork(st.me.k);renderAll();save()});return}
+if(bpage===0){$('pins').innerHTML=boardToday()+(st.me?`<button class="demo" id="demoDay">Demo only: skip ahead to tomorrow's notices</button>`:'');$('toLife')?.addEventListener('click',()=>setTab('life'));$('demoDay')?.addEventListener('click',()=>{st.dayShift=(st.dayShift||0)+1;checkWork(st.me.k);renderAll();save()});return}
 const N=notices(bpage-1);$('pins').innerHTML=(N.map((n,i)=>`<div class="nt" style="--r:${[-1.2,.9,-.6,1.4,-.9][i%5]}deg"><div class="pin"><h4>${n.t}</h4><p>${n.b}</p><small>${n.s}</small>${n.k?`<span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span>`:''}</div></div>`).join('')||'<div class="nt"><div class="pin"><p>Nothing is pinned here yet.</p></div></div>')+(bpage===4?`<button class="btn hot" id="tally2">Tally tonight's linked games</button>`:'');
 $('tally2')?.addEventListener('click',()=>{scrollTo({top:0,behavior:'smooth'});tally()})}
-$('signs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){if(gameRun){cancelAnimationFrame(gameRun.raf);gameRun=null}bpage=+b.dataset.p;renderBoard()}});
-$('pins').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;if(b.dataset.n!=null)return answer(+b.dataset.n,+b.dataset.o);if(b.dataset.g!=null){const i=+b.dataset.g;if(gameRun&&gameRun.i===i)gameRun.hit();else playRound(i)}});
+$('signs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bpage=+b.dataset.p;renderBoard()}});
+$('pins').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;if(b.dataset.n!=null)return answer(+b.dataset.n,+b.dataset.o);if(b.dataset.a!=null)openArena(+b.dataset.a,null)});
 function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.pg').forEach(p=>p.hidden=p.id!=='pg-'+t)}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
+$('books').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){book=b.dataset.b;renderChron()}});
 function renderAll(){const cnt={};KK.forEach(k=>cnt[k]=0);st.own.forEach(o=>cnt[o]++);const N=SITES.length;
 $('realms').innerHTML=KK.map(k=>`<button class="realm" data-k="${k}" aria-expanded="${k===selK}"><img class="rf" src="art/flag/${k}.jpg" alt="Flag of ${K[k].s}"><strong>${K[k].n}</strong><span class="ct">${cnt[k]} provinces</span><em>“${K[k].w}”</em><span class="meter"><i style="width:${Math.min(100,cnt[k]/N*250)}%;background:${col(k)}"></i></span>${k===selK?`<span class="more"><img class="rr" src="art/ruler/${k}.jpg" alt=""><b>${RULER[k][0]}</b><i>${RULER[k][1]}</i>${RULER[k][2]} <u>Banner: ${RULER[k][3]}</u></span><span class="more">${K[k].d} Seat: ${K[k].seat}. Cities: ${CITY.filter(c=>cityRealm(c)===k).map(c=>c.n).join(', ')}.</span><span class="more"><span class="cx-link" data-cx="${k}">The culture of ${K[k].s} · ${CULT[k].tongue}</span></span>`:''}</button>`).join('');
 $('datel').textContent=dateStr();$('soulc').textContent=st.souls.toLocaleString('en-US');
-$('feed').innerHTML=st.log.slice(-40).reverse().map((e,i)=>`<div class="entry${i===0&&e.fresh?' new':''}" style="--c:${col(e.k)}"><div class="d">${e.date} · ${e.where}</div><p>${e.p}</p></div>`).join('')||'<p class="note">Nothing has happened yet.</p>';
-const ch=st.log.filter(e=>e.ch);$('chaps').innerHTML=ch.map((e,i)=>`<div class="chap"><span class="n">${i+1}</span><b>${e.ch}</b><small>Episode scene: ${e.sc}</small></div>`).join('')||'<p class="note">No chapters yet.</p>';
+renderChron();
 renderLife();renderBoard();paint();const oc=openCount();document.querySelector('#tabs [data-t=board]').innerHTML='Notice board'+(oc?`<span class="dot" aria-label="${oc} open notices">${oc}</span>`:'');save()}
 $('realms').addEventListener('click',e=>{const cx=e.target.closest('[data-cx]');if(cx){e.stopPropagation();return openCodex(cx.dataset.cx)}const b=e.target.closest('.realm');if(b)selRealm(b.dataset.k,true)});
 function selRealm(k,flyTo){selK=selK===k&&!flyTo?null:k;if(!flyTo)setTab('realms');renderAll();if(flyTo&&!busy){const c=CITY.find(c=>c.cap&&c.k===k);flyShow(c,near(c.x,c.y,600,(c.x-800)/900),1700);if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'})}}
@@ -937,7 +1196,7 @@ const yaw=(rnd()-.5)*1.4;await fly(near(city.x,city.y,540,yaw),2600);
 beam.position.set(city.x,260,city.y);beam.visible=!RM;beamT=performance.now();ripple(city.x,city.y,k,14,4);tone(392,1.6,'sine',.05);await sleep(1100);vista(`art/rite/${k}${sexOf(me)}.jpg`,{rite:1});await sleep(700);
 cine(`${cap1(RITE[k][0])} · ${me.date}`,`${me.name}, ${lineOf(me)}`,`Sixteen years old, ${me.station}. Today in ${city.n} you ${RITE[k][2].replace(/^(\w+)/,m=>m)} and are counted grown.`,6200);
 fly(near(city.x,city.y,410,yaw+.7),5200);drawYou(city);st.me=me;st.souls++;
-addLog({k,where:city.n,p:`${me.name}, ${lineOf(me)}, ${me.station}, came of age in ${city.n}. ${me.story[2]}`,ch:`${cap1(RITE[k][0])}`,sc:`${me.name} at ${RITE[k][0]}`});
+me.sp=tierOf(me.station)*7;addLog({k,where:city.n,who:me.name,age:AGE0,p:`${me.name}, ${lineOf(me)}, ${me.station}, came of age in ${city.n}. ${me.story[2]}`,ch:`${cap1(RITE[k][0])}`,sc:`${me.name} at ${RITE[k][0]}`});
 await sleep(6600);vistaOff();renderAll();await sleep(1400);await fly(fullView(),2400);busy=false}
 function contested(){const out=[];SITES.forEach((s,i)=>{if(capIdx.has(i))return;const foes=NB[i].filter(j=>st.own[j]!==st.own[i]);if(foes.length)out.push([i,foes])});return out}
 async function tally(){if(busy)return;busy=true;vistaOff();const b=$('tally');b.disabled=true;b.textContent='Tallying';st.month++;st.year++;peek=null;st.day=1+Math.floor(rnd()*27);const sched=st.next.slice();
@@ -949,6 +1208,8 @@ if(st.me&&st.me.k===def)p+=` Word of the loss reached ${st.me.name} in ${st.me.c
 addLog({k:att,att,def,place,where:cap1(place),p,ch:pick([`The Fall of ${cap1(place)}`,`${K[att].s} Rides to ${cap1(place)}`,`Banners over ${cap1(place)}`]),sc:`${K[att].s} claims ${place} from ${K[def].s}`})}
 else addLog({k:def,where:cap1(place),p:`${K[att].s} players pressed the ${g} for ${place} in the linked ${type}, but the defenders of ${K[def].s} held.${aid}`});
 renderAll();await sleep(1500)}
+if(st.me)addLog({k:st.me.k,where:st.me.city,who:st.me.name,age:ageNow(),p:`A year turned in ${st.me.city}. ${st.me.name} is ${ageNow()} now, ${rankOf(st.me)} of ${K[st.me.k].s}, ${ord(placeOf(st.me))} in ${RANKS[st.me.k][0].replace(/^The /,'the ')}.`});
+{const pl=8000+Math.floor(rnd()*9000),kk=KK[Math.floor(rnd()*6)];addLog({k:kk,where:'All Pangia',p:`The night's tally: ${pl.toLocaleString('en-US')} players answered the boards of Pangia and played ${sched.length} linked ${sched.length===1?'game':'games'} for the borders. The players of ${K[kk].s} gave the most labour to their great works.`})}
 rollNext();renderAll();await fly(fullView(),2200);b.disabled=false;b.textContent="Tally tonight's linked games";busy=false}
 /* music: original Pangia theme, starts on the first tap because browsers block sound before one */
 const bgm=$('bgm'),mb=$('music');let wantMusic=true,fadeT=0;bgm.volume=0;
@@ -986,12 +1247,15 @@ const OLDN={'Salmerre':'Salmera','Tazhakar':'Tazhakhar','Isvald':'Isvold','Caldr
 /* saves from before the renaming carry old city names */
 function migrate(d){if(!d||!d.own)return d;try{let t=JSON.stringify(d);for(const [a,b] of Object.entries(OLDN))t=t.replace(new RegExp('\\b'+a+'\\b','g'),b);return JSON.parse(t)}catch(e){return d}}
 function start(data){data=migrate(data);if(data&&Array.isArray(data.own)&&data.own.length===SITES.length){st=data;st.year=st.year||412;st.births=st.births||[];if(st.me&&cityBy(st.me.city)){st.me.by=st.me.by||st.year-AGE0;st.me.story=st.me.story||[];drawYou(cityBy(st.me.city))}else st.me=null;if(!st.next||!st.next.length)rollNext()}else{st=fresh();seedHistory()}
-renderAll();$('load').remove();requestAnimationFrame(frame);openGate()}
+if(st.me)st.log.forEach(e=>{if(!e.who&&!e.att&&(e.p.startsWith(st.me.name)||e.p.startsWith('A day in')))e.who=st.me.name});
+renderAll();$('load').remove();requestAnimationFrame(frame);openGate();
+if(st.me&&st.daily&&st.daily.pend&&st.daily.key===dayKey(today())&&st.daily.who===st.me.name){const {i,j}=st.daily.pend,n=st.daily.N[i];resolveTask(i,j,false,'you left the table before the game was done',gameFor(n,j!=null?n.o[j]:null))}}
 hot?.ready?hot.ready(d=>start(d&&d.own?d:loadSave())):start(hot?.data??loadSave());
 }
 setTimeout(()=>{try{if(!window.THREE)throw 0;build()}catch(e){console.error(e);$('load').textContent='This atlas needs WebGL, which this browser has turned off.'}},60);
 }
 </script>
 <div id="codex" hidden role="dialog" aria-modal="true" aria-label="Culture of the realm"></div>
+<div id="arena" hidden role="dialog" aria-modal="true" aria-label="Task game"></div>
 </body>
 </html>
