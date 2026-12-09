@@ -1,12 +1,12 @@
 # Bridge Worlds
 
-The atlas of Varrowen. Static site: `index.html`, the main theme `varrowen-theme.mp3`, and the photo-real art in `art/`. Pushes to `main` deploy to the Hostinger site.
+The atlas of Ardane. Static site: `index.html`, the main theme `varrowen-theme.mp3`, and the photo-real art in `art/`. Pushes to `main` deploy to the Hostinger site.
 
 ## art/
 
 | Path | What it is |
 | --- | --- |
-| `map-4k.jpg`, `map-2k.jpg` | Satellite-style photograph of Varrowen, draped over the 3D relief. Pixel-aligned to world x/1600, z/1000 (2k is the phone fallback). |
+| `map-4k.jpg`, `map-2k.jpg` | Satellite-style photograph of Ardane, draped over the 3D relief. Pixel-aligned to world x/1600, z/1000 (2k is the phone fallback). |
 | `ref/map-reference.jpg` | The top-down render of the relief the photograph was painted from. Re-use it to regenerate the map. |
 | `open/1.mp4`, `open/2.mp4` (+ `.jpg` posters) | Opening film behind the title lines. |
 | `city/<slug>.jpg` | One photograph for each of the 18 cities, shown when you fly to or click a city. |
