@@ -190,6 +190,18 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .cr{display:grid;grid-template-columns:minmax(0,1fr) 70px 34px;gap:8px;align-items:center;font:400 14px/1.2 "IM Fell English",serif;color:#4a3520;padding:2px 0}.cr.me{color:#1a110a;font-weight:700}
 .cr i{display:block;height:6px;background:rgba(42,28,16,.15);border-radius:3px;overflow:hidden}.cr i b{display:block;height:100%}.cr em{font:700 12px Manrope,sans-serif;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .pin.done{background:linear-gradient(172deg,#f5e9c9,#e8d6a8)}.pin.done h4{color:#5d3a12}
+.pin.mission{background:linear-gradient(172deg,#f6e7bd,#e9cf8c 70%,#d8b468);box-shadow:inset 0 0 0 2px #a67c2e}
+.mtag{display:inline-block;font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a4f12;background:rgba(166,124,46,.18);border:1px solid rgba(122,79,18,.35);padding:5px 7px 4px;border-radius:3px;margin:0 0 8px}
+.mtag.late{color:#5a4526;background:rgba(90,69,38,.1)}
+.wks{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 2px}
+.wks span{font:700 10.5px/1 Manrope,sans-serif;letter-spacing:.06em;text-align:center;padding:6px 0 5px;border-radius:3px;border:1px solid #3b2b1b;color:var(--dim)}
+.wks span.on{background:rgba(210,172,98,.2);border-color:#8a6c3a;color:var(--ink)}
+.wks span.now{box-shadow:0 0 0 1px var(--gold)}
+.wks span.sun{color:var(--gold)}
+.skl{display:flex;flex-wrap:wrap;gap:4px 12px}
+.skl span{white-space:nowrap}
+.reck h4{font-size:24px}
+.reck ul{margin:6px 0 12px;padding-left:18px;font:400 16px/1.45 "IM Fell English",Georgia,serif}
 .track{position:relative;height:38px;margin:12px 0 8px;background:linear-gradient(#cdb683,#bca26c);border:1px solid #6b532c;border-radius:3px;box-shadow:inset 0 2px 6px rgba(0,0,0,.35);overflow:hidden}
 .zone{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,rgba(185,143,68,.55),#d9b45e 30%,#f0d48a 50%,#d9b45e 70%,rgba(185,143,68,.55));box-shadow:0 0 0 1px rgba(93,69,38,.5)}
 .needle{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;background:#1a110a;box-shadow:0 0 0 1px rgba(255,240,210,.5)}.needle::before{content:"";position:absolute;left:50%;top:0;border:6px solid transparent;border-top-color:#1a110a;margin-left:-6px}
@@ -488,7 +500,7 @@ body.cine .strip{padding-right:max(3vw,16px)}body.cine .util{right:16px}body.cin
     <div class="card" id="card"><div><small id="cards"></small><b id="cardb"></b><span id="cardp"></span></div></div>
     <div class="strip">
       <div class="souls"><b id="soulc">0</b> souls came of age this season<br><span id="latest">Drag to travel, scroll to zoom, right-drag to turn</span></div>
-      <button class="btn hot" id="tally">Tally tonight's linked games</button><audio id="bgm" src="varrowen-theme.mp3" loop preload="auto"></audio>
+      <button class="btn hot" id="tally">Next Reckoning: Sunday</button><audio id="bgm" src="varrowen-theme.mp3" loop preload="auto"></audio>
     </div>
   </main>
   <aside class="panel">
@@ -497,7 +509,7 @@ body.cine .strip{padding-right:max(3vw,16px)}body.cine .util{right:16px}body.cin
     <section class="pg" id="pg-life"></section>
     <section class="pg" id="pg-board" hidden>
       <div class="board"><div class="signs" id="signs"></div><div id="pins"></div></div>
-      <p class="note">The board changes as the world does. Decrees follow every border that moves, and tonight's linked games are posted under Games. Under Today you will find four fresh notices each morning.</p>
+      <p class="note">The board changes as the world does. Decrees follow every border that moves, and the week's linked games, decided at Sunday's Reckoning, are posted under Games. Under Today you will find four fresh notices each morning from Monday to Saturday, and now and then a special mission.</p>
     </section>
     <section class="pg" id="pg-realms" hidden>
       <h2>The six realms</h2>
@@ -855,7 +867,7 @@ $('who').style.setProperty('--rc',me?col(me.k):'#6b532c');$('who').classList.tog
 function renderLife(){const L=$('pg-life'),me=st.me;renderWho();
 const picker=`<div class="pick" id="bpick">${[...KK,'fate'].map(k=>k==='fate'?`<button class="fate" aria-pressed="${k===birthK}" data-k="fate" style="--ph:url(art/map-2k.jpg)"><i style="background:linear-gradient(90deg,var(--C),var(--V),var(--O),var(--H),var(--S),var(--N))"></i><b>Let fate decide</b><em>Anywhere in Pangia</em></button>`:`<button aria-pressed="${k===birthK}" data-k="${k}" style="--ph:url(art/city/${K[k].seat.toLowerCase().replace(/[^a-z]/g,'')}.jpg)"><img class="fl" src="art/flag/${k}.jpg" alt="Flag of ${K[k].s}"><b>${K[k].s}</b><em>${K[k].w}</em></button>`).join('')}</div>`;
 if(!me)L.innerHTML=`<h3>Where will you come of age?</h3>${picker}<button class="btn hot" id="born">Come of age in ${birthK==='fate'?'Pangia':K[birthK].s}</button><p class="note">You arrive at sixteen, on the day your realm counts you as grown, with a name, a house, a station and sixteen years already behind you. Your station decides whether you stand there in rags or in furs, and you age as the years of the Reckoning pass.</p>${birthK!=='fate'?`<span class="cx-link" data-cx="${birthK}">Read the culture of ${K[birthK].s} first</span>`:''}`;
-else{const c=cityBy(me.city),rk=cityRealm(c),a=ageNow();const oc=openCount(),S=st.stats||{coin:10,ren:0,fav:0};L.innerHTML=(oc?`<button class="todo" id="todo"><div><b>${oc} ${oc===1?'notice awaits':'notices await'} you</b><br><span>Today's board in ${me.city}</span></div><span aria-hidden="true">→</span></button>`:'')+`<figure class="ritefig"><img src="art/rite/${me.k}${sexOf(me)}.jpg" alt="${cap1(RITE[me.k][0])} in ${K[me.k].s}" loading="lazy"><figcaption>${cap1(RITE[me.k][0])}</figcaption></figure><h3>Your story so far</h3><div class="story">${(me.story||[]).map(x=>`<p>${x}</p>`).join("")}</div><dl class="facts"><dt>Came of age</dt><dd>${me.date}, at ${RITE[me.k][0]}</dd><dt>Home</dt><dd>${c.n}, ${K[rk].s}${rk!==me.k?` <span style="color:var(--dim)">(once ${K[me.k].s})</span>`:''}</dd><dt>Station</dt><dd>${cap1(me.station)}</dd><dt>Standing</dt><dd>${TIERS[tierOf(me.station)]}</dd><dt>Rank</dt><dd>${rankOf(me)}, ${ord(placeOf(me))} of ${popOf(me.k).toLocaleString('en-US')} in ${RANKS[me.k][0].replace(/^The /,'the ')} <span class="cx-link" id="tobook">Open the book</span></dd><dt>Gift</dt><dd>${me.gift}</dd><dt>Purse</dt><dd>${S.coin} silver marks</dd><dt>Renown</dt><dd>${S.ren}, with ${S.fav} favour at court</dd><dt>Omen</dt><dd>On the night you were born, ${me.omen}.</dd><dt>Realm</dt><dd>${K[me.k].n}, holding ${st.own.filter(o=>o===me.k).length} provinces</dd></dl>
+else{const c=cityBy(me.city),rk=cityRealm(c),a=ageNow();const oc=openCount(),S=st.stats||{coin:10,ren:0,fav:0};L.innerHTML=(oc?`<button class="todo" id="todo"><div><b>${oc} ${oc===1?'notice awaits':'notices await'} you</b><br><span>Today's board in ${me.city}</span></div><span aria-hidden="true">→</span></button>`:'')+`<figure class="ritefig"><img src="art/rite/${me.k}${sexOf(me)}.jpg" alt="${cap1(RITE[me.k][0])} in ${K[me.k].s}" loading="lazy"><figcaption>${cap1(RITE[me.k][0])}</figcaption></figure><h3>Your story so far</h3><div class="story">${(me.story||[]).map(x=>`<p>${x}</p>`).join("")}</div><dl class="facts"><dt>Came of age</dt><dd>${me.date}, at ${RITE[me.k][0]}</dd><dt>Home</dt><dd>${c.n}, ${K[rk].s}${rk!==me.k?` <span style="color:var(--dim)">(once ${K[me.k].s})</span>`:''}</dd><dt>Station</dt><dd>${cap1(me.station)}</dd><dt>Standing</dt><dd>${TIERS[tierOf(me.station)]}</dd><dt>Rank</dt><dd>${rankOf(me)}, ${ord(placeOf(me))} of ${popOf(me.k).toLocaleString('en-US')} in ${RANKS[me.k][0].replace(/^The /,'the ')} <span class="cx-link" id="tobook">Open the book</span></dd><dt>Skills</dt><dd class="skl">${SKILLS.map(([s])=>`<span>${s} ${skillLv(me,s)}</span>`).join('')}</dd>${(me.titles||[]).length?`<dt>Titles</dt><dd>${me.titles.join(', ')}</dd>`:''}<dt>Gift</dt><dd>${me.gift}</dd><dt>Purse</dt><dd>${S.coin} silver marks</dd><dt>Renown</dt><dd>${S.ren}, with ${S.fav} favour at court</dd><dt>Omen</dt><dd>On the night you were born, ${me.omen}.</dd><dt>Realm</dt><dd>${K[me.k].n}, holding ${st.own.filter(o=>o===me.k).length} provinces</dd></dl>
 <h3>Your banner and sovereign</h3>${liege(me.k)}
 <h3>Your people</h3><p class="note" style="margin:0 0 6px">You greet your own with <i>“${CULT[me.k].greet[0]}”</i> ${CULT[me.k].greet[1]}</p><span class="cx-link" data-cx="${me.k}">The culture of ${K[me.k].s} · ${CULT[me.k].tongue}</span>
 <label class="peek" for="peek">Glimpse the years ahead <b id="peekv">age ${peek??a}</b></label><input type="range" id="peek" min="${a}" max="80" value="${peek??a}">
@@ -878,7 +890,7 @@ function notices(p){const me=st.me;
 if(p===0)return[{t:'Concord of the Six Crowns',b:'No capital shall be taken by siege, tourney or trade in this first season. Borders may move. Seats may not.',k:null,s:'Sealed by all six realms'},...st.log.filter(e=>e.att).slice(-3).reverse().map(e=>({t:`By order of ${K[e.att].s}`,b:`Let it be known that ${e.place} is henceforth held under our banner. Tolls, tithes and oaths once owed to ${K[e.def].s} are now owed at ${K[e.att].seat}.`,k:e.att,s:`Sealed ${e.date}`}))];
 if(p===1)return[...(me?[{t:'Come of age',b:`${me.name}, ${lineOf(me)}, ${me.station}, has ${RITE[me.k][2]} in ${me.city} and is counted grown from this day.`,k:me.k,s:me.date}]:[]),...st.births.slice(-4).reverse().map(b=>({t:'Entered in the Rolls of Age',b:`${b.l?b.n+', '+b.l:b.n+' of House '+b.h} has ${RITE[b.k][2]}, in ${b.c}.`,k:b.k,s:b.d}))];
 if(p===2)return BOUNTY;
-if(p===3)return st.next.map(n=>({t:`${cap1(n.g)} called`,b:`${K[n.att].s} challenges ${K[st.own[n.i]].s} for ${PNAME[n.i]}. To be decided tonight in the linked ${n.type}.${st.me&&(st.front||{})[n.i]?` ${K[st.me.k].s} support from your city: +${st.front[n.i]}.`:''}`,k:n.att,s:'Results posted at dawn'}));
+if(p===3)return st.next.map(n=>({t:`${cap1(n.g)} called`,b:`${K[n.att].s} challenges ${K[st.own[n.i]].s} for ${PNAME[n.i]}. To be decided at Sunday's Reckoning in the linked ${n.type}.${st.me&&(st.front||{})[n.i]?` ${K[st.me.k].s} support from your city: +${st.front[n.i]}.`:''}`,k:n.att,s:'Results posted at the Reckoning'}));
 return[...(me?[{t:'Heard at the well',b:`They say that sixteen years ago, on the night ${me.name} was born, ${me.omen}. Now that one is grown, people have started counting.`,k:null,s:`Whispered in ${me.city}`}]:[]),...RUMOUR.map((b,i)=>({t:['Heard on the road','Heard in the market','Heard at the docks'][i],b,k:null,s:'Unsigned'}))]}
 /* the day's notices: four a day, drawn from what the player's realm and city are living through. Three decisions and one small contest. Results feed the realm's great work and tonight's border games. */
 const WORKS={C:[['the new Ledger Hall','Lisandre'],['the Salmera sea wall','Salmera'],['the Valdaure granaries','Valdaure']],V:[['the Longbow Hall','Caelwyth'],['the Saerloth waystones','Saerloth'],['the Wenndyr mill','Wenndyr']],O:[['the Tazhakhar fair grounds','Tazhakhar'],['the Ulkesh wells','Ulkesh'],['the Burzai watchtowers','Burzai']],H:[['the Great Lantern of Thessamar','Thessamar'],['the Ylessa chapterhouse','Ylessa'],['the Phaelion causeway','Phaelion']],S:[['the Gorrondo lighthouse','Gorrondo'],['the Itzarra dry docks','Itzarra'],['the Katea harbour chain','Katea']],N:[['the deep shaft at Kolheim','Kolheim'],['the Brannvik longhouse','Brannvik'],['the ice hall of Isvold','Isvold']]};
@@ -897,45 +909,104 @@ any:[{t:'A debt at the inn',b:'A traveller at the inn in {city} cannot pay his b
 const WORKN=[{t:'Hands wanted',b:'{work} at {wcity} stands at {pct} of its mark. The works-master asks every household of {realm} for a day of labour, a cart of stone, or coin.',o:[['Give a day of labour','You haul stone until dark. Your mark is cut into the tally post.',{work:2,ren:1}],['Pay two marks toward the stone','Two marks buys a full cart from the quarry.',{coin:-2,work:3}],['Keep to your own affairs','Others will carry it. You keep your coin.',{coin:1}]]},
 {t:'Timber gone missing',b:'Timber meant for {work} has gone missing on the road to {wcity}. The works-master suspects the carters.',o:[['Ride the road and find it','You find it in a ditch, and the carter who put it there.',{work:2,ren:2}],['Report the carters to {court}','The carters are fined, and the timber is paid for twice.',{work:1,fav:2}],['Say nothing','The work waits a few days longer.',{}]]},
 {t:'The works-master asks',b:'The works-master of {wcity} must choose: build {work} quickly with green timber, or wait for seasoned oak. Citizens may give their voice.',o:[['Build it quickly','Hammers ring through the night.',{work:3,fav:-1}],['Wait for the oak','Slower, but it will stand a hundred years.',{work:1,ren:1,fav:1}],['Give no voice','The master decides without you.',{}]]}];
-const FRONTN=[{t:'Muster for {prov}',b:'{att} has called a {g} against {def} for {prov}, to be decided tonight. Every hand sent there weighs on the result.',o:[['Go yourself','You stand with the others when the horns sound.',{front:2,ren:2}],['Send bread to the camp','A day\'s bread for the riders of {realm}.',{coin:-1,front:1,fav:1}],['Stay home','The {g} goes on without you.',{coin:1}]]},
-{t:'A spy asking questions',b:'A stranger in {city} has been asking how many of {realm} will ride to {prov} tonight.',o:[['Follow and unmask them','You catch them at the stables, and {court} is grateful.',{front:1,ren:1,fav:1}],['Sell them false numbers','They pay in good coin for bad news.',{coin:3,front:1}],['Let it pass','They leave by the night road.',{}]]}];
+const FRONTN=[{t:'Muster for {prov}',b:'{att} has called a {g} against {def} for {prov}, to be decided at Sunday\'s Reckoning. Every hand sent there weighs on the result.',o:[['Go yourself','You stand with the others when the horns sound.',{front:2,ren:2}],['Send bread to the camp','A day\'s bread for the riders of {realm}.',{coin:-1,front:1,fav:1}],['Stay home','The {g} goes on without you.',{coin:1}]]},
+{t:'A spy asking questions',b:'A stranger in {city} has been asking how many of {realm} will ride to {prov} before the Reckoning.',o:[['Follow and unmask them','You catch them at the stables, and {court} is grateful.',{front:1,ren:1,fav:1}],['Sell them false numbers','They pay in good coin for bad news.',{coin:3,front:1}],['Let it pass','They leave by the night road.',{}]]}];
 const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const today=()=>{const d=new Date();d.setDate(d.getDate()+(st.dayShift||0));return d};
 const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
 const drng=s=>{let q=hsh(s)+1;return()=>(q=q*16807%2147483647)/2147483647};
 const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m);
+/* ===== THE WEEK. Monday to Saturday the board holds the day's notices; up to two missed days wait for you. Now and then a special mission is posted for a day or two.
+   Sunday is the Reckoning: the week's choices are counted, borders move, promotions are read out, and everyone in Pangia grows a year older. ===== */
+const dayIx=d=>(d.getDay()+6)%7;
+const WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const weekKey=d=>{const m=new Date(d);m.setDate(m.getDate()-dayIx(m));return dayKey(m)};
+const atKey=k=>new Date(k+'T12:00');
+const nowMs=()=>Date.now()+(st.dayShift||0)*864e5;
+function wkRec(){const wk=weekKey(today());if(!st.wk)st.wk={key:wk,ans:0,won:0,games:0,days:[],mis:[],ups:[]};
+if(st.wk.key!==wk){if(st.reck!==st.wk.key&&!st.wkOld)st.wkOld=st.wk;st.wk={key:wk,ans:0,won:0,games:0,days:[],mis:[],ups:[]}}return st.wk}
+const reckWeek=()=>{wkRec();return st.wkOld||(dayIx(today())===6&&st.reck!==st.wk.key?st.wk:null)};
+/* skills: each of the six rises with the games of its kind */
+const SKX=[0,3,8,15,25,40,60,85,115,150];
+const skLv=x=>{let l=1;SKX.forEach((t,i)=>{if(x>=t)l=i+1});return l};
+const skillLv=(me,s)=>skLv(((me&&me.skx)||{})[s]||0);
+const bestSkill=me=>SKILLS.map(([s,g])=>[s,g,skillLv(me,s)]).sort((a,b)=>b[2]-a[2])[0];
+function gainSkill(s,n){const me=st.me;if(!me||!n)return;me.skx=me.skx||{};const l0=skLv(me.skx[s]||0);me.skx[s]=(me.skx[s]||0)+n;const l1=skLv(me.skx[s]);if(l1<=l0)return;wkRec().ups.push(`${s} ${l1}`);
+addLog({k:me.k,where:me.city,who:me.name,age:ageNow(),p:`${me.name}'s skill of ${s.toLowerCase()} rose to level ${l1}.`});
+setTimeout(()=>{if(!busy)cine(`Skill of ${s.toLowerCase()}`,`${s} rises to level ${l1}`,l1===2?`Notices now offer you a ${s.toLowerCase()} answer, and missions that ask for ${s} 2 are open to you.`:`Your ${s.toLowerCase()} answers pay more, and harder missions open to you.`,3600)},AR?2800:900)}
+const SKOPT={Arms:['Settle it with a challenge','You win the challenge, and the matter with it.'],Trade:['Strike a shrewd bargain','Everyone leaves richer, you most of all.'],Law:['Cite the old statutes','You find the line in the old statutes that settles it.'],Craft:['Mend it with your own hands','Your work is admired the length of the street.'],Scouting:['Find out the truth quietly','You learn what really happened before anyone else.'],Valour:['Stand up before everyone','The whole street watches you do it.']};
+/* special missions: two a week for each realm, posted at an hour no one knows in advance, open for a day or two. Harder games, much greater rewards. */
+const MISSION={Arms:{t:'A summons to arms',b:'{court} calls every blade in {city} to hold the line at {prov} before the Reckoning. Only those who can hold a board of {five} need come.',l:'Answer the summons',r:'You held the line, and {court} writes your name in the muster roll.',title:'Holder of the Line at {prov}'},
+Trade:{t:'A royal contract',b:'{court} will grant the contract to supply {seat} for a year to whoever strikes the hardest bargain with the guilds of {city}.',l:'Bid for the contract',r:'The contract is yours, sealed in wax at {seat}.',title:'Purveyor to {seat}'},
+Law:{t:'The great audit',b:'The accounts of {seat} are to be read before the Reckoning, and {court} asks for one more sharp eye in the counting room.',l:'Take a seat at the audit',r:'You found the false entry. {court} will not forget it.',title:'Auditor of {seat}'},
+Craft:{t:'The festival gate',b:'A festival gate must stand in {city} by dawn, and the masons are short of a master.',l:'Raise the gate',r:'The gate stands by dawn, and your mark is carved on the keystone.',title:'Gate-Raiser of {city}'},
+Scouting:{t:'The royal hunt',b:'The court rides out to hunt beyond {city} and needs a tracker who can find the white stag before it slips away.',l:'Lead the hunt',r:'You found the stag. The court talks of nothing else.',title:'Huntsman of the Court'},
+Valour:{t:'The festival tourney',b:'The great tourney of {seat} is open for one day only. The winner rides at the head of the Reckoning procession.',l:'Ride in the tourney',r:'You rode at the head of the procession.',title:'Champion of {seat}'}};
+const HARD={five:'',haggle:'A mission: five offers, not six.',ledger:'A mission: the clerk closes the book at the fifth mistake.',stones:'A mission: fewer moves to spare.',track:'A mission: five searches, not six.',lists:'A mission: your rival rides better than the daily field.'};
+function weekMissions(wk){const me=st.me,R=drng('mis'+wk+me.k+me.city),out=[],base=new Date(wk+'T00:00'),sun=new Date(base);sun.setDate(sun.getDate()+6);let last=null;
+for(let m=0;m<2;m++){let s;do s=SKILLS[Math.floor(R()*6)][0];while(s===last);last=s;const d=new Date(base);d.setDate(d.getDate()+Math.floor(R()*6));d.setHours(7+Math.floor(R()*14));
+out.push({id:wk+'-'+m,sk:s,from:+d,to:Math.min(+d+(R()<.5?24:48)*36e5,+sun),need:m?2+Math.floor(R()*2):0})}return out}
+const misLocked=n=>n.tag==='mission'&&skillLv(st.me,n.sk)<n.need;
+const misGone=n=>n.tag==='mission'&&!st.misNow&&nowMs()>=n.to;
+const closeTxt=t=>{const d=new Date(t);return d.getHours()?`${WD[dayIx(d)]} at ${String(d.getHours()).padStart(2,'0')}:00`:`${WD[(dayIx(d)+6)%7]} at midnight`};
+function addMission(D){const me=st.me;if(!me||dayIx(today())===6)return;const t=nowMs(),done=st.misDone||{};
+for(const m of weekMissions(weekKey(today()))){if(done[m.id]||D.N.some(n=>n.mid===m.id))continue;if(!st.misNow&&(t<m.from||t>=m.to))continue;
+const T=MISSION[m.sk],g=SKILLS.find(x=>x[0]===m.sk)[1],f=myFront(),v={city:me.city,seat:K[me.k].seat,court:COURT[me.k],five:FIVE_LOCAL[me.k],prov:f?PNAME[f.i]:me.city};
+D.N.push({tag:'mission',mid:m.id,sk:m.sk,need:m.need,to:m.to,t:fill(T.t,v),b:fill(T.b,v),title:fill(T.title,v),o:[{l:T.l,r:fill(T.r,v),fx:{coin:6,ren:4,fav:3},g}],k:me.k,s:`Posted by ${COURT[me.k]}${m.need?`, for those with ${m.sk} ${m.need}`:''}`})}}
 function work(k){st.works=st.works||{};const w=st.works[k]||(st.works[k]={i:0,start:dayKey(today()),mine:0});const [n,c]=WORKS[k][w.i%3];const pct=Math.min(100,Math.round(14+daysBetween(w.start,dayKey(today()))*11+w.mine*2+hsh(k+w.i)%9));return{...w,n,c,pct}}
 function checkWork(k){const w=work(k);if(w.pct<100)return null;addLog({k,where:w.c,p:`${cap1(w.n)} at ${w.c} was finished, raised stone by stone by the players of ${K[k].s}${w.mine&&st.me?`, ${st.me.name} among them`:''}.`,ch:`The Raising of ${cap1(w.n.replace(/^the /,''))}`,sc:`The last stone set at ${w.c}`});if(w.mine&&st.me&&st.me.k===k)addLog({k,where:w.c,who:st.me.name,age:ageNow(),p:`${cap1(w.n)} at ${w.c} was finished. ${st.me.name} gave ${w.mine} ${w.mine===1?'day':'days'} of labour to it, and the mark is cut into the tally post.`});st.works[k]={i:w.i+1,start:dayKey(today()),mine:0};return w}
 function myFront(){const me=st.me,mine=st.next.find(n=>n.att===me.k||st.own[n.i]===me.k);if(mine)return mine;const Cn=contested(),hit=Cn.find(([i,f])=>st.own[i]===me.k)||Cn.find(([i,f])=>f.some(j=>st.own[j]===me.k));if(!hit)return null;const [i,foes]=hit,att=st.own[i]===me.k?st.own[foes[0]]:me.k,[g,type]=GAMES[hsh(PNAME[i])%4],n={i,att,g,type};st.next.push(n);return n}
-function ensureDaily(){const me=st.me;if(!me)return null;const key=dayKey(today());if(st.daily&&st.daily.key===key&&st.daily.who===me.name)return st.daily;
+function makeBoard(key){const me=st.me;
 const R=drng(key+me.k+me.city),pk=a=>a[Math.floor(R()*a.length)],w=work(me.k),v={city:me.city,seat:K[me.k].seat,realm:K[me.k].s,court:COURT[me.k],work:w.n,wcity:w.c,pct:w.pct+'%'};
 const mk=(tpl,tag,extra={})=>{const vv={...v,...extra};return{tag,t:fill(tpl.t,vv),b:fill(tpl.b,vv),o:tpl.o.map(([l,r,fx])=>({l:fill(l,vv),r:fill(r,vv),fx})),k:tag==='work'?me.k:extra.sealK||null,s:tag==='work'?`Posted by the works-master of ${w.c}`:tag==='front'?`Posted at ${me.city} by order of ${K[me.k].s}`:`Pinned in ${me.city}`,share:tpl.o.map(()=>.2+R()),crowd:60+Math.floor(R()*340)}};
-const pool=[...(LOCAL[me.k]||[]),...LOCAL.any],N=[];N.push(mk(pk(pool),'local'));N.push(mk(pk(WORKN),'work'));
+const pool=[...(LOCAL[me.k]||[]),...LOCAL.any],N=[];N.push(mk(pk(pool),'local'));
+{const [bs,bg,bl]=bestSkill(me);if(bl>=2){const so=SKOPT[bs];N[0].o.push({l:so[0],r:so[1],fx:{coin:Math.max(1,bl-1),ren:Math.max(2,bl),fav:1},g:bg,sk:bs,lv:bl})}}N.push(mk(pk(WORKN),'work'));
 const f=myFront();if(f){const def=st.own[f.i];N.push(mk(pk(FRONTN),'front',{prov:PNAME[f.i],att:K[f.att].s,def:K[def].s,g:f.g,sealK:me.k}));N[N.length-1].prov=f.i}else N.push(mk(pk(LOCAL.any.filter(x=>x.t!==N[0].t)),'local'));
 const gtype=f?f.g:pk(GAMES)[0],sk=SKIN[gtype],gv={...v,prov:f?PNAME[f.i]:me.city};
 N.push({tag:'game',kind:gtype,t:fill(sk[0],gv),b:sk[2],verb:sk[1],unit:sk[3],s:f?`Fought for ${PNAME[f.i]}, on behalf of ${K[me.k].s}`:`Open to all of ${me.city}`,k:me.k,prov:f?f.i:null,zones:[0,1,2].map(()=>.22+R()*.56),crowd:80+Math.floor(R()*240)});
-st.daily={key,who:me.name,N,ans:{},done:false};return st.daily}
-const openCount=()=>{if(!st.me)return 0;const D=ensureDaily();return D.N.filter((n,i)=>D.ans[i]==null).length};
+return{key,who:me.name,N,ans:{},done:false}}
+function ensureDaily(){const me=st.me;if(!me)return null;const key=dayKey(today());wkRec();if(st.daily&&st.daily.key===key&&st.daily.who===me.name){addMission(st.daily);return st.daily}
+const old=st.daily&&st.daily.who===me.name?st.daily:null,wk=weekKey(today()),D=makeBoard(key);
+if(dayIx(today())===6){D.N=[];D.sun=1}
+else if(old&&weekKey(atKey(old.key))===wk&&old.key<key){
+/* notices you did not get to: from the last board, and from days you missed entirely. Two days' worth at most. */
+const car=[];old.N.forEach((n,i)=>{if(old.ans[i]==null&&n.tag!=='mission')car.push({...n,src:n.src||old.key})});
+for(let d=atKey(old.key);;){d.setDate(d.getDate()+1);const k=dayKey(d);if(k>=key)break;makeBoard(k).N.forEach(n=>car.push({...n,src:k}))}
+const keep=[...new Set(car.map(n=>n.src))].sort().slice(-2);D.N=[...car.filter(n=>keep.includes(n.src)).map(n=>({...n,late:WD[dayIx(atKey(n.src))]})),...D.N]}
+st.daily=D;addMission(D);return D}
+const isOpen=(D,i)=>D.ans[i]==null&&!misLocked(D.N[i])&&!misGone(D.N[i]);
+const openCount=()=>{if(!st.me)return 0;const D=ensureDaily();return D.N.filter((n,i)=>isOpen(D,i)).length+(reckWeek()?1:0)};
 const fxTxt=fx=>[fx.coin?`${fx.coin>0?'+':''}${fx.coin} marks`:'',fx.ren?`${fx.ren>0?'+':''}${fx.ren} renown`:'',fx.fav?`${fx.fav>0?'+':''}${fx.fav} favour`:'',fx.work?`+${fx.work} to the work`:'',fx.front?`+${fx.front} at the front`:''].filter(Boolean).join(' · ');
 function applyFx(fx,n){const S=st.stats=st.stats||{coin:10,ren:0,fav:0};S.coin=Math.max(0,S.coin+(fx.coin||0));S.ren+=fx.ren||0;S.fav+=fx.fav||0;
 if(fx.work){st.works[st.me.k].mine+=fx.work}
 if(fx.front&&n.prov!=null){st.front=st.front||{};st.front[n.prov]=(st.front[n.prov]||0)+fx.front}}
-function answer(i,j){const D=st.daily,n=D.N[i],me=st.me;if(D.ans[i]!=null)return;if(gameFor(n,n.o[j]))return openArena(i,j);
-D.ans[i]=j;const fx=n.o[j].fx;applyFx(fx,n);tone(523,.22,'triangle',.035);tone(784,.35,'sine',.02);me.tasks=(me.tasks||0)+1;
+function answer(i,j){const D=st.daily,n=D.N[i],me=st.me;if(D.ans[i]!=null||misLocked(n)||misGone(n))return;if(gameFor(n,n.o[j]))return openArena(i,j);
+D.ans[i]=j;const fx=n.o[j].fx;applyFx(fx,n);tone(523,.22,'triangle',.035);tone(784,.35,'sine',.02);me.tasks=(me.tasks||0)+1;wkRec().ans++;
 addLog({k:me.k,where:me.city,who:me.name,age:ageNow(),p:`${n.t}. ${me.name} answered “${n.o[j].l}”. ${n.o[j].r}`});gainSp(1);
 const done_=checkWork(me.k);finishDay();renderAll();save();
 if(done_&&!busy)cine(`${K[me.k].s} · ${done_.c}`,`${cap1(done_.n)} is finished`,`The last stone is set. Your labour is cut into the tally post.`,3600)}
-function finishDay(){const D=st.daily;if(D.done||D.N.some((n,i)=>D.ans[i]==null))return;D.done=true;const S=st.stats,sk=st.streak=st.streak||{last:null,n:0};sk.n=sk.last&&daysBetween(sk.last,D.key)===1?sk.n+1:sk.last===D.key?sk.n:1;sk.last=D.key;
+function finishDay(){const D=st.daily;if(D.done||D.sun||!D.N.length||D.N.some((n,i)=>n.tag!=='mission'&&D.ans[i]==null))return;D.done=true;const S=st.stats,sk=st.streak=st.streak||{last:null,n:0},gap=sk.last?daysBetween(sk.last,D.key):0;sk.n=sk.last&&(gap===1||(gap===2&&dayIx(atKey(D.key))===0))?sk.n+1:sk.last===D.key?sk.n:1;sk.last=D.key;{const W=wkRec(),di=dayIx(atKey(D.key));if(!W.days.includes(di))W.days.push(di)}
 const RS=D.N.map(n=>n.res).filter(Boolean),wn=RS.filter(r=>r.won).length;
-addLog({k:st.me.k,where:st.me.city,who:st.me.name,age:ageNow(),day:1,p:`A day in ${st.me.city} is done. ${st.me.name} answered all ${D.N.length} notices on the board${RS.length?` and won ${wn} of ${RS.length} ${RS.length===1?'game':'games'}`:''}.`});
-if(!busy)setTimeout(()=>cine(`${st.me.city} · day ${sk.n} in a row`,`The day's work is done`,`New notices are pinned at dawn. Tonight's games will weigh what you gave.`,3800),400)}
+addLog({k:st.me.k,where:st.me.city,who:st.me.name,age:ageNow(),day:1,p:`A day in ${st.me.city} is done. ${st.me.name} answered all ${D.N.filter(n=>n.tag!=='mission').length} notices on the board${RS.length?` and won ${wn} of ${RS.length} ${RS.length===1?'game':'games'}`:''}.`});
+if(!busy)setTimeout(()=>cine(`${st.me.city} · day ${sk.n} in a row`,`The day's work is done`,dayIx(today())===5?`The week's notices are done. Tomorrow is the Reckoning, when everything you gave is counted.`:`New notices are pinned at dawn. Sunday's Reckoning will weigh what you gave.`,3800),400)}
 function boardToday(){const me=st.me;if(!me)return`<div class="nt" style="--r:-.6deg"><div class="pin"><h4>The board is waiting</h4><p>Notices are pinned for those counted grown. Come of age in one of the six realms, and each morning this board will hold four notices from your city. Every answer that takes effort is played out as a game of skill.</p><button class="btn hot" id="toLife">Come of age</button></div></div>`;
-const D=ensureDaily(),w=work(me.k),S=st.stats||{coin:10,ren:0,fav:0},left=D.N.filter((n,i)=>D.ans[i]==null).length,wd=today().toLocaleDateString('en-GB',{weekday:'long'});
-let h=`<div class="plaque"><div class="ph"><span>${wd}'s notices, ${me.city}</span><b>${D.N.length-left} of ${D.N.length}</b></div><div class="tally">${D.N.map((n,i)=>`<i class="${D.ans[i]!=null?'on':''}"></i>`).join('')}</div>
+const D=ensureDaily(),w=work(me.k),S=st.stats||{coin:10,ren:0,fav:0},CN=D.N.filter(n=>n.tag!=='mission'),left=D.N.filter((n,i)=>n.tag!=='mission'&&D.ans[i]==null).length,wd=WD[dayIx(today())],W=wkRec(),di=dayIx(today());
+let h=`<div class="plaque"><div class="ph"><span>${D.sun?`Reckoning day, ${me.city}`:`${wd}'s notices, ${me.city}`}</span><b>${D.sun?'Sunday':`${CN.length-left} of ${CN.length}`}</b></div>${D.sun?'':`<div class="tally">${CN.map(n=>`<i class="${D.ans[D.N.indexOf(n)]!=null?'on':''}"></i>`).join('')}</div>`}<div class="wks" aria-label="This week">${WD.map((d,i)=>`<span class="${i===6?'sun':''}${W.days.includes(i)?' on':''}${i===di?' now':''}" title="${d}">${i===6?'Reck.':d.slice(0,3)}</span>`).join('')}</div>
 <div class="wk"><small>What ${K[me.k].s} is building</small><strong>${cap1(w.n)}${w.n.includes(w.c)?'':', '+w.c}</strong><span class="bar"><i style="width:${w.pct}%;background:${col(me.k)}"></i></span><em>${w.pct}% raised · your share: ${w.mine} ${w.mine===1?'day':'days'} of labour</em></div>
-<div class="stt"><span><b>${S.coin}</b> marks</span><span><b>${S.ren}</b> renown</span><span><b>${S.fav}</b> favour</span><span><b>${st.streak?.n||0}</b> ${st.streak?.n===1?'day':'days'} running</span></div></div>`;
-if(D.done){const ms=new Date(today().getFullYear(),today().getMonth(),today().getDate()+1)-new Date(Date.now()+(st.dayShift||0)*864e5),hh=Math.floor(ms/36e5),mm=Math.floor(ms%36e5/6e4);h+=`<div class="nt" style="--r:.4deg"><div class="pin done"><h4>The day's work is done</h4><p>Your choices are entered in the chronicle, and what you gave is counted toward ${w.n} and tonight's games. Fresh notices are pinned at dawn, in about ${hh} hours ${mm} minutes.</p></div></div>`}
-h+=D.N.map((n,i)=>{const a=D.ans[i],rot=[-1.1,.8,-.5,1.2][i%4];
+<div class="stt"><span><b>${S.coin}</b> marks</span><span><b>${S.ren}</b> renown</span><span><b>${S.fav}</b> favour</span><span><b>${st.streak?.n||0}</b> ${st.streak?.n===1?'day':'days'} running</span></div><div class="stt skl">${SKILLS.map(([s])=>`<span>${s} <b>${skillLv(me,s)}</b></span>`).join('')}</div></div>`;
+{const RW=reckWeek();if(RW){const old=RW!==W;h+=`<div class="nt" style="--r:-.4deg"><div class="pin mission reck"><span class="mtag">${old?'Waiting since Sunday':'Sunday'}</span><h4>The Reckoning</h4><p>${old?'Last week':'This week'} every choice made on the boards of ${K[me.k].s} is counted. Borders move, great works are measured, promotions are read out, and everyone in Pangia grows a year older.</p><ul><li>${RW.ans} ${RW.ans===1?'notice':'notices'} answered on ${RW.days.length} of 6 days</li><li>${RW.won} of ${RW.games} ${RW.games===1?'game':'games'} won</li>${RW.mis.length?`<li>Missions won: ${RW.mis.join(', ')}</li>`:''}${RW.ups.length?`<li>Skills raised: ${RW.ups.join(', ')}</li>`:''}</ul><button class="opt hot" id="reckon">Hold the Reckoning</button><small>You will be ${ageNow()+1} when it is done</small></div></div>`}
+else if(D.sun)h+=`<div class="nt" style="--r:.4deg"><div class="pin done"><h4>The Reckoning is held</h4><p>The week is counted and the year has turned. Fresh notices are pinned on Monday at dawn.</p></div></div>`}
+if(D.done){const ms=new Date(today().getFullYear(),today().getMonth(),today().getDate()+1)-new Date(Date.now()+(st.dayShift||0)*864e5),hh=Math.floor(ms/36e5),mm=Math.floor(ms%36e5/6e4);h+=`<div class="nt" style="--r:.4deg"><div class="pin done"><h4>The day's work is done</h4><p>Your choices are entered in the chronicle, and what you gave is counted toward ${w.n} and tonight's games. ${di===5?'Tomorrow is Sunday, the Reckoning, when the week is counted. Fresh notices are pinned again on Monday.':`Fresh notices are pinned at dawn, in about ${hh} hours ${mm} minutes.`}</p></div></div>`}
+h+=D.N.map((n,i)=>{const c=card(n,i);return n.late?c.replace('<h4>',`<span class="mtag late">Waiting from ${n.late}</span><h4>`):c}).join('');
+return h;
+function card(n,i){const a=D.ans[i],rot=[-1.1,.8,-.5,1.2][i%4];
+if(n.tag==='mission'){const lk=misLocked(n),gone=misGone(n),lv=skillLv(me,n.sk),G0=GDEF[n.o[0].g];
+return`<div class="nt" style="--r:${rot}deg"><div class="pin mission"><span class="mtag">Special mission · ${n.sk}</span><h4>${n.t}</h4><p>${n.b}</p>
+${a!=null?`<div class="res"><b>${n.res&&n.res.won?'Won.':'Lost.'}</b> ${n.res&&n.res.won?`${n.o[0].r} You are named ${n.title}.`:GDEF[n.o[0].g].loss}<br><span class="fx">${fxTxt(n.fx||{})||'Nothing gained'}</span></div>`
+:gone?`<div class="res"><b>The mission has closed.</b> Others answered it.</div>`
+:lk?`<div class="res"><b>Needs ${n.sk} ${n.need}.</b> Yours is ${lv}. Win ${G0.n.replace(/^The /,'the ')} on the daily board to raise it.</div>`
+:`<div class="opts"><button class="opt" data-n="${i}" data-o="0"><span>${n.o[0].l}</span><em>${fxTxt(n.o[0].fx)} · ${n.sk} +6 · the title “${n.title}”</em><u>Played as ${G0.n} · ${G0.sk}${HARD[n.o[0].g]?', harder than the daily table':''}</u></button></div>`}
+<small>${n.s}${!gone&&a==null?` · closes ${closeTxt(n.to)}`:''}</small><span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span></div></div>`}
 if(n.tag==='game'){const g=gameFor(n),G0=GDEF[g];return`<div class="nt" style="--r:${rot}deg"><div class="pin game"><h4>${n.t}</h4><p>${G0.n}, the game of ${G0.sk.toLowerCase()}. ${G0.rule.split('. ')[0]}.</p>
 ${a==null?`<button class="opt hot" data-a="${i}">Take your place</button>`
 :n.res?`<div class="res"><b>${n.res.won?'Won':'Lost'}.</b> ${cap1(n.res.detail)}.<br><span class="fx">${fxTxt(n.fx||{})||'Nothing gained'}</span></div>`
@@ -943,11 +1014,10 @@ ${a==null?`<button class="opt hot" data-a="${i}">Take your place</button>`
 <small>${n.s}</small><span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span></div></div>`}
 const tot=n.share.reduce((x,y)=>x+y,0);
 return`<div class="nt" style="--r:${rot}deg"><div class="pin${a!=null?' answered':''}"><h4>${n.t}</h4><p>${n.b}</p>
-${a==null?`<div class="opts">${n.o.map((o,j)=>{const g=gameFor(n,o);return`<button class="opt" data-n="${i}" data-o="${j}"><span>${o.l}</span><em>${fxTxt(o.fx)||'No cost, no gain'}</em>${g?`<u>Played as ${GDEF[g].n} · ${GDEF[g].sk}</u>`:''}</button>`}).join('')}</div>`
+${a==null?`<div class="opts">${n.o.map((o,j)=>{const g=gameFor(n,o);return`<button class="opt" data-n="${i}" data-o="${j}"><span>${o.l}</span><em>${fxTxt(o.fx)||'No cost, no gain'}</em>${g?`<u>Played as ${GDEF[g].n} · ${GDEF[g].sk}${o.lv?`, your level ${o.lv}`:''}</u>`:''}</button>`}).join('')}</div>`
 :n.res?`<div class="res"><b>You chose: ${n.o[a].l}.</b> ${n.res.won?n.o[a].r:GDEF[n.res.g].loss}<br><span class="fx">${n.res.won?'Won':'Lost'} ${GDEF[n.res.g].n.replace(/^The /,'the ')} · ${fxTxt(n.fx||{})||'nothing gained'}</span></div>`
 :`<div class="res"><b>You chose: ${n.o[a].l}.</b> ${n.o[a].r}<br><span class="fx">${fxTxt(n.o[a].fx)||'Nothing gained, nothing lost'}</span></div><div class="crowd"><small>${n.crowd} others in ${me.city} answered</small>${n.o.map((o,j)=>{const p=Math.round(n.share[j]/tot*100);return`<div class="cr${j===a?' me':''}"><span>${o.l}</span><i><b style="width:${p}%;background:${j===a?col(me.k):'#8a6c3a'}"></b></i><em>${p}%</em></div>`}).join('')}</div>`}
-<small>${n.s}</small>${n.k?`<span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span>`:''}</div></div>`}).join('');
-return h}
+<small>${n.s}</small>${n.k?`<span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span>`:''}</div></div>`}}
 /* ===== TASK GAMES. Every answer that takes effort is played out at a table, each skill with its own game, the way a life is made of trades:
    arms (five in a row), trade (the haggle), law (the ledger), craft (set the stones), scouting (tracking), valour (the lists). Simple rules, hard to win. ===== */
 const GDEF={
@@ -960,7 +1030,7 @@ lists:{n:'The Lists',sk:'Valour',rule:'Strike as the point crosses the gold. Thr
 const SKILLS=[['Arms','five'],['Trade','haggle'],['Law','ledger'],['Craft','stones'],['Scouting','track'],['Valour','lists']];
 const FIVE_LOCAL={C:'the court lines',V:'grove stones',O:'arrow lines',H:'lantern rows',S:'harbour rows',N:'ice stones'};
 const KIND_GAME={tourney:'lists',siege:'five','caravan run':'haggle','long hunt':'track'};
-function gameFor(n,o){if(n.tag==='game')return KIND_GAME[n.kind]||'lists';if(!o)return null;const pos=Object.entries(o.fx).filter(([k,v])=>v>0);if(!pos.length||(pos.length===1&&pos[0][0]==='coin'&&pos[0][1]<=1))return null;const l=o.l.toLowerCase();
+function gameFor(n,o){if(n.tag==='game')return KIND_GAME[n.kind]||'lists';if(!o)return null;if(o.g)return o.g;const pos=Object.entries(o.fx).filter(([k,v])=>v>0);if(!pos.length||(pos.length===1&&pos[0][0]==='coin'&&pos[0][1]<=1))return null;const l=o.l.toLowerCase();
 if(/find|search|follow|ride the road|beggars|unmask|guide|stalls/.test(l))return'track';
 if(/report|court|swear|carry it|decide|vote as|send word/.test(l))return'ledger';
 if(/sell|pay|buy|payment|collect|coin|bread|price|raise/.test(l))return'haggle';
@@ -976,7 +1046,7 @@ const role={five:`the best player of ${FIVE_LOCAL[k]} in ${st.me.city}`,lists:`c
 return{name:fullName(k,gv,h,sx),role,img:`art/por/${k}${t}${sx}-${R()<.3?'e':'g'}.jpg`}}
 let AR=null,arT=0;
 function openArena(i,j){const D=ensureDaily(),n=D.N[i];if(D.ans[i]!=null)return;const o=j!=null?n.o[j]:null,g=gameFor(n,o),me=st.me,R=BWG.rng(hsh(D.key+'|'+i+'|'+j+'|'+me.name));
-AR={i,j,g,n,o,R,k:me.k,phase:'intro',rival:rivalOf(me.k,R,g)};const X=$('arena');clearTimeout(arT);X.hidden=false;X.scrollTop=0;drawArena();requestAnimationFrame(()=>X.classList.add('on'));X.querySelector('.ar-go')?.focus()}
+AR={i,j,g,n,o,R,k:me.k,phase:'intro',hard:n.tag==='mission',rival:rivalOf(me.k,R,g)};const X=$('arena');clearTimeout(arT);X.hidden=false;X.scrollTop=0;drawArena();requestAnimationFrame(()=>X.classList.add('on'));X.querySelector('.ar-go')?.focus()}
 function closeArena(){const X=$('arena');if(AR&&AR.phase==='play')return;if(AR&&AR.kill)AR.kill();AR=null;X.classList.remove('on');clearTimeout(arT);arT=setTimeout(()=>{if(!X.classList.contains('on'))X.hidden=true},600);renderAll()}
 function drawArena(){const X=$('arena'),{n,o,g,k,rival}=AR,G0=GDEF[g],me=st.me,D=st.daily,win=fxOf(n,AR.j,true),lose=fxOf(n,AR.j,false);
 const bg=g==='stones'?`art/city/${slug(n.tag==='work'?work(k).c:me.city)}.jpg`:`art/city/${slug(me.city)}.jpg`;AR.img=bg;
@@ -985,9 +1055,9 @@ X.innerHTML=`<div class="ar-bg" style="background-image:url(${bg})"></div><butto
 <div class="ar-wrap"><header class="ar-head"><small>Skill of ${G0.sk.toLowerCase()} · ${G0.n}</small><h2>${n.t}</h2><p>${o?`You answered <i>“${o.l}”</i>. Now it must be done.`:`${n.s}.`}</p></header>
 <div class="ar-main"><div class="ar-table" id="art"></div><aside class="ar-side">
 ${rival.role?`<div class="ar-rival"><img src="${rival.img}" alt="" onerror="this.style.visibility='hidden'"><div><small>Your rival</small><b>${rival.name}</b><span>${rival.role}</span></div></div>`:`<div class="ar-rival"><div><small>You seek</small><b>${cap1(QUARRY((o?o.l:n.t).toLowerCase()))}</b><span>near ${me.city}</span></div></div>`}
-<p class="ar-rule">${G0.rule}${g==='five'?` In ${K[k].s} they call it ${FIVE_LOCAL[k]}.`:''}</p>
+<p class="ar-rule">${G0.rule}${g==='five'?` In ${K[k].s} they call it ${FIVE_LOCAL[k]}.`:''}${AR.hard&&HARD[g]?` <b>${HARD[g]}</b>`:''}</p>
 <div class="ar-stat" id="ars"></div>
-<dl class="ar-stakes"><dt>If you win</dt><dd>${fxTxt(win)||'Honour only'}</dd><dt>If you lose</dt><dd>${fxTxt(lose)||'Nothing gained'}</dd></dl>
+<dl class="ar-stakes"><dt>If you win</dt><dd>${fxTxt(win)||'Honour only'}${AR.hard?` · ${n.sk} +6 · the title “${n.title}”`:''}</dd><dt>If you lose</dt><dd>${fxTxt(lose)||'Nothing gained'}</dd></dl>
 <div class="ar-act" id="ara">${AR.phase==='intro'?`<button class="btn hot ar-go" id="arbegin">Take your seat</button>`:''}</div></aside></div></div>`;
 $('arx').onclick=()=>{if(AR.phase==='play'){if(AR.kill)AR.kill();endGame(false,'you yielded')}else closeArena()};
 $('arbegin')&&($('arbegin').onclick=beginGame);
@@ -996,7 +1066,7 @@ function beginGame(){const D=st.daily;D.pend={i:AR.i,j:AR.j};save();AR.phase='pl
 ({five:gFive,haggle:gHaggle,ledger:gLedger,stones:gStones,track:gTrack,lists:gLists})[AR.g]($('art'),$('ars'))}
 function endGame(won,detail){if(!AR||AR.phase!=='play')return;AR.phase='end';const {i,j,g,n}=AR;const fx=resolveTask(i,j,won,detail,g);$('arx').textContent='Back to the board';
 tone(won?523:196,.9,'triangle',.05);if(won)setTimeout(()=>tone(784,1.1,'sine',.035),180);
-const sh=document.createElement('div');sh.className='ar-end '+(won?'won':'lost');sh.innerHTML=`<small>${GDEF[g].n}</small><b>${won?'Victory':'Defeat'}</b><p>${cap1(detail)}.</p><p class="ar-r">${won?(AR.o?AR.o.r:'The crowd roars your name.'):GDEF[g].loss}</p><span class="fx">${fxTxt(fx)||'Nothing gained, nothing lost'}</span><button class="btn hot" id="arback">Return to the board</button>`;
+const sh=document.createElement('div');sh.className='ar-end '+(won?'won':'lost');sh.innerHTML=`<small>${GDEF[g].n}</small><b>${won?'Victory':'Defeat'}</b><p>${cap1(detail)}.</p><p class="ar-r">${won?(AR.o?AR.o.r:'The crowd roars your name.'):GDEF[g].loss}${won&&AR.hard?` You are named ${n.title}.`:''}</p><span class="fx">${fxTxt(fx)||'Nothing gained, nothing lost'}</span><button class="btn hot" id="arback">Return to the board</button>`;
 $('art').appendChild(sh);requestAnimationFrame(()=>sh.classList.add('on'));$('arback').onclick=closeArena;$('arback').focus()}
 
 /* five in a row: a 15 x 15 board in kaya-coloured wood, ivory stones for you, basalt for the rival */
@@ -1023,26 +1093,26 @@ function gHaggle(T,S){const sec=BWG.mmSecret(AR.R),rows=[];let cur=[],over=false
 const coin=(v,cls='')=>v?`<span class="cn c${v} ${cls}">${ROMAN[v]}</span>`:`<span class="cn e ${cls}"></span>`;
 const draw=()=>{T.innerHTML=`<div class="hg"><div class="hg-rows">${[0,1,2,3,4,5].map(r=>{const g=rows[r],c=r===rows.length&&!over;return`<div class="hg-row${c?' cur':''}${g?' done':''}"><em>${r+1}</em><div class="hg-c">${[0,1,2,3].map(q=>coin(g?g.g[q]:c?cur[q]:0)).join('')}</div><div class="hg-p">${g?[...Array(g.s[0]).fill('au'),...Array(g.s[1]).fill('ag'),...Array(4-g.s[0]-g.s[1]).fill('')].map(x=>`<i class="${x}"></i>`).join(''):'<i></i><i></i><i></i><i></i>'}</div></div>`}).join('')}</div>
 ${over?`<div class="hg-sec"><small>Their price</small>${sec.map(v=>coin(v)).join('')}</div>`:`<div class="hg-tray">${[1,2,3,4,5,6].map(v=>`<button data-v="${v}" aria-label="Figure ${v}">${coin(v)}</button>`).join('')}</div><div class="hg-btn"><button class="btn" id="hgx"${cur.length?'':' disabled'}>Take back</button><button class="btn hot" id="hgo"${cur.length===4?'':' disabled'}>Make the offer</button></div>`}</div>`;
-S.innerHTML=`<b>${6-rows.length} ${6-rows.length===1?'offer':'offers'} left</b><span>Gold: right figure, right place. Silver: right figure, wrong place.</span>`;
+S.innerHTML=`<b>${(AR.hard?5:6)-rows.length} ${(AR.hard?5:6)-rows.length===1?'offer':'offers'} left</b><span>Gold: right figure, right place. Silver: right figure, wrong place.</span>`;
 T.querySelectorAll('.hg-tray button').forEach(x=>x.onclick=()=>{if(cur.length<4){cur.push(+x.dataset.v);tone(500+60*x.dataset.v,.07,'triangle',.03);draw()}});
 const bx=T.querySelector('#hgx');if(bx)bx.onclick=()=>{cur.pop();draw()};const bo=T.querySelector('#hgo');if(bo)bo.onclick=offer};
 const offer=()=>{if(cur.length<4)return;const s=BWG.mmScore(sec,cur);rows.push({g:cur,s});cur=[];tone(s[0]===4?784:330+s[0]*80,.25,'triangle',.04);
 if(s[0]===4){over=true;draw();return setTimeout(()=>endGame(true,`you named their price in ${rows.length} ${rows.length===1?'offer':'offers'}`),800)}
-if(rows.length>=6){over=true;draw();return setTimeout(()=>endGame(false,`their price was ${sec.map(v=>ROMAN[v]).join(' ')}`),1200)}draw()};
+if(rows.length>=(AR.hard?5:6)){over=true;draw();return setTimeout(()=>endGame(false,`their price was ${sec.map(v=>ROMAN[v]).join(' ')}`),1200)}draw()};
 AR.key=e=>{if(over)return;const v=+e.key;if(v>=1&&v<=6&&cur.length<4){cur.push(v);draw()}else if(e.key==='Backspace'){cur.pop();draw()}else if(e.key==='Enter')offer()};draw()}
 
 /* the ledger: eight faces of the realm, each entered twice */
 function gLedger(T,S){const R=AR.R,k=AR.k,d=BWG.deal(R,8),faces=[...Array(8)].map((_,f)=>`art/por/${k}${f>>1}${f&1}-${['y','g','e'][(f+hsh(st.daily.key))%3]}.jpg`),up=new Set(),got=new Set();let miss=0,lock=false,first=-1;
 T.innerHTML=`<div class="lg">${d.map((f,p)=>`<button class="lg-c" data-p="${p}" aria-label="Sealed entry ${p+1}"><span class="lg-b"><i style="--sc:${col(k)}">${K[k].s[0]}</i></span><span class="lg-f"><img src="${faces[f]}" alt="" loading="eager"></span></button>`).join('')}</div>`;
-const stat=()=>{S.innerHTML=`<b>${got.size/2} of 8 matched</b><span class="lg-m">${[...Array(7)].map((_,q)=>`<i class="${q<miss?'x':''}"></i>`).join('')}</span><span>${7-miss} ${7-miss===1?'mistake':'mistakes'} before the book is closed</span>`};
+const stat=()=>{S.innerHTML=`<b>${got.size/2} of 8 matched</b><span class="lg-m">${[...Array(AR.hard?5:7)].map((_,q)=>`<i class="${q<miss?'x':''}"></i>`).join('')}</span><span>${(AR.hard?5:7)-miss} ${(AR.hard?5:7)-miss===1?'mistake':'mistakes'} before the book is closed</span>`};
 const C=[...T.querySelectorAll('.lg-c')];
 C.forEach(c=>c.onclick=()=>{const p=+c.dataset.p;if(lock||got.has(p)||up.has(p))return;up.add(p);c.classList.add('up');tone(600,.06,'triangle',.025);
 if(first<0){first=p;return}const a=first;first=-1;
 if(d[a]===d[p]){got.add(a);got.add(p);up.clear();setTimeout(()=>{C[a].classList.add('got');C[p].classList.add('got');tone(880,.3,'sine',.03)},250);stat();if(got.size===16)setTimeout(()=>endGame(true,miss?`every entry matched, with ${miss} ${miss===1?'mistake':'mistakes'}`:'every entry matched without a single mistake'),900);return}
-miss++;lock=true;stat();setTimeout(()=>{C[a].classList.remove('up');C[p].classList.remove('up');up.clear();lock=false;tone(180,.18,'triangle',.03);if(miss>=7){C.forEach(x=>x.classList.add('up'));setTimeout(()=>endGame(false,`seven mistakes, with ${got.size/2} of 8 matched`),900)}},950)});stat()}
+miss++;lock=true;stat();setTimeout(()=>{C[a].classList.remove('up');C[p].classList.remove('up');up.clear();lock=false;tone(180,.18,'triangle',.03);if(miss>=(AR.hard?5:7)){C.forEach(x=>x.classList.add('up'));setTimeout(()=>endGame(false,`${AR.hard?'five':'seven'} mistakes, with ${got.size/2} of 8 matched`),900)}},950)});stat()}
 
 /* set the stones: a 3 x 3 sliding picture of the work or the city */
-function gStones(T,S){const deal=BWG.slideDeal(AR.R,14,18),a=deal.tiles.slice(),lim=deal.best+12;let mv=0,over=false;
+function gStones(T,S){const deal=BWG.slideDeal(AR.R,14,18),a=deal.tiles.slice(),lim=deal.best+(AR.hard?7:12);let mv=0,over=false;
 T.innerHTML=`<div class="st"><div class="st-b">${[0,1,2,3,4,5,6,7,8].map(t=>`<button class="st-t${t===8?' gap':''}" data-t="${t}" style="background-image:url(${AR.img});background-position:${(t%3)*50}% ${Math.floor(t/3)*50}%"></button>`).join('')}</div><figure class="st-ref"><img src="${AR.img}" alt=""><figcaption>As it should stand</figcaption></figure></div>`;
 const tiles=[...T.querySelectorAll('.st-t')];
 const place=()=>{a.forEach((t,pos)=>{tiles[t].style.left=(pos%3)*33.333+'%';tiles[t].style.top=Math.floor(pos/3)*33.333+'%'});S.innerHTML=`<b>${lim-mv} moves left</b><span>${mv} made. A master needs ${deal.best}.</span>`};
@@ -1051,7 +1121,7 @@ if(a.every((v,q)=>v===q)){over=true;T.querySelector('.st-b').classList.add('whol
 if(mv>=lim){over=true;return setTimeout(()=>endGame(false,`${mv} moves, and the stones still out of true`),600)}});place()}
 
 /* tracking: an 8 x 8 wood over the land around your city */
-function gTrack(T,S){const R=AR.R,c=cityBy(st.me.city);let q=BWG.trackStart(R).q,left=6,miss=0,over=false;const marks={};const what=QUARRY(((AR.o?AR.o.l:AR.n.t)||'').toLowerCase());
+function gTrack(T,S){const R=AR.R,c=cityBy(st.me.city);let q=BWG.trackStart(R).q,left=AR.hard?5:6,miss=0,over=false;const marks={};const what=QUARRY(((AR.o?AR.o.l:AR.n.t)||'').toLowerCase());
 T.innerHTML=`<div class="tk" style="background-position:${(c.x/1600*100).toFixed(1)}% ${(c.y/1000*100).toFixed(1)}%"><div class="tk-g">${[...Array(64)].map((_,p)=>`<button data-p="${p}" aria-label="Square ${p+1}"></button>`).join('')}</div></div>`;
 const B=[...T.querySelectorAll('.tk-g button')];
 const stat=(t)=>{S.innerHTML=`<b>${left} ${left===1?'search':'searches'} left</b><span>${t||`Seeking ${what}. Numbers are paces away along the squares.`}</span>`};
@@ -1062,7 +1132,7 @@ let t='';if(miss%2===0){q=BWG.trackMove(q,R);B.forEach(x=>{if(x.classList.contai
 if(left<=0){over=true;B[q].className='hit miss';B[q].innerHTML='<span>Here</span>';stat('Out of searches.');return setTimeout(()=>endGame(false,`${what} was ${BWG.trackDist(p,q)} paces from your last search`),1300)}stat(t)});stat()}
 
 /* the lists: strike as the point crosses the gold */
-function gLists(T,S){const R=AR.R,rv=5+Math.floor(R()*3),zw=[.16,.12,.085],spd=[.7,.95,1.25],zc=[0,1,2].map(()=>.2+R()*.6),hits=[];let pos=0,raf=0,t0=0,run=false,over=false;
+function gLists(T,S){const R=AR.R,rv=AR.hard?6+Math.floor(R()*2):5+Math.floor(R()*3),zw=[.16,.12,.085],spd=[.7,.95,1.25],zc=[0,1,2].map(()=>.2+R()*.6),hits=[];let pos=0,raf=0,t0=0,run=false,over=false;
 T.innerHTML=`<div class="ls"><div class="ls-sc"><div><small>Your rival</small><b>${rv}</b></div><div><small>You</small><b id="lsy">0</b></div></div><div class="ls-tr"><span class="ls-z"></span><span class="ls-n"></span></div><div class="ls-h">${[0,1,2].map(r=>`<span id="lsh${r}">Pass ${r+1}</span>`).join('')}</div><button class="btn hot" id="lsb">Ride the first pass</button></div>`;
 const Z=T.querySelector('.ls-z'),Nd=T.querySelector('.ls-n'),btn=T.querySelector('#lsb');
 const stat=()=>S.innerHTML=`<b>Pass ${Math.min(3,hits.length+1)} of 3</b><span>Your rival scored ${rv} of 9. Beat it, a tie goes to the rival.</span>`;
@@ -1101,11 +1171,12 @@ for(const dlt of[-2,-1,1,2]){const sx=R()<.5?0:1,Ls=sx?K[me.k].fe:K[me.k].m,g=Ls
 /* settle a notice once its game is played (or straight away when the answer needs no effort) */
 function resolveTask(i,j,won,detail,g){const D=st.daily,n=D.N[i],me=st.me;if(!D||D.ans[i]!=null||!me)return{};delete D.pend;
 const fx=fxOf(n,j,won);D.ans[i]=n.tag==='game'?(won?1:0):j;n.res={g,won:won?1:0,detail};n.fx=fx;applyFx(fx,n);
-const rec=me.rec=me.rec||{},r=rec[g]=rec[g]||[0,0];r[won?0:1]++;me.tasks=(me.tasks||0)+1;
-const p=n.tag==='game'?`${n.t}. ${me.name} rode out for ${K[me.k].s} and ${won?'won':'lost'}: ${detail}.${won&&n.prov!=null?` The win is counted toward ${PNAME[n.prov]} tonight.`:''}`
+const rec=me.rec=me.rec||{},r=rec[g]=rec[g]||[0,0];r[won?0:1]++;me.tasks=(me.tasks||0)+1;const W=wkRec();W.ans++;W.games++;if(won)W.won++;
+const mis=n.tag==='mission';if(mis){(st.misDone=st.misDone||{})[n.mid]=1;if(won){(me.titles=me.titles||[]).push(n.title);W.mis.push(n.title)}}
+const p=mis?`${n.t}. ${me.name} answered the call of ${COURT[me.k]} and ${won?'won':'lost'} ${GDEF[g].n.replace(/^The /,'the ')}: ${detail}. ${won?`${n.o[0].r} ${me.name} is named ${n.title}.`:GDEF[g].loss}`:n.tag==='game'?`${n.t}. ${me.name} rode out for ${K[me.k].s} and ${won?'won':'lost'}: ${detail}.${won&&n.prov!=null?` The win is counted toward ${PNAME[n.prov]} at the Reckoning.`:''}`
 :`${n.t}. ${me.name} answered “${n.o[j].l}” and ${won?'won':'lost'} ${GDEF[g].n.replace(/^The /,'the ')}: ${detail}. ${won?n.o[j].r:GDEF[g].loss}`;
 addLog({k:me.k,where:me.city,who:me.name,age:ageNow(),p,won:won?1:0,g});
-gainSp(1+(won?4:0)+Math.max(0,fx.ren||0)+Math.max(0,fx.fav||0),won?`after ${GDEF[g].n.replace(/^The /,'the ')}`:'');
+gainSp(1+(won?4:0)+(mis&&won?15:0)+Math.max(0,fx.ren||0)+Math.max(0,fx.fav||0),mis&&won?`and named ${n.title}`:won?`after ${GDEF[g].n.replace(/^The /,'the ')}`:'');gainSkill(GDEF[g].sk,mis?(won?6:2):(won?2:1));
 const done_=checkWork(me.k);finishDay();save();if(!AR)renderAll();
 if(done_&&!busy)setTimeout(()=>cine(`${K[me.k].s} · ${done_.c}`,`${cap1(done_.n)} is finished`,`The last stone is set. Your labour is cut into the tally post.`,3600),AR?2200:0);return fx}
 /* ===== CHRONICLES: three books. Your life, your realm's great book of ranks, and the world of Pangia. ===== */
@@ -1135,9 +1206,10 @@ function save(){try{localStorage.setItem('bw-save-1',JSON.stringify(st))}catch(e
 function loadSave(){try{return JSON.parse(localStorage.getItem('bw-save-1')||'null')||{}}catch(e){return{}}}
 
 function renderBoard(){$('signs').innerHTML=PAGES.map((p,i)=>`<button aria-pressed="${i===bpage}" data-p="${i}">${p}</button>`).join('');
-if(bpage===0){$('pins').innerHTML=boardToday()+(st.me?`<button class="demo" id="demoDay">Demo only: skip ahead to tomorrow's notices</button>`:'');$('toLife')?.addEventListener('click',()=>setTab('life'));$('demoDay')?.addEventListener('click',()=>{st.dayShift=(st.dayShift||0)+1;checkWork(st.me.k);renderAll();save()});return}
-const N=notices(bpage-1);$('pins').innerHTML=(N.map((n,i)=>`<div class="nt" style="--r:${[-1.2,.9,-.6,1.4,-.9][i%5]}deg"><div class="pin"><h4>${n.t}</h4><p>${n.b}</p><small>${n.s}</small>${n.k?`<span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span>`:''}</div></div>`).join('')||'<div class="nt"><div class="pin"><p>Nothing is pinned here yet.</p></div></div>')+(bpage===4?`<button class="btn hot" id="tally2">Tally tonight's linked games</button>`:'');
-$('tally2')?.addEventListener('click',()=>{scrollTo({top:0,behavior:'smooth'});tally()})}
+if(bpage===0){$('pins').innerHTML=boardToday()+(st.me?`<button class="demo" id="demoDay">Demo only: skip ahead to tomorrow's notices</button>${dayIx(today())<6?`<button class="demo" id="demoSun">Demo only: jump to Sunday's Reckoning</button>`:''}${st.misNow?'':`<button class="demo" id="demoMis">Demo only: post this week's missions now</button>`}`:'');$('toLife')?.addEventListener('click',()=>setTab('life'));$('reckon')?.addEventListener('click',()=>{scrollTo({top:0,behavior:'smooth'});reckon()});
+$('demoDay')?.addEventListener('click',()=>{st.dayShift=(st.dayShift||0)+1;checkWork(st.me.k);renderAll();save()});$('demoSun')?.addEventListener('click',()=>{st.dayShift=(st.dayShift||0)+6-dayIx(today());checkWork(st.me.k);renderAll();save()});$('demoMis')?.addEventListener('click',()=>{st.misNow=1;renderAll();save()});return}
+const N=notices(bpage-1);$('pins').innerHTML=(N.map((n,i)=>`<div class="nt" style="--r:${[-1.2,.9,-.6,1.4,-.9][i%5]}deg"><div class="pin"><h4>${n.t}</h4><p>${n.b}</p><small>${n.s}</small>${n.k?`<span class="seal" style="--sc:${col(n.k)}">${K[n.k].s[0]}</span>`:''}</div></div>`).join('')||'<div class="nt"><div class="pin"><p>Nothing is pinned here yet.</p></div></div>')+(bpage===4&&reckWeek()?`<button class="btn hot" id="tally2">Hold the Reckoning</button>`:'');
+$('tally2')?.addEventListener('click',()=>{scrollTo({top:0,behavior:'smooth'});reckon()})}
 $('signs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){bpage=+b.dataset.p;renderBoard()}});
 $('pins').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;if(b.dataset.n!=null)return answer(+b.dataset.n,+b.dataset.o);if(b.dataset.a!=null)openArena(+b.dataset.a,null)});
 function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.pg').forEach(p=>p.hidden=p.id!=='pg-'+t)}
@@ -1147,7 +1219,7 @@ function renderAll(){const cnt={};KK.forEach(k=>cnt[k]=0);st.own.forEach(o=>cnt[
 $('realms').innerHTML=KK.map(k=>`<button class="realm" data-k="${k}" aria-expanded="${k===selK}"><img class="rf" src="art/flag/${k}.jpg" alt="Flag of ${K[k].s}"><strong>${K[k].n}</strong><span class="ct">${cnt[k]} provinces</span><em>“${K[k].w}”</em><span class="meter"><i style="width:${Math.min(100,cnt[k]/N*250)}%;background:${col(k)}"></i></span>${k===selK?`<span class="more"><img class="rr" src="art/ruler/${k}.jpg" alt=""><b>${RULER[k][0]}</b><i>${RULER[k][1]}</i>${RULER[k][2]} <u>Banner: ${RULER[k][3]}</u></span><span class="more">${K[k].d} Seat: ${K[k].seat}. Cities: ${CITY.filter(c=>cityRealm(c)===k).map(c=>c.n).join(', ')}.</span><span class="more"><span class="cx-link" data-cx="${k}">The culture of ${K[k].s} · ${CULT[k].tongue}</span></span>`:''}</button>`).join('');
 $('datel').textContent=dateStr();$('soulc').textContent=st.souls.toLocaleString('en-US');
 renderChron();
-renderLife();renderBoard();paint();const oc=openCount();document.querySelector('#tabs [data-t=board]').innerHTML='Notice board'+(oc?`<span class="dot" aria-label="${oc} open notices">${oc}</span>`:'');save()}
+renderLife();renderBoard();paint();tallyBtn();const oc=openCount();document.querySelector('#tabs [data-t=board]').innerHTML='Notice board'+(oc?`<span class="dot" aria-label="${oc} open notices">${oc}</span>`:'');save()}
 $('realms').addEventListener('click',e=>{const cx=e.target.closest('[data-cx]');if(cx){e.stopPropagation();return openCodex(cx.dataset.cx)}const b=e.target.closest('.realm');if(b)selRealm(b.dataset.k,true)});
 function selRealm(k,flyTo){selK=selK===k&&!flyTo?null:k;if(!flyTo)setTab('realms');renderAll();if(flyTo&&!busy){const c=CITY.find(c=>c.cap&&c.k===k);flyShow(c,near(c.x,c.y,600,(c.x-800)/900),1700);if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'})}}
 
@@ -1209,8 +1281,14 @@ addLog({k:att,att,def,place,where:cap1(place),p,ch:pick([`The Fall of ${cap1(pla
 else addLog({k:def,where:cap1(place),p:`${K[att].s} players pressed the ${g} for ${place} in the linked ${type}, but the defenders of ${K[def].s} held.${aid}`});
 renderAll();await sleep(1500)}
 if(st.me)addLog({k:st.me.k,where:st.me.city,who:st.me.name,age:ageNow(),p:`A year turned in ${st.me.city}. ${st.me.name} is ${ageNow()} now, ${rankOf(st.me)} of ${K[st.me.k].s}, ${ord(placeOf(st.me))} in ${RANKS[st.me.k][0].replace(/^The /,'the ')}.`});
-{const pl=8000+Math.floor(rnd()*9000),kk=KK[Math.floor(rnd()*6)];addLog({k:kk,where:'All Pangia',p:`The night's tally: ${pl.toLocaleString('en-US')} players answered the boards of Pangia and played ${sched.length} linked ${sched.length===1?'game':'games'} for the borders. The players of ${K[kk].s} gave the most labour to their great works.`})}
-rollNext();renderAll();await fly(fullView(),2200);b.disabled=false;b.textContent="Tally tonight's linked games";busy=false}
+{const pl=8000+Math.floor(rnd()*9000),kk=KK[Math.floor(rnd()*6)];addLog({k:kk,where:'All Pangia',p:`The week's Reckoning: ${pl.toLocaleString('en-US')} players answered the boards of Pangia and played ${sched.length} linked ${sched.length===1?'game':'games'} for the borders. The players of ${K[kk].s} gave the most labour to their great works.`})}
+rollNext();renderAll();await fly(fullView(),2200);b.disabled=false;busy=false;tallyBtn()}
+function tallyBtn(){const b=$('tally');if(!b||busy)return;const r=reckWeek();b.textContent=r?(r===st.wkOld?"Hold last week's Reckoning":'Hold the Reckoning'):`Next Reckoning: Sunday`;b.classList.toggle('hot',!!r)}
+/* the Reckoning: the week is counted, the borders are fought out in the linked games, and the year turns */
+async function reckon(){const W=reckWeek();if(!W||busy)return;const me=st.me;
+if(me&&W.days.length>=5)gainSp(8,'for a full week of service');
+if(me)addLog({k:me.k,where:me.city,who:me.name,age:ageNow(),p:`The Reckoning of the week. ${me.name} answered ${W.ans} ${W.ans===1?'notice':'notices'} on ${W.days.length} of six days and won ${W.won} of ${W.games} ${W.games===1?'game':'games'}.${W.mis.length?` Named ${W.mis.join(' and ')}.`:''}${W.ups.length?` Skills raised: ${W.ups.join(', ')}.`:''}`,ch:`The ${ord(ageNow())} year of ${me.name}`});
+st.reck=W.key;if(W===st.wkOld)delete st.wkOld;save();await tally();save()}
 /* music: original Pangia theme, starts on the first tap because browsers block sound before one */
 const bgm=$('bgm'),mb=$('music');let wantMusic=true,fadeT=0;bgm.volume=0;
 function fadeTo(v,then){clearInterval(fadeT);const v0=bgm.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/1600);bgm.volume=v0+(v-v0)*k;if(k>=1){clearInterval(fadeT);then&&then()}},50)}
@@ -1226,7 +1304,7 @@ bgm.addEventListener('error',()=>{mb.hidden=true});
 const turn=d=>{if(locked())return;tok++;fly({yaw:C.yaw+d},600)};$('turnl').addEventListener('click',()=>turn(-Math.PI/4));$('turnr').addEventListener('click',()=>turn(Math.PI/4));
 $('north').addEventListener('click',()=>{if(locked())return;C.yaw=((C.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;fly({yaw:0},900)});
 $('cine').addEventListener('click',()=>{const on=document.body.classList.toggle('cine');$('cine').setAttribute('aria-pressed',on);$('cine').textContent=on?'Show journal':'Hide journal';size();if(!busy&&!locked())fly(fullView(),1400)});
-$('tally').addEventListener('click',tally);$('whole').addEventListener('click',()=>{if(!busy)fly(fullView(),1600)});
+$('tally').addEventListener('click',()=>{if(reckWeek())reckon();else{setTab('board');bpage=0;renderBoard()}});$('whole').addEventListener('click',()=>{if(!busy)fly(fullView(),1600)});
 setInterval(()=>{if(busy||introOn||document.hidden||!st)return;const c=pick(CITY);const k=cityRealm(c);st.souls++;ripple(c.x,c.y,k,8,2);const bsx=rnd()<.5?0:1,bg=mkGiven(k,bsx),bh=pick(K[k].h);const nb={n:fullName(k,bg,bh,bsx),h:bh,l:K[k].lin(bh,bsx),c:c.n,k,d:dateStr()};st.births.push(nb);if(st.births.length>8)st.births.shift();if(tab==='board'&&bpage===2)renderBoard();
 $('soulc').textContent=st.souls.toLocaleString('en-US');$('latest').textContent=`Just come of age: ${nb.n}, ${nb.l}, in ${c.n}`},3200);
 function intro(skip){const I=$('intro'),V=$('ivid');I.style.display='';I.classList.remove('done');I.querySelectorAll('.ln').forEach(l=>l.classList.remove('on','off'));vistaOff();V.classList.remove('on');V.pause();
